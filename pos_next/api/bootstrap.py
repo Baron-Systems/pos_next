@@ -202,18 +202,23 @@ def get_pos_settings(pos_profile):
 		try:
 			profile_vals = frappe.db.get_value(
 				"POS Profile", pos_profile,
-				["allow_customer_payment", "allow_supplier_payment", "posa_allow_stock_lookup", "posa_allow_shift_expense"],
+				["allow_customer_payment", "allow_supplier_payment", "posa_allow_stock_lookup", "posa_allow_shift_expense", "posa_allow_create_customer", "posa_allow_create_supplier"],
 				as_dict=True
 			) or {}
 			pos_settings["allow_customer_payment"] = int(profile_vals.get("allow_customer_payment") or 0)
 			pos_settings["allow_supplier_payment"] = int(profile_vals.get("allow_supplier_payment") or 0)
 			pos_settings["allow_stock_lookup"] = int(profile_vals.get("posa_allow_stock_lookup") or 0)
 			pos_settings["allow_shift_expense"] = int(profile_vals.get("posa_allow_shift_expense") or 0)
+			# Default to allowed when the field is empty (pre-existing profiles)
+			pos_settings["allow_create_customer"] = int(profile_vals.get("posa_allow_create_customer") if profile_vals.get("posa_allow_create_customer") is not None else 1)
+			pos_settings["allow_create_supplier"] = int(profile_vals.get("posa_allow_create_supplier") if profile_vals.get("posa_allow_create_supplier") is not None else 1)
 		except Exception:
 			pos_settings["allow_customer_payment"] = 0
 			pos_settings["allow_supplier_payment"] = 0
 			pos_settings["allow_stock_lookup"] = 0
 			pos_settings["allow_shift_expense"] = 0
+			pos_settings["allow_create_customer"] = 1
+			pos_settings["allow_create_supplier"] = 1
 
 		return pos_settings
 	except Exception:
@@ -239,6 +244,8 @@ def get_default_pos_settings():
 		"allow_supplier_payment": 0,
 		"allow_stock_lookup": 0,
 		"allow_shift_expense": 0,
+		"allow_create_customer": 1,
+		"allow_create_supplier": 1,
 		"decimal_precision": "2",
 		"allow_negative_stock": 0,
 		"enable_sales_persons": "Disabled",

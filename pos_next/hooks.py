@@ -106,6 +106,8 @@ fixtures = [
 "POS Profile-posa_allow_stock_lookup",
 "POS Profile-posa_shift_password",
 "POS Profile-posa_allow_shift_expense",
+"POS Profile-posa_allow_create_customer",
+"POS Profile-posa_allow_create_supplier",
 				]
 			]
 		]
@@ -224,7 +226,8 @@ doc_events = {
 	"Sales Invoice": {
 		"validate": [
 			"pos_next.api.sales_invoice_hooks.validate",
-			"pos_next.api.wallet.validate_wallet_payment"
+			"pos_next.api.wallet.validate_wallet_payment",
+			"pos_next.api.credit_limit.validate_sales_invoice"
 		],
 		"before_cancel": "pos_next.api.sales_invoice_hooks.before_cancel",
 		"on_submit": [
@@ -233,6 +236,12 @@ doc_events = {
 		],
 		"on_cancel": "pos_next.realtime_events.emit_stock_update_event",
 		"after_insert": "pos_next.realtime_events.emit_invoice_created_event"
+	},
+	"Sales Order": {
+		"validate": "pos_next.api.credit_limit.validate_sales_order"
+	},
+	"Payment Entry": {
+		"validate": "pos_next.api.credit_limit.validate_payment_entry"
 	},
 	"POS Profile": {
 		"validate": "pos_next.validations.validate_pos_profile",

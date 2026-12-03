@@ -23,6 +23,11 @@ def submit_sales_order(sales_order_name):
             frappe.throw(_("Sales Order {0} not found").format(sales_order_name))
             
         sales_order = frappe.get_doc("Sales Order", sales_order_name)
+
+        # Disabled / frozen customers cannot be transacted from POS
+        from pos_next.api.party_status import validate_party_can_transact
+
+        validate_party_can_transact("Customer", sales_order.customer)
         
         # Check if already submitted
         if sales_order.docstatus == 1:

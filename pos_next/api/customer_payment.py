@@ -195,12 +195,41 @@ def _get_payment_discount_settings(pos_opening_shift, account_field):
     return cint(settings.get(enabled_field)), settings.get(account_field)
 
 
+def resolve_mode_of_payment(mode_of_payment):
+    """Return an existing Mode of Payment name, accepting English/Arabic cash names
+    (the POS sends "Cash" by default even when the system names it "نقدي")."""
+    if frappe.db.exists("Mode of Payment", mode_of_payment):
+        return mode_of_payment
+
+    alternatives = []
+    if mode_of_payment == "Cash":
+        alternatives = ["نقدي", "كاش", "نقداً"]
+    elif mode_of_payment == "نقدي":
+        alternatives = ["Cash", "كاش", "نقداً"]
+
+    for alt in alternatives:
+        if frappe.db.exists("Mode of Payment", alt):
+            return alt
+
+    frappe.throw(_("Mode of Payment {0} does not exist").format(mode_of_payment))
+
+
 @frappe.whitelist()
 def create_customer_payment(customer, company, amount, mode_of_payment="Cash", payment_type="Receive", pos_opening_shift=None, discount_amount=0, note=None):
     if not customer:
         frappe.throw(_("Customer is required"))
     if not company:
         frappe.throw(_("Company is required"))
+
+    # Disabled / frozen customers cannot be transacted from POS
+    from pos_next.api.party_status import validate_party_can_transact
+
+    validate_party_can_transact("Customer", customer)
+
+    # POS Profile must allow customer payments (enforced here, not only in the UI)
+    from pos_next.api.profile_permissions import validate_profile_operation
+
+    validate_profile_operation("customer_payment", pos_opening_shift)
 
     amount = flt(amount)
     if amount <= 0:
@@ -217,24 +246,7 @@ def create_customer_payment(customer, company, amount, mode_of_payment="Cash", p
         if not discount_account:
             frappe.throw(_("Customer Discount Account is not set in POS Settings"))
 
-    # Try to find mode of payment - support both English and Arabic names
-    if not frappe.db.exists("Mode of Payment", mode_of_payment):
-        # Try common alternatives
-        alternatives = []
-        if mode_of_payment == "Cash":
-            alternatives = ["نقدي", "كاش", "نقداً"]
-        elif mode_of_payment == "نقدي":
-            alternatives = ["Cash", "كاش", "نقداً"]
-
-        found = False
-        for alt in alternatives:
-            if frappe.db.exists("Mode of Payment", alt):
-                mode_of_payment = alt
-                found = True
-                break
-
-        if not found:
-            frappe.throw(_("Mode of Payment {0} does not exist").format(mode_of_payment))
+    mode_of_payment = resolve_mode_of_payment(mode_of_payment)
     if payment_type not in ("Receive", "Pay"):
         frappe.throw(_("Payment type must be either 'Receive' or 'Pay'"))
 
@@ -244,8 +256,11 @@ def create_customer_payment(customer, company, amount, mode_of_payment="Cash", p
         frappe.throw(_("Could not determine payment account for {0}").format(mode_of_payment))
 
     company_doc = frappe.get_cached_doc("Company", company)
-    if not company_doc.default_receivable_account:
-        frappe.throw(_("Default receivable account not set for company {0}").format(company))
+    from erpnext.accounts.party import get_party_account
+
+    receivable_account = get_party_account("Customer", customer, company)
+    if not receivable_account:
+        frappe.throw(_("Receivable Account not set for Customer {0} in Company {1}").format(customer, company))
 
     pe = frappe.new_doc("Payment Entry")
     pe.payment_type = payment_type
@@ -260,7 +275,7 @@ def create_customer_payment(customer, company, amount, mode_of_payment="Cash", p
 
     if payment_type == "Receive":
         # Receiving from customer - allocate against outstanding invoices
-        pe.paid_from = company_doc.default_receivable_account
+        pe.paid_from = receivable_account
         pe.paid_to = account_info.get("account")
         pe.paid_amount = amount
         pe.received_amount = amount
@@ -294,7 +309,7 @@ def create_customer_payment(customer, company, amount, mode_of_payment="Cash", p
     else:
         # Paying to customer - no invoice allocation
         pe.paid_from = account_info.get("account")
-        pe.paid_to = company_doc.default_receivable_account
+        pe.paid_to = receivable_account
         pe.paid_amount = amount
         pe.received_amount = amount
         pe.remarks = note or _("Payment to Customer from POS - {0}").format(mode_of_payment)
@@ -355,23 +370,16 @@ def create_customer_payment(customer, company, amount, mode_of_payment="Cash", p
             for ref in refs_to_remove:
                 pe.references.remove(ref)
 
-    # Book the cash discount through the deductions table so the
-    # difference_amount is closed against the discount account
+    # Book the full cash discount through the deductions table. Whatever
+    # (cash + discount) does not settle open invoices is kept by ERPNext as
+    # unallocated (advance) credit for the customer, so the discount is
+    # always accepted even when there are no / not enough open invoices.
     if discount_amount > 0 and payment_type == "Receive":
-        total_allocated = sum(flt(ref.allocated_amount) for ref in pe.get("references", []))
-        applied_discount = min(discount_amount, max(0, total_allocated - amount))
-        # Never drop the discount silently: it can only be booked against
-        # open invoices that cover amount + discount
-        if applied_discount < discount_amount - 0.005:
-            frappe.throw(_(
-                "Cash discount cannot be applied in full. Maximum allowed discount is {0} because open invoices do not cover the payment amount plus the discount."
-            ).format(flt(applied_discount, 2)))
-        if applied_discount > 0:
-            pe.append("deductions", {
-                "account": discount_account,
-                "cost_center": pe.cost_center or company_doc.cost_center,
-                "amount": applied_discount,
-            })
+        pe.append("deductions", {
+            "account": discount_account,
+            "cost_center": pe.cost_center or company_doc.cost_center,
+            "amount": discount_amount,
+        })
 
     if note:
         pe.custom_remarks = 1

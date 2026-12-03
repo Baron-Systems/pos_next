@@ -19,6 +19,13 @@ def update_sales_order_status_after_invoice(invoice_name):
     Returns:
         Dictionary with updated sales orders and their new statuses
     """
+    # This runs inside the invoice submission transaction. Never commit or
+    # roll back the whole transaction here: a full rollback would silently
+    # erase the just-submitted invoice. A savepoint lets us undo only the
+    # sales order status changes if something goes wrong.
+    savepoint = "so_status_after_invoice"
+    frappe.db.savepoint(savepoint)
+
     try:
         if not frappe.db.exists("Sales Invoice", invoice_name):
             frappe.throw(_("Sales Invoice {0} not found").format(invoice_name))
@@ -94,9 +101,7 @@ def update_sales_order_status_after_invoice(invoice_name):
                 "per_delivered": per_delivered,
                 "invoice_paid": invoice_paid
             })
-        
-        frappe.db.commit()
-        
+
         return {
             "success": True,
             "message": _("Updated {0} sales order(s)").format(len(updated_orders)),
@@ -104,7 +109,8 @@ def update_sales_order_status_after_invoice(invoice_name):
         }
         
     except Exception as e:
-        frappe.db.rollback()
+        # Undo only the status changes; the invoice stays intact
+        frappe.db.rollback(save_point=savepoint)
         frappe.log_error(frappe.get_traceback(), "Update Sales Order Status Error")
         return {
             "success": False,

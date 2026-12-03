@@ -11,6 +11,9 @@ from frappe.utils import cint, flt, nowdate
 @frappe.whitelist()
 def create_supplier(supplier_name, mobile_no=None, email_id=None, supplier_group=None, supplier_type="Company"):
     """Create a new Supplier."""
+    from pos_next.api.party_status import validate_party_creation_allowed
+
+    validate_party_creation_allowed("Supplier")
     if not supplier_name:
         frappe.throw(_("Supplier Name is required"))
 
@@ -123,6 +126,16 @@ def create_supplier_payment(supplier, company, amount, mode_of_payment="Cash", p
     if amount <= 0:
         frappe.throw(_("Amount must be greater than zero"))
 
+    # Disabled / frozen suppliers cannot be transacted from POS
+    from pos_next.api.party_status import validate_party_can_transact
+
+    validate_party_can_transact("Supplier", supplier)
+
+    # POS Profile must allow supplier payments (enforced here, not only in the UI)
+    from pos_next.api.profile_permissions import validate_profile_operation
+
+    validate_profile_operation("supplier_payment", pos_opening_shift)
+
     discount_amount = flt(discount_amount)
     discount_account = None
     if discount_amount > 0:
@@ -143,6 +156,11 @@ def create_supplier_payment(supplier, company, amount, mode_of_payment="Cash", p
     payable_account = get_party_account("Supplier", supplier, company)
     if not payable_account:
         frappe.throw(_("Payable Account not set for Supplier {0} in Company {1}").format(supplier, company))
+
+    # Accept English/Arabic cash names, same as customer payments
+    from pos_next.api.customer_payment import resolve_mode_of_payment
+
+    mode_of_payment = resolve_mode_of_payment(mode_of_payment)
 
     # Get mode of payment account
     mode_account = frappe.db.get_value("Mode of Payment Account", {"parent": mode_of_payment, "company": company}, "default_account")
@@ -217,23 +235,16 @@ def create_supplier_payment(supplier, company, amount, mode_of_payment="Cash", p
             })
             remaining -= alloc
 
-        # Discount received from supplier is income: negative deduction
-        # closes the difference_amount against the discount account
+        # Discount received from supplier is income: negative deduction.
+        # Whatever (cash + discount) does not settle open purchase invoices is
+        # kept by ERPNext as unallocated (advance) amount, so the full discount
+        # is always accepted.
         if discount_amount > 0:
-            total_allocated = sum(flt(ref.allocated_amount) for ref in pe.get("references", []))
-            applied_discount = min(discount_amount, max(0, total_allocated - amount))
-            # Never drop the discount silently: it can only be booked against
-            # open purchase invoices that cover amount + discount
-            if applied_discount < discount_amount - 0.005:
-                frappe.throw(_(
-                    "Cash discount cannot be applied in full. Maximum allowed discount is {0} because open purchase invoices do not cover the payment amount plus the discount."
-                ).format(flt(applied_discount, 2)))
-            if applied_discount > 0:
-                pe.append("deductions", {
-                    "account": discount_account,
-                    "cost_center": pe.cost_center or frappe.db.get_value("Company", company, "cost_center"),
-                    "amount": -applied_discount,
-                })
+            pe.append("deductions", {
+                "account": discount_account,
+                "cost_center": pe.cost_center or frappe.db.get_value("Company", company, "cost_center"),
+                "amount": -discount_amount,
+            })
 
     if note:
         pe.custom_remarks = 1

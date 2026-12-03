@@ -234,6 +234,11 @@ def make_invoice_from_sales_order(sales_order_name, pos_profile=None):
 		
 		# Create Sales Invoice from Sales Order
 		sales_invoice = make_sales_invoice(sales_order_name)
+
+		# Disabled / frozen customers cannot be transacted from POS
+		from pos_next.api.party_status import validate_party_can_transact
+
+		validate_party_can_transact("Customer", sales_invoice.customer)
 		
 		# Set POS-specific fields
 		sales_invoice.is_pos = 1

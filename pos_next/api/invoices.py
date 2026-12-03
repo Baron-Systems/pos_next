@@ -741,6 +741,11 @@ def update_invoice(data):
                 # Store coupon code on invoice for tracking
                 invoice_doc.coupon_code = coupon_code
 
+        # Disabled / frozen customers cannot be transacted from POS
+        from pos_next.api.party_status import validate_party_can_transact
+
+        validate_party_can_transact("Customer", invoice_doc.get("customer"))
+
         # Save as draft
         invoice_doc.flags.ignore_permissions = True
         frappe.flags.ignore_account_permission = True
@@ -1098,7 +1103,9 @@ def submit_invoice(invoice=None, data=None):
         original_invoice_payments = invoice.get('payments', [])
 
         # Get or create invoice
+        just_created = False
         if not invoice_name or not frappe.db.exists(doctype, invoice_name):
+            just_created = True
             created = update_invoice(json.dumps(invoice))
             if not created or not isinstance(created, dict):
                 frappe.throw(_("Failed to create invoice draft"))
@@ -1109,6 +1116,11 @@ def submit_invoice(invoice=None, data=None):
         else:
             invoice_doc = frappe.get_doc(doctype, invoice_name)
             invoice_doc.update(invoice)
+
+        # Disabled / frozen customers cannot be transacted from POS
+        from pos_next.api.party_status import validate_party_can_transact
+
+        validate_party_can_transact("Customer", invoice_doc.get("customer"))
 
         # Restore payments if ERPNext reset them (handle both regular and return invoices)
         payments_restored = False
@@ -1143,8 +1155,22 @@ def submit_invoice(invoice=None, data=None):
             if payments_restored:
                 invoice_doc.save()
 
+        # Performance: when update_invoice() just created this invoice in the same
+        # request, it already ran the full ERPNext validation on the same data, so
+        # a second full save() before submit is redundant. Returns are excluded
+        # (batch auto-assignment and the return payment-sign handling below change
+        # the document and need validation), as are Sales Orders.
+        # When skipping, totals/paid/outstanding are kept as ERPNext computed them
+        # during that validation instead of being recalculated by hand here.
+        skip_revalidation = (
+            just_created
+            and doctype == "Sales Invoice"
+            and not invoice_doc.get("is_return")
+            and not payments_restored
+        )
+
         # Recalculate paid_amount for all invoices (including returns with negative payments)
-        if doctype == "Sales Invoice" and invoice_doc.get('payments'):
+        if doctype == "Sales Invoice" and invoice_doc.get('payments') and not skip_revalidation:
             invoice_doc.paid_amount = flt(sum(p.amount for p in invoice_doc.payments))
             invoice_doc.base_paid_amount = flt(sum(p.base_amount or 0 for p in invoice_doc.payments))
             invoice_doc.outstanding_amount = flt(invoice_doc.rounded_total or invoice_doc.grand_total) - flt(invoice_doc.paid_amount) + flt(invoice_doc.change_amount)
@@ -1201,15 +1227,19 @@ def submit_invoice(invoice=None, data=None):
                         )
 
             # Calculate paid_amount from payments for all POS invoices (including returns)
-            invoice_doc.paid_amount = flt(sum(p.amount for p in invoice_doc.payments))
-            invoice_doc.base_paid_amount = flt(
-                sum(p.base_amount or 0 for p in invoice_doc.payments)
-            )
-            invoice_doc.outstanding_amount = flt(invoice_doc.rounded_total or invoice_doc.grand_total) - flt(invoice_doc.paid_amount) + flt(invoice_doc.change_amount)
+            if not skip_revalidation:
+                invoice_doc.paid_amount = flt(sum(p.amount for p in invoice_doc.payments))
+                invoice_doc.base_paid_amount = flt(
+                    sum(p.base_amount or 0 for p in invoice_doc.payments)
+                )
+                invoice_doc.outstanding_amount = flt(invoice_doc.rounded_total or invoice_doc.grand_total) - flt(invoice_doc.paid_amount) + flt(invoice_doc.change_amount)
 
         # Handle sales team (multiple sales persons)
+        # When skipping revalidation, update_invoice() already built the sales team
+        # from this same data and ERPNext computed its allocated amounts; rebuilding
+        # it here without validation would lose those amounts.
         sales_team_data = invoice.get("sales_team") or data.get("sales_team")
-        if sales_team_data and isinstance(sales_team_data, list):
+        if sales_team_data and isinstance(sales_team_data, list) and not skip_revalidation:
             # Clear existing sales team entries
             invoice_doc.sales_team = []
 
@@ -1266,14 +1296,15 @@ def submit_invoice(invoice=None, data=None):
                 )
                 return
             return _original_set_total(self, total_amount_to_pay)
-        _taxes_calc_cls.set_total_amount_to_default_mop = _skip_set_total_for_returns
-        try:
-            # Save before submit
-            invoice_doc.flags.ignore_permissions = True
-            frappe.flags.ignore_account_permission = True
-            invoice_doc.save()
-        finally:
-            _taxes_calc_cls.set_total_amount_to_default_mop = _original_set_total
+        invoice_doc.flags.ignore_permissions = True
+        frappe.flags.ignore_account_permission = True
+        if not skip_revalidation:
+            _taxes_calc_cls.set_total_amount_to_default_mop = _skip_set_total_for_returns
+            try:
+                # Save before submit
+                invoice_doc.save()
+            finally:
+                _taxes_calc_cls.set_total_amount_to_default_mop = _original_set_total
 
         # Ensure payments table matches original data exactly AFTER save so ERPNext validate can't reset it
         if original_invoice_payments and hasattr(invoice_doc, 'payments') and doctype == "Sales Invoice":
@@ -1301,6 +1332,22 @@ def submit_invoice(invoice=None, data=None):
             finally:
                 invoice_doc.flags.ignore_validate = old_ignore_validate
 
+        # POS Profile allow-settings (returns, credit / partial sales) enforced on the server
+        from pos_next.api.profile_permissions import validate_invoice_operation
+
+        validate_invoice_operation(
+            invoice_doc,
+            flt((data or {}).get("redeemed_customer_credit") or (invoice or {}).get("redeemed_customer_credit")),
+        )
+
+        # Credit limit: validate hooks are skipped on this submit, so check explicitly
+        from pos_next.api import credit_limit
+
+        if invoice_doc.doctype == "Sales Invoice":
+            credit_limit.check_sales_invoice(invoice_doc)
+        elif invoice_doc.doctype == "Sales Order":
+            credit_limit.check_sales_order(invoice_doc)
+
         # Submit invoice - temporarily ignore validate to prevent ERPNext from resetting payments
         old_ignore_validate = getattr(invoice_doc.flags, 'ignore_validate', False)
         invoice_doc.flags.ignore_validate = True
@@ -1312,7 +1359,10 @@ def submit_invoice(invoice=None, data=None):
 
 
         # Update linked sales orders status after successful submission
-        if doctype == "Sales Invoice":
+        # (only when an item is actually linked to a Sales Order)
+        if doctype == "Sales Invoice" and any(
+            item.get("sales_order") for item in invoice_doc.get("items", [])
+        ):
             try:
                 from pos_next.api.sales_order_status import update_sales_order_status_after_invoice
                 status_update = update_sales_order_status_after_invoice(invoice_doc.name)

@@ -46,6 +46,8 @@ export const usePOSSettingsStore = defineStore("posSettings", () => {
 		allow_supplier_payment: 0,
 		allow_stock_lookup: 0,
 		allow_shift_expense: 0,
+		allow_create_customer: 1,
+		allow_create_supplier: 1,
 		fetch_coupon: 0,
 		// Printing
 		allow_print_last_invoice: 0,
@@ -193,6 +195,13 @@ export const usePOSSettingsStore = defineStore("posSettings", () => {
 	)
 	const allowSupplierPayment = computed(() =>
 		Boolean(settings.value.allow_supplier_payment),
+	)
+	// Default to allowed when the setting is missing (older profiles / cache)
+	const allowCreateCustomer = computed(
+		() => Number(settings.value.allow_create_customer ?? 1) !== 0,
+	)
+	const allowCreateSupplier = computed(
+		() => Number(settings.value.allow_create_supplier ?? 1) !== 0,
 	)
 	const allowStockLookup = computed(() =>
 		Boolean(settings.value.allow_stock_lookup),
@@ -368,6 +377,8 @@ export const usePOSSettingsStore = defineStore("posSettings", () => {
 			allow_supplier_payment: 0,
 			allow_stock_lookup: 0,
 			allow_shift_expense: 0,
+			allow_create_customer: 1,
+			allow_create_supplier: 1,
 			fetch_coupon: 0,
 			allow_print_last_invoice: 0,
 			silent_print: 0,
@@ -494,6 +505,8 @@ export const usePOSSettingsStore = defineStore("posSettings", () => {
 		allowDuplicateCustomerNames,
 		allowCustomerPayment,
 		allowSupplierPayment,
+		allowCreateCustomer,
+		allowCreateSupplier,
 		allowStockLookup,
 		allowShiftExpense,
 		fetchCoupon,

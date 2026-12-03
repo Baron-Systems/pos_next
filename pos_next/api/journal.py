@@ -21,6 +21,11 @@ def create_cash_to_card_transfer(company, from_mode_of_payment, to_mode_of_payme
     if from_mode_of_payment == to_mode_of_payment:
         frappe.throw(_("Source and target payment methods must be different"))
 
+    # Transfers need an open POS shift
+    from pos_next.api.profile_permissions import validate_profile_operation
+
+    validate_profile_operation("transfer", pos_opening_shift)
+
     amount = flt(amount)
     if amount <= 0:
         frappe.throw(_("Amount must be greater than zero"))
@@ -133,6 +138,11 @@ def create_shift_expense(company, mode_of_payment, expense_account, amount, expe
         frappe.throw(_("Payment method is required"))
     if not expense_account:
         frappe.throw(_("Expense account is required"))
+
+    # POS Profile must allow shift expenses (enforced here, not only in the UI)
+    from pos_next.api.profile_permissions import validate_profile_operation
+
+    validate_profile_operation("shift_expense", pos_opening_shift)
 
     amount = flt(amount)
     if amount <= 0:

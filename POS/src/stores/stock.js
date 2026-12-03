@@ -115,9 +115,10 @@ export const useStockStore = defineStore('stock', () => {
 
 		refreshing.value = true
 
-		// Snapshot current reservations to restore after fetch
-		const reservationSnapshot = new Map(reserved.value)
-
+		// Reservations are intentionally NOT snapshotted/restored here: update()
+		// only touches server stock, and restoring an old snapshot would wipe
+		// reservations made for a new cart while this refresh runs in the
+		// background after an invoice submission.
 		try {
 			const codesToRefresh = itemCodes || Array.from(server.value.keys())
 			if (!codesToRefresh.length) return
@@ -136,14 +137,9 @@ export const useStockStore = defineStore('stock', () => {
 			// Update IndexedDB and wait for timestamp update
 			await offlineWorker.updateStockQuantities(stockData).catch(() => {})
 
-			// Restore reservations after fetch completes
-			reserved.value = reservationSnapshot
-
 			log.success(`Refreshed ${stockData.length} items`)
 		} catch (error) {
 			log.error('Refresh failed', error)
-			// Restore reservations even on error
-			reserved.value = reservationSnapshot
 		} finally {
 			refreshing.value = false
 		}

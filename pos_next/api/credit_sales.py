@@ -352,43 +352,69 @@ def _create_credit_allocation_journal_entry(invoice_doc, original_invoice_name, 
 
 def _create_payment_entry_from_advance(invoice_doc, payment_entry_name, amount):
 	"""
-	Allocate existing advance Payment Entry to invoice.
-	Updates the Payment Entry to add reference to the invoice.
+	Allocate an existing advance Payment Entry to the invoice.
+
+	Uses ERPNext's official reconciliation (same as the Payment Reconciliation
+	tool), so the Payment Ledger, the invoice outstanding amount and later
+	cancellation/unlinking all stay correct.
 
 	Args:
-		invoice_doc: Sales Invoice document
+		invoice_doc: Sales Invoice document (submitted)
 		payment_entry_name: Payment Entry with unallocated amount
 		amount: Amount to allocate
 
 	Returns:
 		str: Payment Entry name
 	"""
-	# Get payment entry
+	from erpnext.accounts.utils import reconcile_against_document
+
+	amount = flt(amount)
 	payment_entry = frappe.get_doc("Payment Entry", payment_entry_name)
 
-	# Check if already allocated
-	if payment_entry.unallocated_amount < amount:
+	if (
+		payment_entry.docstatus != 1
+		or payment_entry.payment_type != "Receive"
+		or payment_entry.party_type != "Customer"
+		or payment_entry.party != invoice_doc.customer
+		or payment_entry.company != invoice_doc.company
+	):
+		frappe.throw(
+			_("Payment Entry {0} is not a valid advance for customer {1}").format(
+				payment_entry_name, invoice_doc.customer
+			)
+		)
+
+	if flt(payment_entry.unallocated_amount) < amount:
 		frappe.throw(
 			_("Payment Entry {0} has insufficient unallocated amount").format(
 				payment_entry_name
 			)
 		)
 
-	# Add reference to invoice
-	payment_entry.append("references", {
-		"reference_doctype": "Sales Invoice",
-		"reference_name": invoice_doc.name,
-		"total_amount": invoice_doc.grand_total,
-		"outstanding_amount": invoice_doc.outstanding_amount,
-		"allocated_amount": amount,
-	})
-
-	# Recalculate unallocated amount
-	payment_entry.set_amounts()
-
-	payment_entry.flags.ignore_permissions = True
-	payment_entry.flags.ignore_validate_update_after_submit = True
-	payment_entry.save()
+	reconcile_against_document(
+		[
+			frappe._dict(
+				{
+					"voucher_type": "Payment Entry",
+					"voucher_no": payment_entry.name,
+					"voucher_detail_no": None,  # the unallocated part of the advance
+					"against_voucher_type": "Sales Invoice",
+					"against_voucher": invoice_doc.name,
+					"account": invoice_doc.debit_to,  # receivable account of the invoice
+					"party_type": "Customer",
+					"party": invoice_doc.customer,
+					"dr_or_cr": "credit_in_account_currency",
+					"unreconciled_amount": flt(payment_entry.unallocated_amount),
+					"unadjusted_amount": flt(payment_entry.unallocated_amount),
+					"allocated_amount": amount,
+					"exchange_rate": flt(invoice_doc.conversion_rate) or 1,
+					"difference_amount": 0,
+					"difference_posting_date": invoice_doc.posting_date,
+					"cost_center": payment_entry.cost_center,
+				}
+			)
+		]
+	)
 
 	frappe.msgprint(
 		_("Payment Entry {0} allocated to invoice").format(payment_entry.name),

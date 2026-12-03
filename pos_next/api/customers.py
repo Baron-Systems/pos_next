@@ -57,7 +57,7 @@ def get_customers(search_term="", pos_profile=None, limit=None):
         result = frappe.get_all(
             "Customer",
             filters=filters,
-            fields=["name", "customer_name", "mobile_no", "email_id", "id_no"],
+            fields=["name", "customer_name", "mobile_no", "email_id", "id_no", "is_frozen"],
             limit=customer_limit or None,  # None means no limit
             order_by="customer_name asc",
         )
@@ -91,6 +91,10 @@ def create_customer(customer_name, mobile_no=None, email_id=None, customer_group
 
     if not customer_name:
         frappe.throw(_("Customer name is required"))
+
+    from pos_next.api.party_status import validate_party_creation_allowed
+
+    validate_party_creation_allowed("Customer")
 
     # Auto-assign loyalty program based on company
     loyalty_program = None
@@ -274,6 +278,9 @@ def create_customer_with_contact_api(
     Returns:
         dict: Created customer with contact details
     """
+    from pos_next.api.party_status import validate_party_creation_allowed
+
+    validate_party_creation_allowed("Customer")
     frappe.logger().info(
         f"[POS-ABS] create_customer_with_contact_api called: name={customer_name}, mobile={mobile_no}"
     )

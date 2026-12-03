@@ -398,6 +398,11 @@ def create_payment_entry(
     except frappe.DoesNotExistError:
         frappe.throw(_("Invoice {0} does not exist").format(invoice_name))
 
+    # Disabled / frozen customers cannot be transacted from POS
+    from pos_next.api.party_status import validate_party_can_transact
+
+    validate_party_can_transact("Customer", invoice.customer)
+
     # Validate invoice state
     if invoice.docstatus != 1:
         frappe.throw(_("Invoice must be submitted before adding payments"))

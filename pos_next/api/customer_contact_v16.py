@@ -460,6 +460,9 @@ def create_customer_v16_api(
     company=None
 ):
     """API wrapper for creating customer with v16 compatibility."""
+    from pos_next.api.party_status import validate_party_creation_allowed
+
+    validate_party_creation_allowed("Customer")
     return create_customer_with_contact_v16(
         customer_name=customer_name,
         mobile_no=mobile_no,

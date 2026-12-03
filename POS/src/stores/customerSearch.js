@@ -201,6 +201,11 @@ export const useCustomerSearchStore = defineStore("customerSearch", () => {
 			if (cachedCustomers && cachedCustomers.length > 0) {
 				allCustomers.value = cachedCustomers
 				log.debug(`Loaded ${cachedCustomers.length} customers from cache`)
+				// Refresh from server in the background so customers disabled or
+				// frozen since the last sync don't linger in the local cache
+				if (!isOffline()) {
+					refreshCustomersFromServer(posProfile)
+				}
 			} else if (!isOffline()) {
 				// Fetch from server if cache is empty and online
 				const response = await call("pos_next.api.customers.get_customers", {
@@ -231,6 +236,35 @@ export const useCustomerSearchStore = defineStore("customerSearch", () => {
 			allCustomers.value = []
 		} finally {
 			loading.value = false
+		}
+	}
+
+	/**
+	 * Replace the local customer list and IndexedDB cache with the server list
+	 * (server only returns enabled customers, with their is_frozen flag).
+	 */
+	async function refreshCustomersFromServer(posProfile) {
+		try {
+			const response = await call("pos_next.api.customers.get_customers", {
+				pos_profile: posProfile,
+				search_term: "",
+				start: 0,
+				limit: 0,
+			})
+			const list = response?.message || response
+			if (!Array.isArray(list)) return
+
+			allCustomers.value = list
+			searchIndex.value.clear()
+			resultCache.value.clear()
+
+			await offlineWorker.clearCustomersCache()
+			if (list.length) {
+				await offlineWorker.cacheCustomers(list)
+			}
+			log.debug(`Refreshed ${list.length} customers from server`)
+		} catch (error) {
+			log.warn("Background customer refresh failed:", error)
 		}
 	}
 
