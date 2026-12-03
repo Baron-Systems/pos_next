@@ -8,8 +8,10 @@
 
 		<!-- Main App -->
 		<template v-else>
-			<!-- Header -->
+			<!-- Top bar: only when no shift is open (the sidebar, which holds these
+			     controls during a shift, is not shown then). -->
 			<POSHeader
+				v-if="!shiftStore.hasOpenShift"
 				:current-time="shiftStore.currentTime"
 				:shift-duration="shiftStore.shiftDuration"
 				:has-open-shift="shiftStore.hasOpenShift"
@@ -37,147 +39,13 @@
 				@price-list-change="handlePriceListChange"
 				@toggle-sidebar="mobileSidebarOpen = !mobileSidebarOpen"
 			>
-				<template #menu-items>
-					<button
-						v-if="shiftStore.hasOpenShift"
-						@click="uiStore.showOpenShiftDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
-					>
-						<svg
-							class="w-5 h-5 text-brand-link"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-							/>
-						</svg>
-						<span>{{ __("View Shift") }}</span>
-					</button>
-					<button
-						@click="uiStore.showDraftDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors relative"
-					>
-						<svg
-							class="w-5 h-5 text-brand-link"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-							/>
-						</svg>
-						<span>{{ __("Draft Invoices") }}</span>
-						<span
-							v-if="draftsStore.draftsCount > 0"
-							class="ms-auto text-xs bg-brand text-white px-1.5 py-0.5 rounded-full"
-						>
-							{{ draftsStore.draftsCount }}
-						</span>
-					</button>
-					<button
-						@click="uiStore.showHistoryDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
-					>
-						<svg
-							class="w-5 h-5 text-brand-link"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-							/>
-						</svg>
-						<span>{{ __("Invoice History") }}</span>
-					</button>
-					<button
-						v-if="offlineStore.pendingInvoicesCount > 0"
-						@click="
-							uiStore.showOfflineInvoicesDialog = true;
-							offlineStore.loadPendingInvoices();
-						"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors relative"
-					>
-						<svg
-							class="w-5 h-5 text-warning"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-							/>
-						</svg>
-						<span>{{ __("Offline Invoices") }}</span>
-						<span
-							class="ms-auto text-xs bg-warning text-white px-1.5 py-0.5 rounded-full"
-						>
-							{{ offlineStore.pendingInvoicesCount }}
-						</span>
-					</button>
-					<button
-						@click="uiStore.showReturnDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-danger-soft flex items-center gap-3 transition-colors"
-					>
-						<svg
-							class="w-5 h-5 text-danger"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
-							/>
-						</svg>
-						<span>{{ __("Return Invoice") }}</span>
-					</button>
-				</template>
-				<template #additional-actions>
-					<button
-						@click="handleCloseShift()"
-						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors"
-					>
-						<svg
-							class="w-5 h-5 text-warning"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-							/>
-						</svg>
-						<span>{{ __("Close Shift") }}</span>
-					</button>
-				</template>
 			</POSHeader>
 
 			<!-- Main Content: Responsive Layout -->
 			<div
 				v-if="shiftStore.hasOpenShift"
 				class="flex-1 flex overflow-hidden relative"
-				style="max-height: calc(100vh - 60px - var(--header-height, 60px))"
+				style="max-height: calc(100vh - 60px)"
 			>
 				<!-- Icon-Only Management Slider - Always Visible -->
 				<ManagementSlider
@@ -188,7 +56,170 @@
 					@menu-clicked="mobileSidebarOpen = false; handleManagementMenuClick($event)"
 					@toggle-cart-only="mobileSidebarOpen = false; handleToggleCartOnly()"
 					@close="mobileSidebarOpen = false"
-				/>
+				>
+					<template #footer>
+						<SidebarConnection
+							:is-offline="offlineStore.isOffline"
+							:is-syncing="offlineStore.isSyncing"
+							:pending-invoices-count="offlineStore.pendingInvoicesCount"
+							@sync-click="handleSyncClick"
+						/>
+						<SidebarUserMenu
+							:user-name="userName"
+							:user-image="userImage"
+							:profile-name="shiftStore.profileName"
+							:current-time="shiftStore.currentTime"
+							:shift-duration="shiftStore.shiftDuration"
+							:is-offline="offlineStore.isOffline"
+							:cache-syncing="itemStore.cacheSyncing"
+							:cache-stats="itemStore.cacheStats"
+							:stock-sync-active="isStockSyncActive"
+							:is-refreshing="stockStore.refreshing"
+							:show-success-dialog="showSuccessDialogEnabled"
+							@refresh-click="handleRefresh"
+							@printer-click="uiStore.showHistoryDialog = true"
+							@toggle-success-dialog="showSuccessDialogEnabled = !showSuccessDialogEnabled"
+							@clear-cache="handleClearCache"
+							@logout="uiStore.showLogoutDialog = true"
+							@menu-closed="mobileSidebarOpen = false"
+						>
+						<template #menu-items>
+							<button
+								v-if="shiftStore.hasOpenShift"
+								@click="uiStore.showOpenShiftDialog = true"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
+							>
+								<svg
+									class="w-5 h-5 text-brand-link"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+									/>
+								</svg>
+								<span>{{ __("View Shift") }}</span>
+							</button>
+							<button
+								@click="uiStore.showDraftDialog = true"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors relative"
+							>
+								<svg
+									class="w-5 h-5 text-brand-link"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+									/>
+								</svg>
+								<span>{{ __("Draft Invoices") }}</span>
+								<span
+									v-if="draftsStore.draftsCount > 0"
+									class="ms-auto text-xs bg-brand text-white px-1.5 py-0.5 rounded-full"
+								>
+									{{ draftsStore.draftsCount }}
+								</span>
+							</button>
+							<button
+								@click="uiStore.showHistoryDialog = true"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
+							>
+								<svg
+									class="w-5 h-5 text-brand-link"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+									/>
+								</svg>
+								<span>{{ __("Invoice History") }}</span>
+							</button>
+							<button
+								v-if="offlineStore.pendingInvoicesCount > 0"
+								@click="
+									uiStore.showOfflineInvoicesDialog = true;
+									offlineStore.loadPendingInvoices();
+								"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors relative"
+							>
+								<svg
+									class="w-5 h-5 text-warning"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+									/>
+								</svg>
+								<span>{{ __("Offline Invoices") }}</span>
+								<span
+									class="ms-auto text-xs bg-warning text-white px-1.5 py-0.5 rounded-full"
+								>
+									{{ offlineStore.pendingInvoicesCount }}
+								</span>
+							</button>
+							<button
+								@click="uiStore.showReturnDialog = true"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-danger-soft flex items-center gap-3 transition-colors"
+							>
+								<svg
+									class="w-5 h-5 text-danger"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
+									/>
+								</svg>
+								<span>{{ __("Return Invoice") }}</span>
+							</button>
+						</template>
+						<template #additional-actions>
+							<button
+								@click="handleCloseShift()"
+								class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors"
+							>
+								<svg
+									class="w-5 h-5 text-warning"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+									/>
+								</svg>
+								<span>{{ __("Close Shift") }}</span>
+							</button>
+						</template>
+						</SidebarUserMenu>
+					</template>
+				</ManagementSlider>
 
 				<!-- Main Content Container -->
 				<div
@@ -199,6 +230,15 @@
 					<div
 						class="lg:hidden bg-pos-card border-b border-pos-line flex shadow-sm sticky top-0 z-[100]"
 					>
+						<button
+							type="button"
+							@click="mobileSidebarOpen = !mobileSidebarOpen"
+							class="w-12 flex-shrink-0 flex items-center justify-center bg-pos-sidebar text-pos-sidebar-fg active:bg-brand-hover touch-manipulation"
+							:aria-label="__('Menu')"
+							:title="__('Menu')"
+						>
+							<FeatherIcon name="menu" class="w-5 h-5" />
+						</button>
 						<button
 							@click="handleTabSwitch('items')"
 							:class="[
@@ -285,7 +325,11 @@
 								:cart-items="cartStore.invoiceItems"
 								:currency="shiftStore.profileCurrency"
 								:compact="cartOnly"
+								:price-lists="priceListStore.priceListOptions"
+								:selected-price-list="priceListStore.activePriceList"
+								:has-multiple-price-lists="priceListStore.hasMultiplePriceLists"
 								@item-selected="handleItemSelected"
+								@price-list-change="handlePriceListChange"
 							/>
 						</div>
 					</keep-alive>
@@ -328,6 +372,11 @@
 							]"
 							style="min-width: 300px; contain: layout style paint"
 						>
+							<!-- Barcode box lands here in "cart only" mode (moved from the old top bar) -->
+							<div
+								id="cart-only-search-target"
+								:class="cartOnly ? 'flex-shrink-0 px-3 pt-3 empty:hidden' : 'hidden'"
+							></div>
 							<InvoiceCart
 								:items="cartStore.invoiceItems"
 								:customer="cartStore.customer"
@@ -1042,6 +1091,8 @@ import LoadingSpinner from "@/components/common/LoadingSpinner.vue";
 import POSFooter from "@/components/common/POSFooter.vue";
 import ManagementSlider from "@/components/pos/ManagementSlider.vue";
 import POSHeader from "@/components/pos/POSHeader.vue";
+import SidebarConnection from "@/components/pos/SidebarConnection.vue";
+import SidebarUserMenu from "@/components/pos/SidebarUserMenu.vue";
 import BatchSerialDialog from "@/components/sale/BatchSerialDialog.vue";
 import CouponDialog from "@/components/sale/CouponDialog.vue";
 import CashToCardTransferDialog from "@/components/sale/CashToCardTransferDialog.vue";
@@ -1075,7 +1126,7 @@ import { useUserData } from "@/data/user";
 import { parseError } from "@/utils/errorHandler";
 import { offlineWorker } from "@/utils/offline/workerClient";
 import { printInvoice, printInvoiceByName } from "@/utils/printInvoice";
-import { Button, Dialog, createResource } from "frappe-ui";
+import { Button, Dialog, FeatherIcon, createResource } from "frappe-ui";
 import { call } from "@/utils/apiWrapper";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useToast } from "@/composables/useToast";

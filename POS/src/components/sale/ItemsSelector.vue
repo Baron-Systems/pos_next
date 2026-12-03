@@ -1,7 +1,8 @@
 <template>
 	<div class="flex flex-col h-full bg-pos-bg">
 		<!-- Item Groups Filter: searchable dropdown -->
-		<div v-if="!compact" class="px-1.5 sm:px-3 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 bg-pos-card border-b border-pos-line">
+		<div v-if="!compact" class="px-1.5 sm:px-3 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 bg-pos-card border-b border-pos-line flex items-center gap-2">
+			<div class="w-64 max-w-full min-w-0">
 			<SelectInput
 				:model-value="selectedItemGroup || ''"
 				:options="itemGroupOptions"
@@ -12,6 +13,28 @@
 				select-class="!h-9 !text-sm !bg-pos-card !border-pos-muted/30 hover:!bg-pos-bg"
 				@change="(group) => itemStore.setSelectedItemGroup(group || null)"
 			/>
+			</div>
+			<!-- Full screen on/off -->
+			<button
+				type="button"
+				@click="toggleFullscreen"
+				class="h-9 w-9 flex-shrink-0 flex items-center justify-center rounded-control border border-pos-muted/30 bg-pos-card text-pos-fg hover:bg-pos-bg hover:text-brand-link transition-colors"
+				:title="isFullscreen ? __('Exit Full Screen') : __('Full Screen')"
+				:aria-label="isFullscreen ? __('Exit Full Screen') : __('Full Screen')"
+			>
+				<FeatherIcon :name="isFullscreen ? 'minimize' : 'maximize'" class="w-4 h-4" />
+			</button>
+			<!-- Price list (only when the profile has several) -->
+			<div v-if="hasMultiplePriceLists" class="w-32 sm:w-44 flex-shrink-0">
+			<SelectInput
+				:model-value="selectedPriceList"
+				:options="priceListOptions"
+				:placeholder="__('Price List')"
+				:title="__('Price List')"
+				select-class="!h-9 !text-sm !bg-brand-soft !border-brand/20 hover:!bg-brand/15"
+				@change="emit('price-list-change', $event)"
+			/>
+			</div>
 		</div>
 
 		<!-- Cache Sync Indicator -->
@@ -582,7 +605,24 @@ import { useToast } from "@/composables/useToast"
 import { useFavoriteItems } from "@/composables/useFavoriteItems"
 import { playErrorBeep, prepareAudioContext } from "@/utils/sounds"
 import { storeToRefs } from "pinia"
+import { FeatherIcon } from "frappe-ui"
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue"
+
+// Full screen toggle (stays in sync when the user leaves with Esc/F11)
+const isFullscreen = ref(!!document.fullscreenElement)
+function syncFullscreen() {
+	isFullscreen.value = !!document.fullscreenElement
+}
+async function toggleFullscreen() {
+	try {
+		if (document.fullscreenElement) await document.exitFullscreen()
+		else await document.documentElement.requestFullscreen()
+	} catch (e) {
+		console.warn("Full screen not available:", e)
+	}
+}
+document.addEventListener("fullscreenchange", syncFullscreen)
+onUnmounted(() => document.removeEventListener("fullscreenchange", syncFullscreen))
 import {
 	createOptimizedClickHandler,
 	throttleRAF,
@@ -604,9 +644,26 @@ const props = defineProps({
 		type: Boolean,
 		default: false,
 	},
+	// Price list selector (moved here from the removed top bar)
+	priceLists: {
+		type: Array,
+		default: () => [],
+	},
+	selectedPriceList: {
+		type: String,
+		default: null,
+	},
+	hasMultiplePriceLists: {
+		type: Boolean,
+		default: false,
+	},
 })
 
-const emit = defineEmits(["item-selected"])
+const emit = defineEmits(["item-selected", "price-list-change"])
+
+const priceListOptions = computed(() =>
+	props.priceLists.map((pl) => ({ value: pl.price_list, label: pl.price_list })),
+)
 
 // Use composables
 const { getStockStatus } = useStock()

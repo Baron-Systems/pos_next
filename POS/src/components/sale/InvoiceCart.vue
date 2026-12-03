@@ -493,24 +493,8 @@
 				v-if="items.length === 0"
 				class="flex flex-col items-center justify-center h-full px-3 sm:px-4 py-6"
 			>
-				<!-- Empty Cart Icon & Message -->
-				<div
-					class="w-14 h-14 sm:w-16 sm:h-16 bg-pos-bg rounded-full flex items-center justify-center mb-3"
-				>
-					<svg
-						class="h-7 w-7 sm:h-8 sm:w-8 text-pos-muted/70"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke-width="2"
-							d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-						/>
-					</svg>
-				</div>
+				<!-- Empty cart: the Baron mark draws itself (loop) -->
+				<BaronLogo mode="loop" class="w-20 h-20 sm:w-24 sm:h-24 mb-3" />
 				<p class="text-xs sm:text-sm font-semibold text-pos-fg mb-1">
 					{{ __("Your cart is empty") }}
 				</p>
@@ -1367,6 +1351,7 @@
  * IMPORTS
  * ============================================================================
  */
+import BaronLogo from "@/components/common/BaronLogo.vue";
 import { usePOSCartStore } from "@/stores/posCart";
 import { usePOSSettingsStore } from "@/stores/posSettings";
 import { usePOSOffersStore } from "@/stores/posOffers";

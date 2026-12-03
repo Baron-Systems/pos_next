@@ -6,13 +6,22 @@
 		@click="emit('close')"
 	></div>
 
-	<!-- Icon-Only Sidebar - Always visible on desktop, drawer on mobile (toggled from header) -->
+	<!-- Icon-Only Sidebar - Always visible on desktop, drawer on mobile (toggled from the tab bar).
+	     Replaces the old top bar: logo on top, page buttons in the middle,
+	     connection status + user menu at the bottom (#footer slot). -->
 	<div
 		:class="[
-			'w-16 flex-shrink-0 bg-pos-sidebar border-e border-white/10 flex-col items-center py-4 gap-2 lg:flex lg:static lg:shadow-none lg:overflow-visible',
+			'w-16 flex-shrink-0 bg-pos-sidebar border-e border-white/10 flex-col items-stretch lg:flex lg:static lg:shadow-none lg:overflow-visible',
 			mobileOpen ? 'flex absolute inset-y-0 start-0 z-[150] shadow-xl overflow-y-auto' : 'hidden'
 		]"
 	>
+		<!-- Logo (draws in once) with the gold logo rule -->
+		<div class="relative h-16 flex-shrink-0 flex items-center justify-center after:absolute after:bottom-0 after:inset-x-3 after:h-[2px] after:rounded-full after:bg-gold">
+			<BaronLogo mode="once" class="w-9 h-9" />
+		</div>
+
+		<!-- Page buttons; scroll only on short screens so tooltips are not clipped on tall ones -->
+		<nav class="flex-1 min-h-0 flex flex-col items-center gap-2 py-3 [@media(max-height:780px)]:overflow-y-auto [@media(max-height:780px)]:overflow-x-hidden">
 		<!-- Promotions -->
 		<button
 			@click="handleMenuClick('promotions')"
@@ -224,10 +233,17 @@
 				{{ __('Settings') }}
 			</div>
 		</button>
+		</nav>
+
+		<!-- Always-visible footer: connection status + user menu -->
+		<div v-if="$slots.footer" class="flex-shrink-0 flex flex-col items-center gap-1.5 py-2 border-t border-white/10">
+			<slot name="footer"></slot>
+		</div>
 	</div>
 </template>
 
 <script setup>
+import BaronLogo from "@/components/common/BaronLogo.vue"
 import { usePOSSettingsStore } from "@/stores/posSettings"
 import { FeatherIcon } from "frappe-ui"
 import { ref } from "vue"

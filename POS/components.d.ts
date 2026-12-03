@@ -60,6 +60,8 @@ declare module 'vue' {
     ShiftNotesDialog: typeof import('./src/components/sale/ShiftNotesDialog.vue')['default']
     ShiftOpeningDialog: typeof import('./src/components/ShiftOpeningDialog.vue')['default']
     ShiftPasswordDialog: typeof import('./src/components/ShiftPasswordDialog.vue')['default']
+    SidebarConnection: typeof import('./src/components/pos/SidebarConnection.vue')['default']
+    SidebarUserMenu: typeof import('./src/components/pos/SidebarUserMenu.vue')['default']
     StatusBadge: typeof import('./src/components/common/StatusBadge.vue')['default']
     SupplierPaymentDialog: typeof import('./src/components/sale/SupplierPaymentDialog.vue')['default']
     SupplierSection: typeof import('./src/components/sale/SupplierSection.vue')['default']
