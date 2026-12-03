@@ -207,7 +207,6 @@
           </Button>
           <Button
             v-if="hasOpenShift"
-            theme="blue"
             variant="solid"
             @click="logoutWithCloseShift"
           >

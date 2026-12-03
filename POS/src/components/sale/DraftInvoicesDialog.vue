@@ -145,7 +145,7 @@
 				<Button class="flex-1" variant="subtle" @click="showNoteDialog = false">
 					{{ __('Cancel') }}
 				</Button>
-				<Button class="flex-1" variant="solid" theme="blue" @click="saveNote">
+				<Button class="flex-1" variant="solid" @click="saveNote">
 					{{ __('Save') }}
 				</Button>
 			</div>

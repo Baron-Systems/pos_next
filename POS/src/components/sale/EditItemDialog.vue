@@ -12,7 +12,7 @@
 					<Transition name="dialog-content">
 						<div
 							v-if="show"
-							class="my-8 inline-block w-full max-w-md transform overflow-hidden rounded-xl bg-pos-card text-left align-middle shadow-xl dialog-content z-dialog-content"
+							class="my-8 inline-block w-full max-w-md transform overflow-hidden rounded-xl bg-pos-card text-start align-middle shadow-xl dialog-content z-dialog-content"
 						>
 							<!-- Header - matching frappe-ui Dialog style -->
 							<div class="bg-pos-card px-4 pb-6 pt-5 sm:px-6">
@@ -20,7 +20,7 @@
 									<div class="w-full flex-1">
 										<div class="mb-6 flex items-center justify-between">
 											<div class="flex items-center space-x-2">
-												<h3 class="text-2xl font-semibold leading-6 text-pos-fg">
+												<h3 data-dialog-title class="text-2xl font-semibold leading-6 text-pos-fg">
 													{{ __('تعديل تفاصيل المنتج') }}
 												</h3>
 											</div>

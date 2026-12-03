@@ -224,7 +224,7 @@
 				<Button class="flex-1" variant="subtle" @click="cancel">
 					{{ __('Cancel') }}
 				</Button>
-				<Button class="flex-1" variant="solid" theme="blue" @click="confirm" :disabled="!selectedOption">
+				<Button class="flex-1" variant="solid" @click="confirm" :disabled="!selectedOption">
 					{{ confirmButtonText }}
 				</Button>
 			</div>

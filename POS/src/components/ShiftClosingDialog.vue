@@ -1007,7 +1007,6 @@
           <Button
             v-if="!showSuccessReport"
             variant="solid"
-            theme="blue"
             @click="requestCloseConfirm"
             :loading="submitResource.loading"
             :disabled="!canSubmit"

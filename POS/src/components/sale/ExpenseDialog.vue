@@ -99,7 +99,6 @@
 					class="flex-1"
 					size="lg"
 					variant="solid"
-					theme="blue"
 					:loading="isSubmitting"
 					:disabled="!canSubmit"
 					@click="handleSubmit"

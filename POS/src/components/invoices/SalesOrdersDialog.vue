@@ -326,7 +326,6 @@
 				<Button
 					v-if="selectedOrder && canLoadIntoCart(selectedOrder)"
 					variant="solid"
-					theme="teal"
 					@click="loadIntoCart(selectedOrder); showDetailsDialog = false;"
 				>
 					{{ __('تحميل إلى السلة') }}

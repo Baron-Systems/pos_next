@@ -256,7 +256,6 @@
           <Button
             v-if="step === 1"
             variant="solid"
-            theme="blue"
             @click="nextStep"
             :disabled="!selectedProfile"
           >
@@ -265,7 +264,6 @@
           <Button
             v-if="step === 2"
             variant="solid"
-            theme="blue"
             @click="openShift"
             :loading="createShiftResource.loading"
           >

@@ -923,7 +923,6 @@
 						</Button>
 						<Button
 							variant="solid"
-							theme="blue"
 							@click="
 								() => {
 									handlePrintInvoice({ name: uiStore.lastInvoiceName });

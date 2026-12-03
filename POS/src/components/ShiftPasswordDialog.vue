@@ -47,7 +47,6 @@
         </Button>
         <Button
           variant="solid"
-          theme="blue"
           class="flex-1"
           @click="verify"
           :loading="loading"

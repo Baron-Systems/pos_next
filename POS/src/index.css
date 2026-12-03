@@ -142,10 +142,84 @@
 	color: rgb(var(--pos-muted));
 }
 
+/* ==========================================================================
+   Baron dialog frame — applies to every frappe-ui <Dialog> in one place.
+   frappe-ui structure: .dialog-overlay > div > .dialog-content >
+     [body] div.bg-surface-modal > … > header row (title + close button)
+     [actions] the following sibling div (only when the dialog has actions)
+   The title element is reka-ui's DialogTitle (id "reka-dialog-title-…");
+   hand-built dialogs mark their title with data-dialog-title to match.
+   ========================================================================== */
+
+/* Backdrop: navy-tinted, light blur */
+.dialog-overlay {
+	background-color: rgb(1 4 12 / 0.55);
+	-webkit-backdrop-filter: blur(2px);
+	backdrop-filter: blur(2px);
+}
+
+/* Window: brand radius, hairline border, navy-tinted shadow */
+.dialog-content {
+	border-radius: var(--pos-radius-card);
+	border: 1px solid rgb(var(--pos-line));
+	box-shadow:
+		0 1px 2px rgb(var(--brand) / 0.06),
+		0 24px 48px -12px rgb(var(--brand) / 0.35);
+}
+
+/* Header row: divider with a short gold rule (the logo line) */
+.dialog-content div:has(> div > :is([id^="reka-dialog-title"], [data-dialog-title])) {
+	position: relative;
+	margin-bottom: 1.25rem;
+	padding-bottom: 0.875rem;
+	border-bottom: 1px solid rgb(var(--pos-line));
+}
+.dialog-content div:has(> div > :is([id^="reka-dialog-title"], [data-dialog-title]))::after {
+	content: "";
+	position: absolute;
+	bottom: -1px;
+	inset-inline-start: 0;
+	width: 2.5rem;
+	height: 2px;
+	border-radius: 9999px;
+	background: rgb(var(--gold));
+}
+
+/* Title: navy, smaller and bolder than frappe-ui's 2xl */
+.dialog-content :is([id^="reka-dialog-title"], [data-dialog-title]),
+.dialog-content [id^="reka-dialog-title"] h3 {
+	color: rgb(var(--brand-link));
+}
+.dialog-content [id^="reka-dialog-title"] h3,
+.dialog-content h3[data-dialog-title] {
+	font-size: 1.125rem;
+	line-height: 1.5rem;
+	font-weight: 700;
+}
+
+/* Close button: quiet, round */
+.dialog-content div:has(> div > :is([id^="reka-dialog-title"], [data-dialog-title])) > button {
+	border-radius: 9999px;
+	color: rgb(var(--pos-muted));
+}
+.dialog-content div:has(> div > :is([id^="reka-dialog-title"], [data-dialog-title])) > button:hover {
+	background: rgb(var(--pos-bg));
+	color: rgb(var(--brand-link));
+}
+
+/* Actions footer: separated band (the div after frappe-ui's body block) */
+.dialog-content > div.bg-surface-modal ~ div {
+	border-top: 1px solid rgb(var(--pos-line));
+	background: rgb(var(--pos-bg) / 0.6);
+	padding-top: 0.875rem;
+	padding-bottom: 1rem;
+}
+
 /* Font: IBM Plex Sans Arabic (covers Arabic + Latin). Saudi Riyal symbol font
    stays first — it only defines the riyal glyph. */
 body {
 	font-family: "SaudiRiyalSymbol", "IBM Plex Sans Arabic", "Inter", sans-serif;
+	font-weight: 500; /* text with no size/weight class (e.g. text-[10px]) */
 }
 
 /* Ensure all text elements inherit the font stack with Saudi Riyal support */

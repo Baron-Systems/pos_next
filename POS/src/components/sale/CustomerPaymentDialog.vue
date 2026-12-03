@@ -211,7 +211,7 @@ class="w-full px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:outl
 </template>
 <template #actions>
 <Button variant="outline" @click="closeWhatsAppDialog">{{ __('إلغاء') }}</Button>
-<Button theme="green" variant="solid" @click="sendWhatsAppMessage" :loading="updatingPhone" :disabled="!customerPhone && !tempPhoneInput">
+<Button variant="solid" @click="sendWhatsAppMessage" :loading="updatingPhone" :disabled="!customerPhone && !tempPhoneInput">
 {{ updatingPhone ? __('جاري الحفظ...') : __('إرسال عبر واتساب') }}
 </Button>
 </template>
