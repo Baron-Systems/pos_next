@@ -97,7 +97,7 @@
 														<button
 															type="button"
 															@click="decrementQuantity"
-															class="w-7 h-7 min-w-7 bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-base transition-colors flex items-center justify-center border-e border-pos-muted/30"
+															class="w-7 h-7 min-w-7 bg-brand-soft hover:bg-brand/15 active:bg-brand/25 text-brand-link font-bold text-base transition-colors flex items-center justify-center border-e border-brand/20"
 														>
 															−
 														</button>
@@ -118,7 +118,7 @@
 														<button
 															type="button"
 															@click="incrementQuantity"
-															class="w-7 h-7 min-w-7 bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-base transition-colors flex items-center justify-center border-s border-pos-muted/30"
+															class="w-7 h-7 min-w-7 bg-brand hover:bg-brand-hover active:bg-brand-hover text-brand-fg font-bold text-base transition-colors flex items-center justify-center border-s border-brand"
 														>
 															+
 														</button>

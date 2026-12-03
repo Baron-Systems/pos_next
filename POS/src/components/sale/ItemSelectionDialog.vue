@@ -111,7 +111,7 @@
 							<button
 								type="button"
 								@click="decrementQuantity"
-								class="w-[40px] h-[40px] min-w-[40px] bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-lg transition-colors flex items-center justify-center border-e border-pos-muted/30 touch-manipulation"
+								class="w-[40px] h-[40px] min-w-[40px] bg-brand-soft hover:bg-brand/15 active:bg-brand/25 text-brand-link font-bold text-lg transition-colors flex items-center justify-center border-e border-brand/20 touch-manipulation"
 								style="flex: 0 0 40px;"
 							>
 								−
@@ -131,7 +131,7 @@
 							<button
 								type="button"
 								@click="incrementQuantity"
-								class="w-[40px] h-[40px] min-w-[40px] bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-lg transition-colors flex items-center justify-center border-s border-pos-muted/30 touch-manipulation"
+								class="w-[40px] h-[40px] min-w-[40px] bg-brand hover:bg-brand-hover active:bg-brand-hover text-brand-fg font-bold text-lg transition-colors flex items-center justify-center border-s border-brand touch-manipulation"
 								style="flex: 0 0 40px;"
 							>
 								+

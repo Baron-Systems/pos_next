@@ -528,7 +528,7 @@
 						:title="__('View current shift details')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand-soft transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand/15 transition-colors"
 						>
 							<svg
 								class="w-5 h-5 text-brand-link"
@@ -569,7 +569,7 @@
 							{{ draftsStore.draftsCount }}
 						</span>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand-soft transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand/15 transition-colors"
 						>
 							<svg
 								class="w-5 h-5 text-brand-link"
@@ -753,7 +753,7 @@
 							<div class="flex items-start justify-between gap-0.5 mb-0.5">
 								<div class="flex items-center gap-1.5 flex-1 min-w-0">
 									<h4
-										class="text-xs sm:text-sm font-extrabold text-pos-fg truncate leading-tight"
+										class="text-sm sm:text-base font-bold text-pos-fg truncate leading-tight"
 									>
 										{{ item.item_name }}
 									</h4>
@@ -849,7 +849,7 @@
 										<button
 											type="button"
 											@click="decrementQuantity(item)"
-											class="w-11 h-10 sm:w-12 sm:h-11 bg-pos-card hover:bg-pos-bg active:bg-pos-line focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-pos-fg transition-colors touch-manipulation border-e border-pos-line"
+											class="w-11 h-10 sm:w-12 sm:h-11 bg-brand-soft hover:bg-brand/15 active:bg-brand/25 focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-brand-link transition-colors touch-manipulation border-e border-brand/20"
 											:aria-label="__('Decrease quantity')"
 											:title="__('Decrease quantity')"
 										>
@@ -882,7 +882,7 @@
 										<button
 											type="button"
 											@click="incrementQuantity(item)"
-											class="w-11 h-10 sm:w-12 sm:h-11 bg-pos-card hover:bg-pos-bg active:bg-pos-line focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-pos-fg transition-colors touch-manipulation border-s border-pos-line"
+											class="w-11 h-10 sm:w-12 sm:h-11 bg-brand hover:bg-brand-hover active:bg-brand-hover focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-brand-fg transition-colors touch-manipulation border-s border-brand"
 											:aria-label="__('Increase quantity')"
 											:title="__('Increase quantity')"
 										>
@@ -913,7 +913,7 @@
 											:class="[
 												'h-10 sm:h-11 text-xs sm:text-sm font-bold rounded-lg ps-2.5 pe-6 transition-all touch-manipulation flex items-center justify-center min-w-[52px]',
 												item.item_uoms && item.item_uoms.length > 0
-													? 'bg-brand text-white border border-brand hover:bg-brand active:scale-95 cursor-pointer'
+													? 'bg-brand text-white border border-brand hover:bg-brand-hover active:scale-95 cursor-pointer'
 													: 'bg-pos-bg text-pos-muted border border-pos-line cursor-not-allowed opacity-60',
 											]"
 											:title="
@@ -961,7 +961,7 @@
 									<!-- Item Total -->
 									<div class="text-end flex-shrink-0">
 										<div
-											class="text-xs sm:text-sm font-bold leading-none"
+											class="text-sm sm:text-base font-bold leading-none tabular-nums"
 											:class="(item.amount || item.rate * item.quantity) < 0 ? 'text-danger' : 'text-brand-link'"
 										>
 											{{
@@ -1978,12 +1978,13 @@ function createNewCustomer() {
  * @returns {String} 2-letter initials (uppercase)
  */
 function getInitials(name) {
-	if (!name) return "?";
-	const parts = name.split(" ");
+	// Any whitespace, empty parts dropped (double spaces gave "undefined")
+	const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return "?";
 	if (parts.length >= 2) {
 		return (parts[0][0] + parts[1][0]).toUpperCase();
 	}
-	return name.substring(0, 2).toUpperCase();
+	return parts[0].substring(0, 2).toUpperCase();
 }
 
 /**

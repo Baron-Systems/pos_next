@@ -215,6 +215,17 @@
 	padding-bottom: 1rem;
 }
 
+/* Native <select>: @tailwindcss/forms draws the arrow at the physical right
+   and reserves padding-right for it, but component classes (px-4…) override
+   that padding and in RTL the text starts on the right, under the arrow.
+   Always reserve room at the inline end, and put the arrow there in RTL. */
+select:not([multiple]):not([size]) {
+	padding-inline-end: 2.25rem;
+}
+[dir="rtl"] select:not([multiple]):not([size]) {
+	background-position: left 0.5rem center;
+}
+
 /* Font: IBM Plex Sans Arabic (covers Arabic + Latin). Saudi Riyal symbol font
    stays first — it only defines the riyal glyph. */
 body {

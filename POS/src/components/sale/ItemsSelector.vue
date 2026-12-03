@@ -392,12 +392,16 @@
 
 						<!-- Item Details -->
 						<div class="min-w-0">
-							<h3 class="text-[10px] sm:text-xs font-semibold text-pos-fg truncate mb-0.5 leading-tight">
+							<!-- Name: up to two lines (fixed height keeps cards aligned), full name on hover -->
+							<h3
+								class="text-xs sm:text-sm font-bold text-pos-fg line-clamp-2 leading-snug min-h-[2.75em] mb-1"
+								:title="item.item_name"
+							>
 								{{ item.item_name }}
 							</h3>
-							<p class="text-[9px] sm:text-[10px] text-pos-muted leading-tight">
-									<span class="font-semibold text-brand-link">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</span>
-									<span class="text-pos-muted/70">/ {{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</span>
+							<p class="flex items-baseline gap-1 leading-tight min-w-0">
+									<span class="text-sm sm:text-base font-bold text-brand-link tabular-nums">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</span>
+									<span class="text-[10px] sm:text-xs text-pos-muted truncate">/ {{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</span>
 							</p>
 						</div>
 					</div>
@@ -487,13 +491,13 @@
 											<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
 										</svg>
 									</button>
-									<div class="text-xs sm:text-sm font-medium text-pos-fg truncate min-w-0" :title="item.item_name">
+									<div class="text-sm sm:text-base font-semibold text-pos-fg truncate min-w-0" :title="item.item_name">
 										{{ item.item_name }}
 									</div>
 								</div>
 							</td>
 							<td class="px-2 sm:px-3 py-2 whitespace-nowrap w-[70px] sm:w-[100px]">
-								<div class="text-xs sm:text-sm font-semibold text-brand-link">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</div>
+								<div class="text-sm sm:text-base font-bold text-brand-link tabular-nums">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</div>
 							</td>
 							<td class="px-2 sm:px-3 py-2 whitespace-nowrap w-[70px] sm:w-[100px]">
 								<!-- Stock Badge - Tap to select, long press to view warehouse availability -->

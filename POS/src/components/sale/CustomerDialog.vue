@@ -1,6 +1,7 @@
 <template>
 	<Dialog v-model="show" :options="{ title: __('Select Customer'), size: 'lg' }">
 		<template #body-title>
+			<h3>{{ __('Select Customer') }}</h3>
 			<span class="sr-only">{{ __('Search and select a customer for the transaction') }}</span>
 		</template>
 		<template #body-content>
@@ -8,7 +9,7 @@
 				<!-- Search Input -->
 				<div class="relative">
 					<!-- Search Icon -->
-					<div class="absolute inset-y-0 start-0 ps-1 flex items-center pointer-events-none">
+					<div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
 						<svg
 							class="h-5 w-5 text-pos-muted/70"
 							fill="none"
@@ -31,14 +32,14 @@
 						@input="handleSearchInput"
 						type="text"
 						:placeholder="__('Search customers by name, mobile, or email...')"
-						class="w-full border border-pos-muted/30 rounded-md ps-6 py-2 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+						class="w-full h-11 text-sm border border-pos-line rounded-lg ps-10 pe-9 bg-pos-bg focus:bg-pos-card focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors"
 						@keydown="handleKeydown"
 						autofocus
 						autocomplete="off"
 						:aria-label="__('Search customers')"
 					/>
 					<!-- Clear Button -->
-					<button v-if="searchTerm" @click="customerStore.clearSearch()" class="absolute inset-y-0 end-0 text-pos-muted/70 hover:text-pos-muted">
+					<button v-if="searchTerm" @click="customerStore.clearSearch()" class="absolute inset-y-0 end-0 pe-3 text-pos-muted/70 hover:text-pos-muted">
 						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 						</svg>
@@ -128,16 +129,20 @@
 							:class="[
 								'w-full text-start p-3 rounded-lg border transition-all duration-75',
 								index === selectedIndex
-									? 'border-brand bg-brand-soft ring-1 ring-brand shadow-md'
-									: 'border-pos-line hover:border-brand hover:bg-brand-soft'
+									? 'border-gold bg-gold-soft ring-1 ring-gold shadow-md'
+									: 'bg-pos-card border-pos-line hover:border-brand/50 hover:bg-brand-soft'
 							]"
 						>
-							<div class="flex items-start justify-between">
+							<div class="flex items-start justify-between gap-3">
+								<div
+									class="w-10 h-10 rounded-full bg-brand text-brand-fg flex items-center justify-center text-base font-bold flex-shrink-0"
+									aria-hidden="true"
+								>{{ (customer.customer_name || customer.name || '?').trim().charAt(0) }}</div>
 								<div class="flex-1 min-w-0">
 									<div class="font-semibold text-sm text-pos-fg truncate">
-										{{ customer.customer_name }}<span v-if="Number(customer.is_frozen)" class="ms-1 inline-block px-1.5 py-0.5 rounded bg-brand-soft text-brand-link text-[9px] font-bold align-middle">{{ __('مجمّد') }}</span>
+										{{ customer.customer_name }}<span v-if="Number(customer.is_frozen)" class="ms-1 inline-block px-1.5 py-0.5 rounded bg-warning-soft text-warning text-[9px] font-bold align-middle">{{ __('مجمّد') }}</span>
 									</div>
-									<div class="text-xs text-pos-muted mt-1 gap-2">
+									<div class="text-xs text-pos-muted mt-1 flex flex-wrap gap-x-3 gap-y-0.5" dir="auto">
 										<span v-if="customer.mobile_no">📱 {{ customer.mobile_no }}</span>
 										<span v-if="customer.email_id">✉️ {{ customer.email_id }}</span>
 									</div>
@@ -153,7 +158,7 @@
 										:class="[
 											'w-8 h-8 rounded-full flex items-center justify-center transition-all duration-150',
 											isFavoriteCustomer(customer.name)
-												? 'bg-danger-soft text-danger hover:bg-danger-soft'
+												? 'bg-gold text-gold-fg hover:bg-gold/90'
 												: 'bg-pos-bg text-pos-muted/70 hover:bg-pos-line hover:text-pos-muted'
 										]"
 										:title="isFavoriteCustomer(customer.name) ? __('Remove from favorites') : __('Set as favorite customer')"
@@ -173,7 +178,7 @@
 										</svg>
 									</button>
 									<div v-if="index === selectedIndex">
-										<svg class="h-5 w-5 text-brand-link" fill="currentColor" viewBox="0 0 20 20">
+										<svg class="h-5 w-5 text-gold-fg" fill="currentColor" viewBox="0 0 20 20">
 											<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
 										</svg>
 									</div>
@@ -187,7 +192,7 @@
 				<div v-if="settingsStore.allowCreateCustomer" class="pt-4 border-t border-pos-line">
 					<button
 						@click="createNewCustomer"
-						class="w-full py-2 px-4 text-sm font-medium text-brand-link hover:text-brand-link hover:bg-brand-soft rounded-lg transition-colors"
+						class="w-full h-11 px-4 text-sm font-semibold text-brand-link border border-dashed border-brand/40 hover:border-brand hover:bg-brand-soft rounded-lg transition-colors"
 					>
 						{{ __('+ Create New Customer') }}
 					</button>

@@ -138,7 +138,7 @@
 						<!-- Header -->
 						<div :class="['px-3 border-b border-pos-line bg-pos-bg', isCompactMode ? 'py-1.5' : 'py-2']">
 							<div class="flex items-center justify-between">
-								<h3 :class="['text-pos-fg font-semibold text-start', dynamicTextSize.header]">{{ __('Invoice Summary') }}</h3>
+								<h3 :class="['text-brand-link font-bold text-start', dynamicTextSize.header]">{{ __('Invoice Summary') }}</h3>
 								<span class="text-pos-muted text-xs text-end">{{ items.length === 1 ? __('1 item') : __('{0} items', [items.length]) }}</span>
 							</div>
 							<div v-if="customer" class="text-pos-muted text-xs mt-0.5 text-start">
@@ -265,7 +265,7 @@
 							<!-- Grand Total -->
 							<div class="flex items-center justify-between pt-2 mt-1 border-t border-pos-muted/30">
 								<span :class="['font-bold text-pos-fg text-start', isCompactMode ? 'text-sm' : 'text-base']">{{ __('Grand Total') }}</span>
-								<span :class="['font-bold text-pos-fg text-end', dynamicTextSize.grandTotal]">{{ formatCurrency(grandTotal) }}</span>
+								<span :class="['font-bold text-brand-link text-end tabular-nums', dynamicTextSize.grandTotal]">{{ formatCurrency(grandTotal) }}</span>
 							</div>
 						</div>
 
@@ -273,18 +273,18 @@
 						<div class="border-t border-pos-line">
 							<div class="grid grid-cols-2 divide-x divide-pos-line">
 								<!-- Paid (Left Half) -->
-								<div :class="['bg-brand-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-pos-muted uppercase tracking-wide mb-1">{{ __('Paid') }}</div>
-									<div :class="['font-bold text-brand-link', dynamicTextSize.amount]">{{ formatCurrency(totalPaid) }}</div>
+								<div :class="['bg-brand-soft text-center flex flex-col items-center justify-center', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-pos-muted  mb-1">{{ __('Paid') }}</div>
+									<div :class="['font-bold text-brand-link tabular-nums', dynamicTextSize.amount]">{{ formatCurrency(totalPaid) }}</div>
 								</div>
 								<!-- Remaining / Change (Right Half) -->
-								<div v-if="remainingAmount > 0" :class="['bg-warning-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-warning uppercase tracking-wide mb-1">{{ __('Remaining') }}</div>
-									<div :class="['font-bold text-warning', dynamicTextSize.amount]">{{ formatCurrency(remainingAmount) }}</div>
+								<div v-if="remainingAmount > 0" :class="['bg-warning-soft text-center border-t-2 border-warning', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-warning  mb-1">{{ __('Remaining') }}</div>
+									<div :class="['font-bold text-warning tabular-nums', dynamicTextSize.remaining]">{{ formatCurrency(remainingAmount) }}</div>
 								</div>
-								<div v-else-if="changeAmount > 0" :class="['bg-success-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-success uppercase tracking-wide mb-1">{{ __('Change Due') }}</div>
-									<div :class="['font-bold text-success', dynamicTextSize.amount]">{{ formatCurrency(changeAmount) }}</div>
+								<div v-else-if="changeAmount > 0" :class="['bg-success-soft text-center border-t-2 border-success', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-success  mb-1">{{ __('Change Due') }}</div>
+									<div :class="['font-bold text-success tabular-nums', dynamicTextSize.remaining]">{{ formatCurrency(changeAmount) }}</div>
 								</div>
 								<div v-else :class="['bg-success-soft flex flex-col items-center justify-center', isCompactMode ? 'p-2' : 'p-3']">
 									<svg class="w-5 h-5 text-success mb-1" fill="currentColor" viewBox="0 0 20 20">
@@ -310,7 +310,7 @@
 					<!-- Payment Methods -->
 					<div :class="isSmallMobile ? 'mb-1' : 'mb-1.5 lg:mb-3'">
 						<div :class="['flex items-center justify-between', isSmallMobile ? 'mb-0.5' : 'mb-1 lg:mb-2']">
-							<div :class="['text-start font-semibold text-pos-muted uppercase tracking-wide', isSmallMobile ? 'text-[10px]' : 'text-xs']">{{ __('Payment Method') }}</div>
+							<div :class="['text-start font-semibold text-pos-muted ', isSmallMobile ? 'text-[10px]' : 'text-xs']">{{ __('Payment Method') }}</div>
 							<!-- Clear All Payments Button -->
 							<button
 								v-if="paymentEntries.length > 0"
@@ -327,7 +327,7 @@
 							<div :class="['animate-spin rounded-full border-b-2 border-brand', isSmallMobile ? 'h-4 w-4' : 'h-5 w-5']"></div>
 							<span :class="['text-pos-muted', isSmallMobile ? 'text-xs' : 'text-sm']">{{ __('Loading...') }}</span>
 						</div>
-						<div v-else-if="filteredPaymentMethods.length > 0" :class="['flex flex-wrap', isSmallMobile ? 'gap-1' : 'gap-1.5 lg:gap-2']">
+						<div v-else-if="filteredPaymentMethods.length > 0" :class="['flex flex-wrap lg:grid lg:grid-cols-2 xl:grid-cols-3', isSmallMobile ? 'gap-1' : 'gap-1.5 lg:gap-2']">
 							<button
 								v-for="method in filteredPaymentMethods"
 								:key="method.mode_of_payment"
@@ -337,17 +337,17 @@
 								@pointercancel="onPaymentMethodCancel"
 								:disabled="isWalletPaymentMethod(method.mode_of_payment) && availableWalletBalance <= 0 && getMethodTotal(method.mode_of_payment) === 0"
 								:class="[
-									'inline-flex items-center rounded-lg border-2 transition-all font-medium select-none touch-none',
+									'inline-flex items-center lg:justify-center rounded-lg border-2 transition-all font-medium select-none touch-none',
 									isSmallMobile ? 'gap-0.5 px-1.5 h-7 text-[10px]' : 'gap-1 lg:gap-2 px-2.5 lg:px-4 h-8 text-xs lg:h-11 lg:text-sm',
 									lastSelectedMethod?.mode_of_payment === method.mode_of_payment
 										? isWalletPaymentMethod(method.mode_of_payment)
 											? 'border-warning bg-warning-soft text-warning'
-											: 'border-brand bg-brand-soft text-brand-link'
+											: 'border-gold bg-gold-soft text-pos-fg ring-2 ring-gold/30'
 										: isWalletPaymentMethod(method.mode_of_payment)
 											? availableWalletBalance > 0
 												? 'border-warning/40 bg-warning-soft hover:border-warning hover:bg-warning-soft text-warning'
 												: 'border-pos-line bg-pos-bg text-pos-muted/70 cursor-not-allowed opacity-60'
-											: 'border-pos-line bg-pos-card hover:border-brand hover:bg-brand-soft text-pos-fg'
+											: 'border-pos-line bg-pos-card hover:border-brand/50 hover:bg-brand-soft text-pos-fg shadow-sm'
 								]"
 							>
 								<span :class="isSmallMobile ? 'text-xs' : 'text-sm lg:text-lg'">{{ isWalletPaymentMethod(method.mode_of_payment) ? '🎁' : getPaymentIcon(method.type) }}</span>
@@ -561,10 +561,10 @@
 					<!-- Numeric Keypad (Desktop only) -->
 					<div :class="['hidden lg:block bg-pos-card rounded-lg border border-pos-line', isCompactMode ? 'p-2' : 'p-3']">
 						<!-- Amount Display -->
-						<div :class="['bg-pos-bg rounded-lg', isCompactMode ? 'p-2 mb-2' : 'p-3 mb-3']">
-							<div dir="ltr" :class="['font-bold text-pos-fg text-center flex items-center justify-center gap-2', isCompactMode ? 'text-xl' : 'text-2xl']">
-								<span>{{ currencySymbol }}</span>
-								<span class="font-mono tracking-wider">{{ numpadDisplay || '0.00' }}</span>
+						<div :class="['bg-brand rounded-lg shadow-inner', isCompactMode ? 'p-2 mb-2' : 'p-3 mb-3']">
+							<div dir="ltr" :class="['font-bold text-brand-fg text-center flex items-center justify-center gap-2', isCompactMode ? 'text-xl' : 'text-2xl']">
+								<span class="opacity-70">{{ currencySymbol }}</span>
+								<span class="tabular-nums">{{ numpadDisplay || '0.00' }}</span>
 							</div>
 						</div>
 
@@ -575,7 +575,7 @@
 								v-for="num in ['7', '8', '9']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
@@ -593,7 +593,7 @@
 								v-for="num in ['4', '5', '6']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
@@ -609,7 +609,7 @@
 								v-for="num in ['1', '2', '3']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
@@ -617,7 +617,7 @@
 								@click="numpadAddPayment"
 								:disabled="!numpadValue || numpadValue <= 0 || !lastSelectedMethod"
 								:class="[
-									dynamicNumpadSize.addBtn, 'row-span-2 text-xl font-bold rounded-xl transition-all active:scale-95',
+									dynamicNumpadSize.addBtn, 'row-span-2 text-xl font-bold rounded-lg transition-all active:scale-95',
 									!numpadValue || numpadValue <= 0 || !lastSelectedMethod
 										? 'bg-pos-bg border-2 border-pos-line text-pos-muted/70 cursor-not-allowed'
 										: 'bg-brand border-2 border-brand hover:bg-brand-hover text-white'
@@ -629,13 +629,13 @@
 							<!-- Row 4: 00, 0, . -->
 							<button
 								@click="numpadInput('00')"
-								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
+								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-lg bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								00
 							</button>
 							<button
 								@click="numpadInput('0')"
-								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
+								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-lg bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								0
 							</button>
@@ -646,7 +646,7 @@
 									isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl transition-all active:scale-95',
 									numpadDisplay.includes('.')
 										? 'bg-pos-bg border-2 border-pos-line text-pos-muted/70 cursor-not-allowed'
-										: 'bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg'
+										: 'bg-pos-card border border-pos-line shadow-sm hover:border-brand/50 hover:bg-brand-soft text-pos-fg'
 								]"
 							>
 								.
@@ -898,6 +898,7 @@ const dynamicTextSize = computed(() => {
 			body: 'text-[10px]',
 			amount: 'text-base',
 			grandTotal: 'text-base',
+			remaining: 'text-lg',
 		}
 	}
 	// Small phones
@@ -907,6 +908,7 @@ const dynamicTextSize = computed(() => {
 			body: 'text-xs',
 			amount: 'text-lg',
 			grandTotal: 'text-lg',
+			remaining: 'text-xl',
 		}
 	}
 	// Tablet and small height screens
@@ -916,6 +918,7 @@ const dynamicTextSize = computed(() => {
 			body: 'text-sm',
 			amount: 'text-lg',
 			grandTotal: 'text-xl',
+			remaining: 'text-2xl',
 		}
 	}
 	// Default desktop
@@ -924,6 +927,7 @@ const dynamicTextSize = computed(() => {
 		body: 'text-sm',
 		amount: 'text-xl',
 		grandTotal: 'text-2xl',
+		remaining: 'text-3xl',
 	}
 })
 

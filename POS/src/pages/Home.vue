@@ -281,7 +281,8 @@ function getUserInitials(username) {
 	if (!username) return "U"
 	return username
 		.split("@")[0] // Remove domain if email
-		.split(" ")
+		.split(/\s+/)
+		.filter(Boolean)
 		.map((name) => name[0])
 		.join("")
 		.toUpperCase()

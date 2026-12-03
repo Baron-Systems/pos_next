@@ -10,14 +10,14 @@
 
         <div v-else-if="closingData" class="flex flex-col gap-3 md:gap-6">
           <!-- Shift Summary Header (hidden in entry mode when hideExpectedAmount is enabled) -->
-          <div v-if="shouldShowSummary" class="bg-pos-card border border-pos-line rounded-lg p-3 md:p-6 shadow-sm">
+          <div v-if="shouldShowSummary" class="bg-pos-card border border-pos-line rounded-card p-3 md:p-6 shadow-sm">
             <div class="flex flex-col sm:flex-row justify-start items-start gap-3 mb-3 md:mb-6">
               <div class="flex-1">
-                <h3 class="text-start text-sm md:text-base font-medium text-pos-fg">{{ closingData.pos_profile }}</h3>
+                <h3 class="text-start text-sm md:text-base font-bold text-brand-link">{{ closingData.pos_profile }}</h3>
                 <p class="text-start text-xs md:text-sm text-pos-muted mt-1">{{ formatDateTime(closingData.period_start_date) }}</p>
               </div>
               <div class="text-start sm:text-end">
-                <div class="text-start text-xs text-pos-muted uppercase">{{ __('Duration') }}</div>
+                <div class="text-start text-xs text-pos-muted">{{ __('Duration') }}</div>
                 <div class="text-base md:text-lg font-semibold text-pos-fg">{{ getShiftDuration() }}</div>
               </div>
             </div>
@@ -26,29 +26,29 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
               <!-- Gross Sales (before returns) -->
               <div class="text-start bg-brand-soft border border-brand/20 rounded-lg p-3 md:p-4">
-                <div class="text-brand-link text-xs uppercase font-medium mb-1">{{ __('Gross Sales') }}</div>
-                <div class="text-lg md:text-2xl font-bold text-brand-link mb-0.5 md:mb-1 truncate">{{ formatCurrency(grossSales) }}</div>
+                <div class="text-brand-link text-xs font-medium mb-1">{{ __('Gross Sales') }}</div>
+                <div class="text-lg md:text-2xl font-bold text-brand-link mb-0.5 md:mb-1 truncate tabular-nums">{{ formatCurrency(grossSales) }}</div>
                 <div class="text-brand-link text-xs">{{ __('{0} invoices', [closingData.sales_count || salesInvoiceCount]) }}</div>
               </div>
 
               <!-- Returns -->
               <div v-if="hasReturns" class="text-start bg-danger-soft border border-danger/20 rounded-lg p-3 md:p-4">
-                <div class="text-danger text-xs uppercase font-medium mb-1">{{ __('Returns') }}</div>
-                <div class="text-lg md:text-2xl font-bold text-danger mb-0.5 md:mb-1 truncate">-{{ formatCurrency(closingData.returns_total) }}</div>
+                <div class="text-danger text-xs font-medium mb-1">{{ __('Returns') }}</div>
+                <div class="text-lg md:text-2xl font-bold text-danger mb-0.5 md:mb-1 truncate tabular-nums">-{{ formatCurrency(closingData.returns_total) }}</div>
                 <div class="text-danger text-xs">{{ __('{0} returns', [closingData.returns_count]) }}</div>
               </div>
 
               <!-- Net Sales (after returns) -->
               <div class="text-start bg-success-soft border border-success/20 rounded-lg p-3 md:p-4">
-                <div class="text-success text-xs uppercase font-medium mb-1">{{ __('Net Sales') }}</div>
-                <div class="text-lg md:text-2xl font-bold text-success mb-0.5 md:mb-1 truncate">{{ formatCurrency(closingData.grand_total) }}</div>
+                <div class="text-success text-xs font-medium mb-1">{{ __('Net Sales') }}</div>
+                <div class="text-lg md:text-2xl font-bold text-success mb-0.5 md:mb-1 truncate tabular-nums">{{ formatCurrency(closingData.grand_total) }}</div>
                 <div class="text-success text-xs">{{ __('After returns') }}</div>
               </div>
 
               <!-- Total Cash Sales -->
               <div class="text-start bg-pos-bg border border-pos-line rounded-lg p-3 md:p-4">
-                <div class="text-pos-muted text-xs uppercase font-medium mb-1">{{ __('اجمالي المبيعات النقدية') }}</div>
-                <div class="text-lg md:text-2xl font-bold text-pos-fg mb-0.5 md:mb-1 truncate">{{ formatCurrency(totalCashSales) }}</div>
+                <div class="text-pos-muted text-xs font-medium mb-1">{{ __('اجمالي المبيعات النقدية') }}</div>
+                <div class="text-lg md:text-2xl font-bold text-pos-fg mb-0.5 md:mb-1 truncate tabular-nums">{{ formatCurrency(totalCashSales) }}</div>
                 <div class="text-pos-muted text-xs">{{ __('المبيعات النقدية') }}</div>
               </div>
             </div>
@@ -82,7 +82,7 @@
                     </svg>
                   </div>
                   <div>
-                    <h3 class="text-sm md:text-lg font-semibold text-pos-fg">{{ __('ملاحظات الوردية') }}</h3>
+                    <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('ملاحظات الوردية') }}</h3>
                     <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} ملاحظة محفوظة', [shiftNotesCount]) }}</p>
                   </div>
                 </div>
@@ -108,7 +108,7 @@
           </div>
 
           <!-- Invoice Details (Collapsible) (hidden in entry mode when hideExpectedAmount is enabled) -->
-          <div v-if="shouldShowSummary && invoiceCount > 0" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="shouldShowSummary && invoiceCount > 0" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <button
               @click="showInvoiceDetails = !showInvoiceDetails"
               :aria-label="`${showInvoiceDetails ? 'Hide' : 'Show'} invoice details for ${invoiceCount} transactions`"
@@ -116,7 +116,7 @@
               class="w-full px-3 py-3 md:px-6 md:py-4 flex items-center justify-between hover:bg-pos-bg transition-colors"
             >
               <div class="text-start">
-                <h3 class="text-sm md:text-lg font-medium text-pos-fg">{{ __('Invoice Details') }}</h3>
+                <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Invoice Details') }}</h3>
                 <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} transactions • {1}', [
                   invoiceCount,
                   formatCurrency(closingData.grand_total)
@@ -189,11 +189,11 @@
                 <table class="min-w-full divide-y divide-pos-line">
                   <thead class="bg-pos-bg">
                     <tr>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Invoice') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Type') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Customer') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Date & Time') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Amount') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Invoice') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Type') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Customer') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Date & Time') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Amount') }}</th>
                     </tr>
                   </thead>
                   <tbody class="bg-pos-card divide-y divide-pos-line">
@@ -240,7 +240,7 @@
           </div>
 
           <!-- Customer Payments from POS (Collapsible) - Show in all modes -->
-          <div v-if="hasCustomerPayments" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="hasCustomerPayments" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <button
               @click="showCustomerPayments = !showCustomerPayments"
               :aria-label="`${showCustomerPayments ? 'Hide' : 'Show'} customer payments for ${customerPaymentsCount} transactions`"
@@ -248,7 +248,7 @@
               class="w-full px-3 py-3 md:px-6 md:py-4 flex items-center justify-between hover:bg-pos-bg transition-colors"
             >
               <div class="text-start">
-                <h3 class="text-sm md:text-lg font-medium text-pos-fg">{{ __('Customer Payments from POS') }}</h3>
+                <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Customer Payments from POS') }}</h3>
                 <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} payments • {1}', [
                   customerPaymentsCount,
                   formatCurrency(totalCustomerPayments)
@@ -308,12 +308,12 @@
                 <table class="min-w-full divide-y divide-pos-line">
                   <thead class="bg-pos-bg">
                     <tr>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Payment Entry') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Party Type') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Party Name') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Mode of Payment') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Date & Time') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Amount') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Payment Entry') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Party Type') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Party Name') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Mode of Payment') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Date & Time') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Amount') }}</th>
                     </tr>
                   </thead>
                   <tbody class="bg-pos-card divide-y divide-pos-line">
@@ -365,7 +365,7 @@
           </div>
 
           <!-- Supplier Payments from POS (Collapsible) - Show only when supplier payments exist -->
-          <div v-if="hasSupplierPayments" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="hasSupplierPayments" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <button
               @click="showSupplierPayments = !showSupplierPayments"
               :aria-label="`${showSupplierPayments ? 'Hide' : 'Show'} supplier payments for ${supplierPaymentsCount} transactions`"
@@ -373,7 +373,7 @@
               class="w-full px-3 py-3 md:px-6 md:py-4 flex items-center justify-between hover:bg-pos-bg transition-colors"
             >
               <div class="text-start">
-                <h3 class="text-sm md:text-lg font-medium text-pos-fg">{{ __('Supplier Payments from POS') }}</h3>
+                <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Supplier Payments from POS') }}</h3>
                 <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} payments • {1}', [
                   supplierPaymentsCount,
                   formatCurrency(totalSupplierPayments)
@@ -433,12 +433,12 @@
                 <table class="min-w-full divide-y divide-pos-line">
                   <thead class="bg-pos-bg">
                     <tr>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Payment Entry') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Party Type') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Party Name') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Mode of Payment') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Date & Time') }}</th>
-                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Amount') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Payment Entry') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Party Type') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Party Name') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Mode of Payment') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Date & Time') }}</th>
+                      <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Amount') }}</th>
                     </tr>
                   </thead>
                   <tbody class="bg-pos-card divide-y divide-pos-line">
@@ -490,7 +490,7 @@
           </div>
 
           <!-- Shift Expenses (Collapsible) - Show only when shift expenses exist -->
-          <div v-if="hasShiftExpenses" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="hasShiftExpenses" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <button
               @click="showShiftExpenses = !showShiftExpenses"
               :aria-label="`${showShiftExpenses ? 'Hide' : 'Show'} shift expenses for ${shiftExpensesCount} transactions`"
@@ -498,7 +498,7 @@
               class="w-full px-3 py-3 md:px-6 md:py-4 flex items-center justify-between hover:bg-pos-bg transition-colors"
             >
               <div class="text-start">
-                <h3 class="text-sm md:text-lg font-medium text-pos-fg">{{ __('مصاريف الوردية') }}</h3>
+                <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('مصاريف الوردية') }}</h3>
                 <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} مصروف • {1}', [shiftExpensesCount, formatCurrency(totalShiftExpenses)]) }}</p>
               </div>
               <svg
@@ -515,11 +515,11 @@
               <table class="min-w-full divide-y divide-pos-line">
                 <thead class="bg-pos-bg">
                   <tr>
-                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('المصروف') }}</th>
-                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('طريقة الدفع') }}</th>
-                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('Date & Time') }}</th>
-                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted uppercase">{{ __('الحساب') }}</th>
-                    <th class="px-6 py-3 text-end text-xs font-medium text-pos-muted uppercase">{{ __('المبلغ') }}</th>
+                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('المصروف') }}</th>
+                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('طريقة الدفع') }}</th>
+                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('Date & Time') }}</th>
+                    <th class="px-6 py-3 text-start text-xs font-medium text-pos-muted">{{ __('الحساب') }}</th>
+                    <th class="px-6 py-3 text-end text-xs font-medium text-pos-muted">{{ __('المبلغ') }}</th>
                   </tr>
                 </thead>
                 <tbody class="bg-pos-card divide-y divide-pos-line">
@@ -564,7 +564,7 @@
           </div>
 
           <!-- Payment Reconciliation -->
-          <div class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <div :class="[
               'px-3 py-3 md:px-6 md:py-4 border-b border-pos-line',
               hideExpectedAmount && showSuccessReport ? 'bg-success-soft border-success/20' : 'bg-pos-bg'
@@ -572,7 +572,7 @@
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
                   <div class="text-start flex items-center gap-2">
-                    <h3 class="text-sm md:text-lg font-semibold text-pos-fg">{{ __('Payment Reconciliation') }}</h3>
+                    <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Payment Reconciliation') }}</h3>
                     <span v-if="hideExpectedAmount && showSuccessReport" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success">
                       {{ __('✓ Shift Closed') }}
                     </span>
@@ -582,7 +582,7 @@
                   </p>
                 </div>
                 <div v-if="shouldShowSummary && getTotalDifference !== 0" class="text-start sm:text-end">
-                  <div class="text-xs mb-1 text-pos-muted uppercase">{{ __('Total Variance') }}</div>
+                  <div class="text-xs mb-1 text-pos-muted">{{ __('Total Variance') }}</div>
                   <div :class="[
                     'text-lg md:text-xl font-bold',
                     getTotalDifference > 0 ? 'text-brand-link' : 'text-danger'
@@ -599,7 +599,7 @@
                 <div
                   v-for="(payment, idx) in closingData.payment_reconciliation"
                   :key="idx"
-                  class="border border-pos-line rounded-lg p-3 md:p-4 bg-pos-card hover:border-pos-muted/30 transition-colors"
+                  class="border border-pos-line rounded-lg p-3 md:p-4 bg-pos-card hover:border-brand/40 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-colors"
                 >
                   <div class="flex items-center justify-between gap-3">
                     <!-- Payment Method Name with Icon -->
@@ -677,7 +677,7 @@
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 md:gap-3">
                     <!-- Opening Amount -->
                     <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-line">
-                      <label class="block text-xs font-medium text-pos-muted uppercase mb-0.5 md:mb-1">{{ __('Opening') }}</label>
+                      <label class="block text-xs font-medium text-pos-muted mb-0.5 md:mb-1">{{ __('Opening') }}</label>
                       <div class="text-base md:text-lg font-semibold text-pos-fg">
                         {{ formatCurrency(payment.opening_amount) }}
                       </div>
@@ -686,7 +686,7 @@
 
                     <!-- Expected Amount -->
                     <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-line">
-                      <label class="block text-xs font-medium text-pos-muted uppercase mb-0.5 md:mb-1">{{ __('Expected') }}</label>
+                      <label class="block text-xs font-medium text-pos-muted mb-0.5 md:mb-1">{{ __('Expected') }}</label>
                       <div class="text-base md:text-lg font-semibold text-pos-fg">
                         {{ formatCurrency(payment.expected_amount) }}
                       </div>
@@ -699,8 +699,8 @@
                     </div>
 
                     <!-- Actual/Closing Amount -->
-                    <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-muted/30">
-                      <label class="block text-xs font-medium text-pos-fg uppercase mb-0.5 md:mb-1">
+                    <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border-2 border-brand/50 shadow-sm">
+                      <label class="block text-xs font-bold text-brand-link mb-0.5 md:mb-1">
                         {{ __('Actual Amount *') }}
                       </label>
                       <Input
@@ -772,11 +772,11 @@
           </div>
 
           <!-- Currency Reconciliation -->
-          <div v-if="closingData.currency_closing_balances && closingData.currency_closing_balances.length > 0" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="closingData.currency_closing_balances && closingData.currency_closing_balances.length > 0" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <div class="px-3 py-3 md:px-6 md:py-4 bg-pos-bg border-b border-pos-line">
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-sm md:text-lg font-semibold text-pos-fg">{{ __('Currency Reconciliation') }}</h3>
+                  <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Currency Reconciliation') }}</h3>
                   <p class="text-xs md:text-sm text-pos-muted">{{ __('Enter actual amounts for each currency') }}</p>
                 </div>
               </div>
@@ -814,19 +814,19 @@
 
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 md:gap-3">
                     <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-line">
-                      <label class="block text-xs font-medium text-pos-muted uppercase mb-0.5 md:mb-1">{{ __('Opening') }}</label>
+                      <label class="block text-xs font-medium text-pos-muted mb-0.5 md:mb-1">{{ __('Opening') }}</label>
                       <div class="text-sm md:text-base font-semibold text-pos-fg">{{ formatCurrency(cb.opening_amount) }}</div>
                     </div>
                     <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-line">
-                      <label class="block text-xs font-medium text-pos-muted uppercase mb-0.5 md:mb-1">{{ __('Net Exchange') }}</label>
+                      <label class="block text-xs font-medium text-pos-muted mb-0.5 md:mb-1">{{ __('Net Exchange') }}</label>
                       <div :class="['text-sm md:text-base font-semibold', cb.net_exchange >= 0 ? 'text-success' : 'text-danger']">{{ cb.net_exchange >= 0 ? '+' : '' }}{{ formatCurrency(cb.net_exchange) }}</div>
                     </div>
                     <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-line">
-                      <label class="block text-xs font-medium text-pos-muted uppercase mb-0.5 md:mb-1">{{ __('Expected') }}</label>
+                      <label class="block text-xs font-medium text-pos-muted mb-0.5 md:mb-1">{{ __('Expected') }}</label>
                       <div class="text-sm md:text-base font-semibold text-pos-fg">{{ formatCurrency(cb.expected_amount) }}</div>
                     </div>
-                    <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border border-pos-muted/30">
-                      <label class="block text-xs font-medium text-pos-fg uppercase mb-0.5 md:mb-1">{{ __('Actual *') }}</label>
+                    <div class="text-start bg-pos-card rounded-lg p-2 md:p-3 border-2 border-brand/50 shadow-sm">
+                      <label class="block text-xs font-bold text-brand-link mb-0.5 md:mb-1">{{ __('Actual *') }}</label>
                       <Input
                         :modelValue="cb.closing_amount"
                         @update:modelValue="(value) => updateCurrencyClosingAmount(cb, value)"
@@ -845,11 +845,11 @@
           </div>
 
           <!-- Currency Exchange Operations -->
-          <div v-if="hasCurrencyExchangeOperations" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="hasCurrencyExchangeOperations" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <div class="px-3 py-3 md:px-6 md:py-4 bg-pos-bg border-b border-pos-line">
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-sm md:text-lg font-semibold text-pos-fg">{{ __('عمليات صرف العملات') }}</h3>
+                  <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('عمليات صرف العملات') }}</h3>
                   <p class="text-xs md:text-sm text-pos-muted">{{ __('{0} معاملات', [currencyExchangeCount]) }}</p>
                 </div>
               </div>
@@ -859,14 +859,14 @@
               <table class="min-w-full divide-y divide-pos-line">
                 <thead class="bg-pos-bg">
                   <tr>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">#</th>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('التاريخ / الوقت') }}</th>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('المصدر') }}</th>
-                    <th scope="col" class="px-3 py-2 text-end text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('المبلغ المصدر') }}</th>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('المستهدف') }}</th>
-                    <th scope="col" class="px-3 py-2 text-end text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('المبلغ المستهدف') }}</th>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('المرجع') }}</th>
-                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted uppercase tracking-wider">{{ __('الحالة') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">#</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">{{ __('التاريخ / الوقت') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">{{ __('المصدر') }}</th>
+                    <th scope="col" class="px-3 py-2 text-end text-xs font-medium text-pos-muted tracking-wider">{{ __('المبلغ المصدر') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">{{ __('المستهدف') }}</th>
+                    <th scope="col" class="px-3 py-2 text-end text-xs font-medium text-pos-muted tracking-wider">{{ __('المبلغ المستهدف') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">{{ __('المرجع') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start text-xs font-medium text-pos-muted tracking-wider">{{ __('الحالة') }}</th>
                   </tr>
                 </thead>
                 <tbody class="bg-pos-card divide-y divide-pos-line">
@@ -919,9 +919,9 @@
           </div>
 
           <!-- Tax Summary (hidden in entry mode when hideExpectedAmount is enabled) -->
-          <div v-if="shouldShowSummary && closingData.taxes && closingData.taxes.length > 0" class="bg-pos-card border border-pos-line rounded-lg overflow-hidden shadow-sm">
+          <div v-if="shouldShowSummary && closingData.taxes && closingData.taxes.length > 0" class="bg-pos-card border border-pos-line rounded-card overflow-hidden shadow-sm">
             <div class="px-3 py-3 md:px-6 md:py-4 bg-pos-bg border-b border-pos-line">
-              <h3 class="text-sm md:text-lg font-medium text-pos-fg">{{ __('Tax Summary') }}</h3>
+              <h3 class="text-sm md:text-lg font-bold text-brand-link">{{ __('Tax Summary') }}</h3>
             </div>
             <div class="p-3 md:p-6">
               <div class="flex flex-col gap-2 md:gap-3">

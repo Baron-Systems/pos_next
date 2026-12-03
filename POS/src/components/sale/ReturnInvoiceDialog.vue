@@ -137,13 +137,13 @@
 							v-for="invoice in filteredInvoiceList"
 							:key="invoice.name"
 							@click="openReturnModal(invoice)"
-							class="bg-pos-card border border-pos-line rounded-lg p-3 hover:border-brand hover:bg-brand-soft/30 cursor-pointer transition-all"
+							class="bg-pos-card border border-pos-line rounded-lg p-3 hover:border-brand/50 hover:bg-brand-soft/40 hover:shadow-sm cursor-pointer transition-all"
 						>
 							<div class="flex items-start justify-between gap-3">
 								<!-- Invoice Info (Start Side) -->
 								<div class="flex-1 min-w-0">
 									<div class="flex items-center gap-2 flex-wrap">
-										<h4 class="text-sm font-bold text-pos-fg">{{ invoice.name }}</h4>
+										<h4 class="text-sm font-bold text-brand-link">{{ invoice.name }}</h4>
 										<span :class="['px-2 py-0.5 text-xs font-semibold rounded-full whitespace-nowrap', getInvoiceStatusColor(invoice)]">
 											{{ __(invoice.status) }}
 										</span>
@@ -156,7 +156,7 @@
 								</div>
 								<!-- Amount (End Side) -->
 								<div class="text-end flex-shrink-0">
-									<p class="text-sm font-bold text-pos-fg">{{ formatCurrency(invoice.grand_total) }}</p>
+									<p class="text-sm font-bold text-pos-fg tabular-nums">{{ formatCurrency(invoice.grand_total) }}</p>
 								</div>
 							</div>
 						</div>
@@ -206,13 +206,13 @@
 		<template #body-content>
 			<div class="flex flex-col gap-4">
 				<!-- Invoice Details -->
-				<div v-if="originalInvoice" class="bg-gradient-to-r from-brand-soft to-brand-soft rounded-xl p-4 sm:p-5 border border-brand/20 shadow-sm">
+				<div v-if="originalInvoice" class="bg-brand-soft rounded-card p-4 sm:p-5 border border-brand/20 border-s-4 border-s-brand shadow-sm">
 					<!-- Mobile Layout -->
 					<div class="sm:hidden flex flex-col gap-3">
 						<div class="flex items-start gap-2">
 							<FeatherIcon name="file-text" class="w-5 h-5 text-brand-link flex-shrink-0 mt-0.5" />
 							<div class="flex-1 min-w-0">
-								<h3 class="text-base font-bold text-pos-fg">
+								<h3 class="text-base font-bold text-brand-link">
 									{{ originalInvoice.name }}
 								</h3>
 								<span :class="['inline-block mt-1 px-2 py-0.5 text-xs font-semibold rounded-full', getInvoiceStatusColor(originalInvoice)]">
@@ -245,7 +245,7 @@
 						<div class="flex-1">
 							<div class="flex items-center gap-2">
 								<FeatherIcon name="file-text" class="w-5 h-5 text-brand-link" />
-								<h3 class="text-base font-bold text-pos-fg">
+								<h3 class="text-base font-bold text-brand-link">
 									{{ originalInvoice.name }}
 								</h3>
 								<span :class="['px-2 py-0.5 text-xs font-semibold rounded-full', getInvoiceStatusColor(originalInvoice)]">
@@ -305,10 +305,10 @@
 										:key="index"
 										@click="toggleItemSelection(item)"
 										:class="[
-											'bg-pos-card border rounded-xl p-4 transition-all duration-200 cursor-pointer',
+											'border rounded-xl p-4 transition-all duration-200 cursor-pointer',
 											item.selected
-												? 'border-brand shadow-md bg-brand-soft/30'
-												: 'border-pos-line hover:border-pos-muted/30 hover:shadow-sm'
+												? 'border-gold shadow-md bg-gold-soft/60 ring-1 ring-gold/30'
+												: 'bg-pos-card border-pos-line hover:border-brand/40 hover:shadow-sm'
 										]"
 									>
 										<!-- Desktop Layout -->
@@ -341,7 +341,7 @@
 													<button
 														@click="decrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty <= 1"
-														class="w-6 h-6 rounded-full bg-pos-card border border-pos-muted/30 flex items-center justify-center text-pos-muted hover:bg-pos-bg disabled:opacity-50 disabled:cursor-not-allowed"
+														class="w-6 h-6 rounded-full bg-brand-soft border border-brand/20 flex items-center justify-center text-brand-link hover:bg-brand/15 disabled:opacity-50 disabled:cursor-not-allowed"
 													>
 														<FeatherIcon name="minus" class="w-3 h-3" />
 													</button>
@@ -360,7 +360,7 @@
 													<button
 														@click="incrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty >= item.quantity"
-														class="w-6 h-6 rounded-full bg-pos-card border border-pos-muted/30 flex items-center justify-center text-pos-muted hover:bg-pos-bg disabled:opacity-50 disabled:cursor-not-allowed"
+														class="w-6 h-6 rounded-full bg-brand border border-brand flex items-center justify-center text-brand-fg hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed"
 													>
 														<FeatherIcon name="plus" class="w-3 h-3" />
 													</button>
@@ -410,7 +410,7 @@
 													<button
 														@click="decrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty <= 1"
-														class="flex-1 h-10 rounded-lg bg-pos-card border-2 border-pos-muted/30 flex items-center justify-center text-pos-fg active:bg-pos-bg disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
+														class="flex-1 h-10 rounded-lg bg-brand-soft border-2 border-brand/20 flex items-center justify-center text-brand-link active:bg-brand/25 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
 													>
 														−
 													</button>
@@ -429,7 +429,7 @@
 													<button
 														@click="incrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty >= item.quantity"
-														class="flex-1 h-10 rounded-lg bg-pos-card border-2 border-pos-muted/30 flex items-center justify-center text-pos-fg active:bg-pos-bg disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
+														class="flex-1 h-10 rounded-lg bg-brand border-2 border-brand flex items-center justify-center text-brand-fg active:bg-brand-hover disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
 													>
 														+
 													</button>
@@ -584,10 +584,10 @@
 							</div>
 
 							<!-- Return Summary -->
-							<div v-if="selectedItems.length > 0" class="bg-gradient-to-br from-danger-soft to-warning-soft rounded-xl p-4 sm:p-5 border border-danger/20 shadow-sm">
+							<div v-if="selectedItems.length > 0" class="bg-danger-soft rounded-card p-4 sm:p-5 border border-danger/20 border-s-4 border-s-danger shadow-sm">
 								<div class="flex items-center gap-2 mb-3">
 									<FeatherIcon name="corner-down-left" class="w-5 h-5 text-danger flex-shrink-0" />
-									<h3 class="text-sm font-bold text-pos-fg">{{ __('Return Summary') }}</h3>
+									<h3 class="text-sm font-bold text-danger">{{ __('Return Summary') }}</h3>
 								</div>
 								<div class="flex flex-col gap-2">
 									<div class="flex justify-between items-center">
@@ -617,7 +617,7 @@
 									<!-- Final refund amount -->
 									<div class="flex justify-between items-center pt-2 border-t border-danger/20">
 										<span class="text-sm sm:text-base font-semibold text-pos-fg">{{ __(summaryRefundLabel) }}</span>
-										<span class="text-xl sm:text-2xl font-bold text-danger">{{ formatCurrency(summaryRefundAmount) }}</span>
+										<span class="text-xl sm:text-2xl font-bold text-danger tabular-nums">{{ formatCurrency(summaryRefundAmount) }}</span>
 									</div>
 								</div>
 							</div>

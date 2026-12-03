@@ -316,12 +316,14 @@ function createNewSupplier() {
 }
 
 function getInitials(name) {
-	if (!name) return "?";
-	const parts = name.split(" ");
+	// Split on any whitespace and drop empty parts: names with double or
+	// leading spaces used to produce "undefined" (""[0]) in the avatar.
+	const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return "?";
 	if (parts.length >= 2) {
 		return (parts[0][0] + parts[1][0]).toUpperCase();
 	}
-	return name.substring(0, 2).toUpperCase();
+	return parts[0].substring(0, 2).toUpperCase();
 }
 
 // Click outside to close dropdown (disabled - list is now inline always visible)
