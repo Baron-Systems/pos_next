@@ -430,6 +430,10 @@
 					</div>
 				</div>
 
+				<!-- End-of-list marker: loads the next batch when it comes into view
+				     (works with touch, wheel and keyboard alike) -->
+				<div ref="gridSentinel" class="h-px" aria-hidden="true"></div>
+
 				<!-- Loading More Indicator for Grid View -->
 				<div v-if="loadingMore" class="flex justify-center items-center py-4">
 					<div class="animate-spin rounded-full h-6 w-6 border-b-2 border-brand"></div>
@@ -577,6 +581,7 @@
 						</tr>
 					</tbody>
 				</table>
+				<div ref="listSentinel" class="h-px" aria-hidden="true"></div>
 			</div>
 		</div>
 	</template>
@@ -915,6 +920,59 @@ const handleScrollRAF = throttleRAF((event) => {
 function handleScroll(event) {
 	handleScrollRAF(event)
 }
+
+// ── Load-more by visibility (IntersectionObserver) ──
+// The scroll-position check above relies on a scroll event landing near the
+// bottom; touch momentum scrolling can end without one, so nothing loaded.
+// Watching an end-of-list marker covers every input method.
+const gridSentinel = ref(null)
+const listSentinel = ref(null)
+const sentinelVisible = ref(false)
+let sentinelObserver = null
+
+function loadNextBatch() {
+	if (!allItemsRendered.value) {
+		visibleCount.value += RENDER_BATCH_SIZE
+		return
+	}
+	const isSearching = searchTerm.value && searchTerm.value.trim().length > 0
+	if (!isSearching && hasMore.value && !loadingMore.value && !loading.value) {
+		itemStore.loadMoreItems()
+	}
+}
+
+function observeSentinel() {
+	sentinelObserver?.disconnect()
+	sentinelVisible.value = false
+	if (typeof IntersectionObserver === "undefined") return
+	const grid = viewMode.value === "grid"
+	const root = grid ? gridScrollContainer.value : listScrollContainer.value
+	const target = grid ? gridSentinel.value : listSentinel.value
+	if (!root || !target) return
+	sentinelObserver = new IntersectionObserver(
+		(entries) => {
+			sentinelVisible.value = entries.some((e) => e.isIntersecting)
+			if (sentinelVisible.value) loadNextBatch()
+		},
+		{ root, rootMargin: "0px 0px 300px 0px" },
+	)
+	sentinelObserver.observe(target)
+}
+
+// The marker can stay in view after a batch arrives (short batch / tall screen):
+// the observer won't fire again, so keep going while it is visible.
+watch(
+	() => [paginatedItems.value.length, loadingMore.value, loading.value, hasMore.value],
+	async () => {
+		await nextTick()
+		if (sentinelVisible.value) loadNextBatch()
+	},
+)
+// Re-attach whenever the marker element changes (mount, grid/list switch,
+// leaving "cart only" mode).
+watch([gridSentinel, listSentinel], () => observeSentinel(), { flush: "post" })
+onMounted(() => nextTick(observeSentinel))
+onUnmounted(() => sentinelObserver?.disconnect())
 
 onMounted(() => {
 	// Items are now loaded automatically by setPosProfile() in the watcher
