@@ -15,7 +15,7 @@
 		</svg>
 		<span
 			v-if="badge"
-			class="absolute -top-1 -end-1 bg-orange-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center"
+			class="absolute -top-1 -end-1 bg-warning text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center"
 		>
 			{{ badge }}
 		</span>
@@ -74,7 +74,7 @@ const props = defineProps({
 defineEmits(["click"])
 
 const buttonClasses = computed(() => {
-	const base = "p-1.5 sm:p-2 hover:bg-gray-50 rounded-lg transition-colors group touch-manipulation"
+	const base = "p-1.5 sm:p-2 hover:bg-pos-bg rounded-control transition-colors group touch-manipulation"
 	const animation = props.animate ? "animate-pulse" : ""
 	return `${base} ${animation}`.trim()
 })
@@ -87,11 +87,12 @@ const iconClasses = computed(() => {
 	}
 
 	const variants = {
-		gray: "text-gray-600 group-hover:text-gray-900",
-		green: "text-green-600",
-		orange: "text-orange-600",
-		red: "text-red-600",
-		blue: "text-blue-600",
+		// Variant names kept for compatibility; mapped to Baron tokens.
+		gray: "text-pos-muted group-hover:text-brand-link",
+		green: "text-success",
+		orange: "text-warning",
+		red: "text-danger",
+		blue: "text-brand-link",
 	}
 
 	return `${sizes[props.size]} ${variants[props.variant]}`

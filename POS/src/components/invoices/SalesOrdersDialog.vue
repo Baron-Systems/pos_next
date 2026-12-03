@@ -8,7 +8,7 @@
 		>
 			<!-- Main Container -->
 			<div class="fixed inset-0 flex items-center justify-center p-4">
-				<div class="w-full h-full max-w-[95vw] max-h-[95vh] bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col">
+				<div class="w-full h-full max-w-[95vw] max-h-[95vh] bg-pos-card rounded-lg shadow-2xl overflow-hidden flex flex-col">
 					<!-- Header -->
 					<div class="flex items-center justify-between px-6 py-5 border-b bg-gradient-to-r from-teal-50 to-cyan-50">
 						<div class="flex items-center gap-3">
@@ -18,8 +18,8 @@
 								</svg>
 							</div>
 							<div>
-								<h2 class="text-xl font-bold text-gray-900">{{ __('طلبات المبيعات') }}</h2>
-								<p class="text-sm text-gray-600 flex items-center mt-0.5">
+								<h2 class="text-xl font-bold text-pos-fg">{{ __('طلبات المبيعات') }}</h2>
+								<p class="text-sm text-pos-muted flex items-center mt-0.5">
 									{{ __('عرض وتحميل طلبات المبيعات للفوترة') }}
 								</p>
 							</div>
@@ -42,7 +42,7 @@
 								@click="handleClose"
 								class="p-2 hover:bg-white/50 rounded-lg transition-colors"
 							>
-								<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="w-5 h-5 text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 								</svg>
 							</button>
@@ -50,38 +50,38 @@
 					</div>
 
 					<!-- Summary Cards -->
-					<div class="bg-gray-50 border-b px-6 py-4">
+					<div class="bg-pos-bg border-b px-6 py-4">
 						<div class="grid grid-cols-3 gap-4">
-							<div class="bg-white rounded-lg p-3 border border-teal-200">
-								<div class="text-xs text-gray-600 mb-1">{{ __('إجمالي الطلبات') }}</div>
-								<div class="text-xl font-bold text-gray-900">{{ summary.total_orders || 0 }}</div>
+							<div class="bg-pos-card rounded-lg p-3 border border-teal-200">
+								<div class="text-xs text-pos-muted mb-1">{{ __('إجمالي الطلبات') }}</div>
+								<div class="text-xl font-bold text-pos-fg">{{ summary.total_orders || 0 }}</div>
 							</div>
-							<div class="bg-white rounded-lg p-3 border border-orange-200">
-								<div class="text-xs text-gray-600 mb-1">{{ __('في انتظار الفوترة') }}</div>
-								<div class="text-xl font-bold text-orange-600">{{ summary.awaiting_invoice || 0 }}</div>
+							<div class="bg-pos-card rounded-lg p-3 border border-warning/20">
+								<div class="text-xs text-pos-muted mb-1">{{ __('في انتظار الفوترة') }}</div>
+								<div class="text-xl font-bold text-warning">{{ summary.awaiting_invoice || 0 }}</div>
 							</div>
-							<div class="bg-white rounded-lg p-3 border border-green-200">
-								<div class="text-xs text-gray-600 mb-1">{{ __('القيمة الإجمالية') }}</div>
-								<div class="text-xl font-bold text-green-600">{{ formatCurrency(summary.total_value || 0) }}</div>
+							<div class="bg-pos-card rounded-lg p-3 border border-success/20">
+								<div class="text-xs text-pos-muted mb-1">{{ __('القيمة الإجمالية') }}</div>
+								<div class="text-xl font-bold text-success">{{ formatCurrency(summary.total_value || 0) }}</div>
 							</div>
 						</div>
 					</div>
 
 					<!-- Tab Content -->
-					<div class="flex-1 overflow-y-auto bg-gray-50">
+					<div class="flex-1 overflow-y-auto bg-pos-bg">
 						<!-- Loading State -->
 						<div v-if="loading" class="flex flex-col items-center justify-center py-16">
 							<div class="animate-spin rounded-full h-12 w-12 border-b-3 border-teal-500 mb-4"></div>
-							<p class="text-sm font-medium text-gray-600">{{ __('جاري تحميل طلبات المبيعات...') }}</p>
+							<p class="text-sm font-medium text-pos-muted">{{ __('جاري تحميل طلبات المبيعات...') }}</p>
 						</div>
 
 						<!-- Empty State -->
 						<div v-else-if="salesOrders.length === 0" class="flex flex-col items-center justify-center py-16 text-center">
-							<svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-16 h-16 text-pos-muted/70 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
 							</svg>
-							<p class="text-gray-600 font-medium">{{ __('لا توجد طلبات مبيعات') }}</p>
-							<p class="text-gray-500 text-sm mt-1">{{ __('أنشئ طلبات مبيعات من المكتب الخلفي لتظهر هنا') }}</p>
+							<p class="text-pos-muted font-medium">{{ __('لا توجد طلبات مبيعات') }}</p>
+							<p class="text-pos-muted text-sm mt-1">{{ __('أنشئ طلبات مبيعات من المكتب الخلفي لتظهر هنا') }}</p>
 						</div>
 
 						<!-- Sales Orders Grid -->
@@ -90,13 +90,13 @@
 								<div
 									v-for="order in salesOrders"
 									:key="order.name"
-									class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all overflow-hidden"
+									class="bg-pos-card border border-pos-line rounded-xl shadow-sm hover:shadow-lg transition-all overflow-hidden"
 								>
 									<!-- Card Header -->
-									<div class="bg-gradient-to-r from-teal-50 to-cyan-50 px-5 py-4 border-b border-gray-200">
+									<div class="bg-gradient-to-r from-teal-50 to-cyan-50 px-5 py-4 border-b border-pos-line">
 										<div class="flex items-start justify-between mb-2">
 											<div class="flex-1">
-												<h3 class="text-base font-bold text-gray-900">{{ order.name }}</h3>
+												<h3 class="text-base font-bold text-pos-fg">{{ order.name }}</h3>
 												<div class="flex items-center gap-2 mt-1">
 													<span
 														:class="[
@@ -109,7 +109,7 @@
 												</div>
 											</div>
 											<div class="text-end ms-3">
-												<div class="text-xs text-gray-500 mb-1">{{ __('الإجمالي') }}</div>
+												<div class="text-xs text-pos-muted mb-1">{{ __('الإجمالي') }}</div>
 												<div class="text-lg font-bold text-teal-600">
 													{{ formatCurrency(order.grand_total) }}
 												</div>
@@ -121,82 +121,82 @@
 									<div class="px-5 py-4 flex flex-col gap-3">
 										<!-- Customer Info -->
 										<div class="flex items-start">
-											<svg class="w-5 h-5 text-gray-400 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<svg class="w-5 h-5 text-pos-muted/70 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
 											</svg>
 											<div class="flex-1">
-												<div class="text-xs text-gray-500">{{ __('العميل') }}</div>
-												<div class="text-sm font-semibold text-gray-900">{{ order.customer_name || order.customer }}</div>
+												<div class="text-xs text-pos-muted">{{ __('العميل') }}</div>
+												<div class="text-sm font-semibold text-pos-fg">{{ order.customer_name || order.customer }}</div>
 											</div>
 										</div>
 
 										<!-- Date -->
 										<div class="flex items-start">
-											<svg class="w-5 h-5 text-gray-400 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<svg class="w-5 h-5 text-pos-muted/70 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
 											</svg>
 											<div class="flex-1">
-												<div class="text-xs text-gray-500">{{ __('تاريخ الطلب') }}</div>
-												<div class="text-sm font-medium text-gray-900">{{ formatDate(order.transaction_date) }}</div>
+												<div class="text-xs text-pos-muted">{{ __('تاريخ الطلب') }}</div>
+												<div class="text-sm font-medium text-pos-fg">{{ formatDate(order.transaction_date) }}</div>
 											</div>
 										</div>
 
 										<!-- Delivery Date if different -->
 										<div v-if="order.delivery_date && order.delivery_date !== order.transaction_date" class="flex items-start">
-											<svg class="w-5 h-5 text-gray-400 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<svg class="w-5 h-5 text-pos-muted/70 me-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
 											</svg>
 											<div class="flex-1">
-												<div class="text-xs text-gray-500">{{ __('تاريخ التسليم') }}</div>
-												<div class="text-sm font-medium text-gray-900">{{ formatDate(order.delivery_date) }}</div>
+												<div class="text-xs text-pos-muted">{{ __('تاريخ التسليم') }}</div>
+												<div class="text-sm font-medium text-pos-fg">{{ formatDate(order.delivery_date) }}</div>
 											</div>
 										</div>
 
 										<!-- Progress Indicators -->
-										<div class="grid grid-cols-2 gap-3 pt-2 border-t border-gray-100">
+										<div class="grid grid-cols-2 gap-3 pt-2 border-t border-pos-line">
 											<div>
-												<div class="text-xs text-gray-500 mb-1">{{ __('تم الفوترة') }}</div>
+												<div class="text-xs text-pos-muted mb-1">{{ __('تم الفوترة') }}</div>
 												<div class="flex items-center gap-2">
-													<div class="flex-1 bg-gray-200 rounded-full h-2">
+													<div class="flex-1 bg-pos-line rounded-full h-2">
 														<div
-															class="bg-blue-500 h-2 rounded-full transition-all"
+															class="bg-brand h-2 rounded-full transition-all"
 															:style="{ width: `${order.per_billed || 0}%` }"
 														></div>
 													</div>
-													<span class="text-xs font-semibold text-gray-700">{{ order.per_billed || 0 }}%</span>
+													<span class="text-xs font-semibold text-pos-fg">{{ order.per_billed || 0 }}%</span>
 												</div>
 											</div>
 											<div>
-												<div class="text-xs text-gray-500 mb-1">{{ __('تم التسليم') }}</div>
+												<div class="text-xs text-pos-muted mb-1">{{ __('تم التسليم') }}</div>
 												<div class="flex items-center gap-2">
-													<div class="flex-1 bg-gray-200 rounded-full h-2">
+													<div class="flex-1 bg-pos-line rounded-full h-2">
 														<div
-															class="bg-green-500 h-2 rounded-full transition-all"
+															class="bg-success h-2 rounded-full transition-all"
 															:style="{ width: `${order.per_delivered || 0}%` }"
 														></div>
 													</div>
-													<span class="text-xs font-semibold text-gray-700">{{ order.per_delivered || 0 }}%</span>
+													<span class="text-xs font-semibold text-pos-fg">{{ order.per_delivered || 0 }}%</span>
 												</div>
 											</div>
 										</div>
 
 										<!-- Items Summary -->
-										<div class="mt-2 pt-2 border-t border-gray-100">
-											<div class="text-xs text-gray-500 mb-2">{{ __('{0} صنف(أصناف)', [order.items_count || 0]) }}</div>
+										<div class="mt-2 pt-2 border-t border-pos-line">
+											<div class="text-xs text-pos-muted mb-2">{{ __('{0} صنف(أصناف)', [order.items_count || 0]) }}</div>
 											<div class="flex items-center justify-between">
-												<div class="text-xs text-gray-600">
+												<div class="text-xs text-pos-muted">
 													{{ __('المتبقي:') }}
-													<span class="font-semibold text-orange-600">{{ formatCurrency(order.remaining_amount || 0) }}</span>
+													<span class="font-semibold text-warning">{{ formatCurrency(order.remaining_amount || 0) }}</span>
 												</div>
 											</div>
 										</div>
 									</div>
 
 									<!-- Card Footer with Actions -->
-									<div class="px-5 py-3 bg-gray-50 border-t border-gray-200 flex items-center justify-between gap-2">
+									<div class="px-5 py-3 bg-pos-bg border-t border-pos-line flex items-center justify-between gap-2">
 										<button
 											@click="viewOrderDetails(order)"
-											class="px-3 py-2 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors flex items-center gap-1"
+											class="px-3 py-2 text-xs font-semibold text-brand-link bg-brand-soft hover:bg-brand-soft rounded-lg transition-colors flex items-center gap-1"
 										>
 											<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -216,7 +216,7 @@
 										</button>
 										<span
 											v-else
-											class="text-xs text-gray-500 italic"
+											class="text-xs text-pos-muted italic"
 										>
 											{{ __('مفوتر بالكامل') }}
 										</span>
@@ -238,14 +238,14 @@
 		<template #body-content>
 			<div v-if="selectedOrder" class="p-4">
 				<!-- Order Header Info -->
-				<div class="bg-gray-50 rounded-lg p-4 mb-4">
+				<div class="bg-pos-bg rounded-lg p-4 mb-4">
 					<div class="grid grid-cols-2 gap-4">
 						<div>
-							<div class="text-xs text-gray-500">{{ __('الطلب') }}</div>
-							<div class="font-semibold text-gray-900">{{ selectedOrder.name }}</div>
+							<div class="text-xs text-pos-muted">{{ __('الطلب') }}</div>
+							<div class="font-semibold text-pos-fg">{{ selectedOrder.name }}</div>
 						</div>
 						<div>
-							<div class="text-xs text-gray-500 mb-1">{{ __('الحالة') }}</div>
+							<div class="text-xs text-pos-muted mb-1">{{ __('الحالة') }}</div>
 							<span
 								:class="[
 									'px-2 py-0.5 text-xs font-semibold rounded-full',
@@ -256,12 +256,12 @@
 							</span>
 						</div>
 						<div>
-							<div class="text-xs text-gray-500">{{ __('العميل') }}</div>
-							<div class="font-semibold text-gray-900">{{ selectedOrder.customer_name || selectedOrder.customer }}</div>
+							<div class="text-xs text-pos-muted">{{ __('العميل') }}</div>
+							<div class="font-semibold text-pos-fg">{{ selectedOrder.customer_name || selectedOrder.customer }}</div>
 						</div>
 						<div>
-							<div class="text-xs text-gray-500">{{ __('تاريخ الطلب') }}</div>
-							<div class="font-semibold text-gray-900">{{ formatDate(selectedOrder.transaction_date) }}</div>
+							<div class="text-xs text-pos-muted">{{ __('تاريخ الطلب') }}</div>
+							<div class="font-semibold text-pos-fg">{{ formatDate(selectedOrder.transaction_date) }}</div>
 						</div>
 					</div>
 				</div>
@@ -269,19 +269,19 @@
 				<!-- Items Table -->
 				<div class="border rounded-lg overflow-hidden">
 					<table class="w-full text-sm">
-						<thead class="bg-gray-100">
+						<thead class="bg-pos-bg">
 							<tr>
-								<th class="px-3 py-2 text-left font-semibold text-gray-700">{{ __('الصنف') }}</th>
-								<th class="px-3 py-2 text-center font-semibold text-gray-700">{{ __('الكمية') }}</th>
-								<th class="px-3 py-2 text-end font-semibold text-gray-700">{{ __('السعر') }}</th>
-								<th class="px-3 py-2 text-end font-semibold text-gray-700">{{ __('المبلغ') }}</th>
+								<th class="px-3 py-2 text-left font-semibold text-pos-fg">{{ __('الصنف') }}</th>
+								<th class="px-3 py-2 text-center font-semibold text-pos-fg">{{ __('الكمية') }}</th>
+								<th class="px-3 py-2 text-end font-semibold text-pos-fg">{{ __('السعر') }}</th>
+								<th class="px-3 py-2 text-end font-semibold text-pos-fg">{{ __('المبلغ') }}</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y">
-							<tr v-for="item in selectedOrder.items" :key="item.item_code" class="hover:bg-gray-50">
+							<tr v-for="item in selectedOrder.items" :key="item.item_code" class="hover:bg-pos-bg">
 								<td class="px-3 py-2">
-									<div class="font-medium text-gray-900">{{ item.item_name }}</div>
-									<div class="text-xs text-gray-500">{{ item.item_code }}</div>
+									<div class="font-medium text-pos-fg">{{ item.item_name }}</div>
+									<div class="text-xs text-pos-muted">{{ item.item_code }}</div>
 								</td>
 								<td class="px-3 py-2 text-center">
 									{{ item.qty }} {{ item.uom }}
@@ -294,7 +294,7 @@
 								</td>
 							</tr>
 						</tbody>
-						<tfoot class="bg-gray-50 font-semibold">
+						<tfoot class="bg-pos-bg font-semibold">
 							<tr>
 								<td colspan="3" class="px-3 py-2 text-end">{{ __('الإجمالي') }}</td>
 								<td class="px-3 py-2 text-end text-teal-600">
@@ -303,7 +303,7 @@
 							</tr>
 							<tr v-if="selectedOrder.discount_amount">
 								<td colspan="3" class="px-3 py-2 text-end">{{ __('الخصم') }}</td>
-								<td class="px-3 py-2 text-end text-red-600">
+								<td class="px-3 py-2 text-end text-danger">
 									-{{ formatCurrency(selectedOrder.discount_amount) }}
 								</td>
 							</tr>
@@ -486,15 +486,15 @@ function getStatusLabel(status) {
 
 function getStatusColor(status) {
 	const colors = {
-		"Draft": "bg-gray-100 text-gray-800",
-		"To Deliver and Bill": "bg-orange-100 text-orange-800",
-		"To Bill": "bg-yellow-100 text-yellow-800",
-		"To Deliver": "bg-blue-100 text-blue-800",
-		"Completed": "bg-green-100 text-green-800",
-		"Cancelled": "bg-red-100 text-red-800",
-		"Closed": "bg-gray-100 text-gray-600",
+		"Draft": "bg-pos-bg text-pos-fg",
+		"To Deliver and Bill": "bg-warning-soft text-warning",
+		"To Bill": "bg-warning-soft text-warning",
+		"To Deliver": "bg-brand-soft text-brand-link",
+		"Completed": "bg-success-soft text-success",
+		"Cancelled": "bg-danger-soft text-danger",
+		"Closed": "bg-pos-bg text-pos-muted",
 	}
-	return colors[status] || "bg-gray-100 text-gray-800"
+	return colors[status] || "bg-pos-bg text-pos-fg"
 }
 </script>
 

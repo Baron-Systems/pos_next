@@ -1,13 +1,13 @@
 <template>
-	<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border" :class="badgeClasses">
+	<div class="flex items-center gap-2 px-3 py-1.5 rounded-control border" :class="badgeClasses">
 		<svg v-if="icon" class="w-4 h-4" :class="iconClasses" :fill="iconFill" stroke="currentColor" viewBox="0 0 24 24">
 			<path :stroke-linecap="strokeLinecap" :stroke-linejoin="strokeLinejoin" :stroke-width="strokeWidth" :d="icon"/>
 		</svg>
 		<div v-if="label || value" :class="textSize">
-			<span v-if="label" class="text-gray-600">{{ label }}</span>
-			<span v-if="value" class="font-semibold text-gray-900" :class="{ 'ms-1': label }">{{ value }}</span>
+			<span v-if="label" class="text-pos-muted">{{ label }}</span>
+			<span v-if="value" class="font-semibold text-pos-fg" :class="{ 'ms-1': label }">{{ value }}</span>
 		</div>
-		<span v-else class="font-semibold text-gray-900" :class="textSize">{{ text }}</span>
+		<span v-else class="font-semibold text-pos-fg" :class="textSize">{{ text }}</span>
 	</div>
 </template>
 
@@ -62,22 +62,23 @@ const props = defineProps({
 
 const badgeClasses = computed(() => {
 	const variants = {
-		blue: "bg-blue-50 border-blue-100",
-		green: "bg-green-50 border-green-100",
-		orange: "bg-orange-50 border-orange-100",
-		red: "bg-red-50 border-red-100",
-		gray: "bg-gray-50 border-gray-100",
+		// Variant names kept for compatibility; mapped to Baron tokens.
+		blue: "bg-brand-soft border-brand/15",
+		green: "bg-success-soft border-success/20",
+		orange: "bg-warning-soft border-warning/20",
+		red: "bg-danger-soft border-danger/20",
+		gray: "bg-pos-bg border-pos-line",
 	}
 	return variants[props.variant] || variants.blue
 })
 
 const iconClasses = computed(() => {
 	const variants = {
-		blue: "text-blue-600",
-		green: "text-green-600",
-		orange: "text-orange-600",
-		red: "text-red-600",
-		gray: "text-gray-600",
+		blue: "text-brand-link",
+		green: "text-success",
+		orange: "text-warning",
+		red: "text-danger",
+		gray: "text-pos-muted",
 	}
 	return variants[props.variant] || variants.blue
 })

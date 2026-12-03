@@ -1,8 +1,8 @@
 <template>
 	<div class="phone-input-container">
-		<label v-if="label" class="block text-sm font-medium text-gray-700 mb-2">
+		<label v-if="label" class="block text-sm font-medium text-pos-fg mb-2">
 			{{ label }}
-			<span v-if="required" class="text-red-500">*</span>
+			<span v-if="required" class="text-danger">*</span>
 		</label>
 
 		<div class="flex">
@@ -21,10 +21,10 @@
 				:placeholder="placeholder"
 				:disabled="disabled"
 				:required="required"
-				class="flex-1 px-3 py-2 border border-s-0 border-gray-300 rounded-r-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+				class="flex-1 px-3 py-2 border border-s-0 border-pos-muted/30 rounded-r-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
 				:class="{
-					'border-red-300 focus:ring-red-500': !isValid && phoneNumber,
-					'bg-gray-50': disabled,
+					'border-danger/40 focus:ring-danger': !isValid && phoneNumber,
+					'bg-pos-bg': disabled,
 				}"
 				@input="handleInput"
 				@blur="handleBlur"
@@ -32,12 +32,12 @@
 		</div>
 
 		<!-- Validation Error Message -->
-		<p v-if="!isValid && phoneNumber && showError" class="mt-1 text-sm text-red-600">
+		<p v-if="!isValid && phoneNumber && showError" class="mt-1 text-sm text-danger">
 			{{ errorMessage }}
 		</p>
 
 		<!-- Helper Text -->
-		<p v-else-if="helperText" class="mt-1 text-sm text-gray-500">
+		<p v-else-if="helperText" class="mt-1 text-sm text-pos-muted">
 			{{ helperText }}
 		</p>
 	</div>

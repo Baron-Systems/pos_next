@@ -10,16 +10,16 @@
 			@keydown.escape="close"
 			@keydown.down.prevent="openAndFocusFirst"
 			:disabled="disabled"
-			class="w-full h-7 border border-gray-100 rounded bg-gray-100 hover:border-gray-200 hover:bg-gray-200 px-2 pe-8 text-base text-start transition-colors focus:border-gray-500 focus:outline-none focus:bg-white focus:shadow-sm flex items-center"
+			class="w-full h-7 border border-pos-line rounded bg-pos-bg hover:border-pos-line hover:bg-pos-line px-2 pe-8 text-base text-start transition-colors focus:border-gray-500 focus:outline-none focus:bg-pos-card focus:shadow-sm flex items-center"
 			:class="[selectClass, disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer']"
 		>
-			<span class="truncate" :class="selectedLabel ? 'text-gray-900' : 'text-gray-500'">{{ selectedLabel || placeholder }}</span>
+			<span class="truncate" :class="selectedLabel ? 'text-pos-fg' : 'text-pos-muted'">{{ selectedLabel || placeholder }}</span>
 		</button>
 
 		<!-- Chevron Icon -->
 		<FeatherIcon
 			name="chevron-down"
-			class="absolute top-1/2 end-2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none transition-transform"
+			class="absolute top-1/2 end-2 -translate-y-1/2 w-4 h-4 text-pos-muted pointer-events-none transition-transform"
 			:class="{ 'rotate-180': isOpen }"
 		/>
 
@@ -36,24 +36,24 @@
 				<div
 					v-if="isOpen"
 					ref="dropdownRef"
-					class="fixed bg-white border border-gray-100 rounded-lg shadow-lg flex flex-col dropdown-z-index"
+					class="fixed bg-pos-card border border-pos-line rounded-lg shadow-lg flex flex-col dropdown-z-index"
 					:style="dropdownStyle"
 					:class="searchable ? 'max-h-80' : 'max-h-60'"
 					role="listbox"
 				>
 					<!-- Search Input (when searchable) -->
-					<div v-if="searchable" class="p-2 border-b border-gray-100 sticky top-0 bg-white">
+					<div v-if="searchable" class="p-2 border-b border-pos-line sticky top-0 bg-pos-card">
 						<div class="relative">
 							<FeatherIcon
 								name="search"
-								class="absolute start-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+								class="absolute start-2 top-1/2 -translate-y-1/2 w-4 h-4 text-pos-muted/70"
 							/>
 							<input
 								ref="searchInputRef"
 								v-model="searchQuery"
 								type="text"
 								:placeholder="searchPlaceholder"
-								class="w-full h-8 ps-8 pe-2 text-sm border border-gray-200 rounded bg-gray-50 focus:outline-none focus:border-gray-400 focus:bg-white"
+								class="w-full h-8 ps-8 pe-2 text-sm border border-pos-line rounded bg-pos-bg focus:outline-none focus:border-pos-muted/30 focus:bg-pos-card"
 								@keydown.escape="close"
 								@keydown.down.prevent="focusFirstOption"
 							/>
@@ -64,7 +64,7 @@
 					<div class="overflow-auto py-1.5 flex-1">
 						<div
 							v-if="filteredOptions.length === 0"
-							class="px-3 py-2 text-sm text-gray-500 text-center"
+							class="px-3 py-2 text-sm text-pos-muted text-center"
 						>
 							{{ noResultsText }}
 						</div>
@@ -82,12 +82,12 @@
 							:aria-selected="option.value === modelValue"
 							class="px-2 py-1.5 text-base cursor-pointer text-start transition-colors focus:outline-none"
 							:class="option.value === modelValue
-								? 'bg-blue-50 text-blue-700'
-								: 'text-gray-800 hover:bg-gray-100 focus:bg-gray-100'"
+								? 'bg-brand-soft text-brand-link'
+								: 'text-pos-fg hover:bg-pos-bg focus:bg-pos-bg'"
 						>
 							<div v-if="option.subtitle" class="flex flex-col">
 								<span class="text-sm font-medium">{{ option.label }}</span>
-								<span class="text-xs text-gray-500">{{ option.subtitle }}</span>
+								<span class="text-xs text-pos-muted">{{ option.subtitle }}</span>
 							</div>
 							<span v-else>{{ option.label }}</span>
 						</div>

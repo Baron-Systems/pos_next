@@ -101,7 +101,7 @@ export function formatCurrencyNumber(value, locale = "en-US") {
  * @returns {string} CSS class string
  */
 export function getCurrencyClass(value) {
-	return value < 0 ? "text-red-600" : "text-gray-900"
+	return value < 0 ? "text-danger" : "text-pos-fg"
 }
 
 /**

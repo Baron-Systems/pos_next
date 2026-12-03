@@ -8,26 +8,26 @@
 		>
 			<!-- Main Container -->
 			<div class="fixed inset-0 flex items-center justify-center p-4 md:p-6">
-				<div class="w-full max-w-6xl max-h-[90vh] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col">
+				<div class="w-full max-w-6xl max-h-[90vh] bg-pos-card rounded-xl shadow-2xl overflow-hidden flex flex-col">
 					<!-- Header -->
-					<div class="flex items-center justify-between px-6 py-5 border-b bg-gradient-to-r from-orange-50 to-amber-50">
+					<div class="flex items-center justify-between px-6 py-5 border-b bg-gradient-to-r from-warning-soft to-warning-soft">
 						<div class="flex items-center gap-3">
-							<div class="p-2 bg-orange-100 rounded-lg">
-								<svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<div class="p-2 bg-warning-soft rounded-lg">
+								<svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
 								</svg>
 							</div>
 							<div>
-								<h2 class="text-xl font-bold text-gray-900">{{ __('Partial Payments') }}</h2>
-								<p class="text-sm text-gray-600 flex items-center mt-0.5">
+								<h2 class="text-xl font-bold text-pos-fg">{{ __('Partial Payments') }}</h2>
+								<p class="text-sm text-pos-muted flex items-center mt-0.5">
 									{{ __('Manage invoices with pending payments') }}
 								</p>
 							</div>
 						</div>
 						<div class="flex items-center gap-2">
 							<!-- Summary Badge -->
-							<div v-if="summary.count > 0" class="px-4 py-2 bg-orange-100 rounded-lg border border-orange-200">
-								<div class="text-xs text-orange-600 font-medium">
+							<div v-if="summary.count > 0" class="px-4 py-2 bg-warning-soft rounded-lg border border-warning/20">
+								<div class="text-xs text-warning font-medium">
 									{{ summary.count === 1 
 									? __('{0} invoice - {1} outstanding', [summary.count, formatCurrency(summary.total_outstanding)])
 									: __('{0} invoices - {1} outstanding', [summary.count, formatCurrency(summary.total_outstanding)]) }}
@@ -50,7 +50,7 @@
 								@click="handleClose"
 								class="p-2 hover:bg-white/50 rounded-lg transition-colors"
 							>
-								<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="w-5 h-5 text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 								</svg>
 							</button>
@@ -58,20 +58,20 @@
 					</div>
 
 					<!-- Main Content -->
-					<div class="flex-1 overflow-y-auto bg-gray-50">
+					<div class="flex-1 overflow-y-auto bg-pos-bg">
 						<!-- Loading State -->
 						<div v-if="loading" class="flex flex-col items-center justify-center py-16">
-							<div class="animate-spin rounded-full h-12 w-12 border-b-3 border-orange-500 mb-4"></div>
-							<p class="text-sm font-medium text-gray-600">{{ __('Loading invoices...') }}</p>
+							<div class="animate-spin rounded-full h-12 w-12 border-b-3 border-warning mb-4"></div>
+							<p class="text-sm font-medium text-pos-muted">{{ __('Loading invoices...') }}</p>
 						</div>
 
 						<!-- Empty State -->
 						<div v-else-if="invoices.length === 0" class="flex flex-col items-center justify-center py-16 text-center">
-							<svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-16 h-16 text-pos-muted/70 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
 							</svg>
-							<p class="text-gray-600 font-medium">{{ __('No Partial Payments') }}</p>
-							<p class="text-gray-500 text-sm mt-1">{{ __('All invoices are either fully paid or unpaid') }}</p>
+							<p class="text-pos-muted font-medium">{{ __('No Partial Payments') }}</p>
+							<p class="text-pos-muted text-sm mt-1">{{ __('All invoices are either fully paid or unpaid') }}</p>
 						</div>
 
 						<!-- Invoices List -->
@@ -79,14 +79,14 @@
 							<div
 								v-for="invoice in invoices"
 								:key="invoice.name"
-								class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+								class="bg-pos-card rounded-xl shadow-sm border border-pos-line overflow-hidden hover:shadow-md transition-shadow"
 							>
 								<!-- Invoice Header -->
-								<div class="p-4 border-b bg-gray-50">
+								<div class="p-4 border-b bg-pos-bg">
 									<div class="flex items-start justify-between">
 										<div>
 											<div class="flex items-center gap-2">
-												<h3 class="text-lg font-bold text-gray-900">{{ invoice.name }}</h3>
+												<h3 class="text-lg font-bold text-pos-fg">{{ invoice.name }}</h3>
 												<span
 													:class="[
 														'px-2 py-0.5 text-xs font-semibold rounded-full',
@@ -96,7 +96,7 @@
 													{{ __(invoice.status) }}
 												</span>
 											</div>
-											<div class="flex items-center gap-4 mt-1 text-sm text-gray-600">
+											<div class="flex items-center gap-4 mt-1 text-sm text-pos-muted">
 												<div class="flex items-center">
 													<svg class="w-4 h-4 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -113,7 +113,7 @@
 										</div>
 										<button
 											@click="selectInvoice(invoice)"
-											class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors text-sm font-semibold"
+											class="px-4 py-2 bg-warning text-white rounded-lg hover:bg-warning transition-colors text-sm font-semibold"
 										>
 											{{ __('Add Payment') }}
 										</button>
@@ -123,31 +123,31 @@
 								<!-- Payment Summary -->
 								<div class="p-4">
 									<div class="grid grid-cols-3 gap-4 mb-4">
-										<div class="text-center p-3 bg-blue-50 rounded-lg border border-blue-100">
-											<div class="text-xs text-gray-600 mb-1">{{ __('Total Amount') }}</div>
-											<div class="text-lg font-bold text-gray-900">{{ formatCurrency(invoice.grand_total) }}</div>
+										<div class="text-center p-3 bg-brand-soft rounded-lg border border-brand/20">
+											<div class="text-xs text-pos-muted mb-1">{{ __('Total Amount') }}</div>
+											<div class="text-lg font-bold text-pos-fg">{{ formatCurrency(invoice.grand_total) }}</div>
 										</div>
-										<div class="text-center p-3 bg-green-50 rounded-lg border border-green-100">
-											<div class="text-xs text-gray-600 mb-1">{{ __('Paid') }}</div>
-											<div class="text-lg font-bold text-green-600">{{ formatCurrency(invoice.paid_amount) }}</div>
+										<div class="text-center p-3 bg-success-soft rounded-lg border border-success/20">
+											<div class="text-xs text-pos-muted mb-1">{{ __('Paid') }}</div>
+											<div class="text-lg font-bold text-success">{{ formatCurrency(invoice.paid_amount) }}</div>
 										</div>
-										<div class="text-center p-3 bg-orange-50 rounded-lg border border-orange-100">
-											<div class="text-xs text-gray-600 mb-1">{{ __('Outstanding') }}</div>
-											<div class="text-lg font-bold text-orange-600">{{ formatCurrency(invoice.outstanding_amount) }}</div>
+										<div class="text-center p-3 bg-warning-soft rounded-lg border border-warning/20">
+											<div class="text-xs text-pos-muted mb-1">{{ __('Outstanding') }}</div>
+											<div class="text-lg font-bold text-warning">{{ formatCurrency(invoice.outstanding_amount) }}</div>
 										</div>
 									</div>
 
 									<!-- Payment Progress Bar -->
-									<div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden mb-3">
+									<div class="w-full bg-pos-line rounded-full h-2 overflow-hidden mb-3">
 										<div
-											class="h-full bg-gradient-to-r from-green-500 to-green-600 transition-all duration-300"
+											class="h-full bg-gradient-to-r from-success to-success transition-all duration-300"
 											:style="{ width: `${(invoice.paid_amount / invoice.grand_total) * 100}%` }"
 										></div>
 									</div>
 
 									<!-- Payment Methods -->
 									<div v-if="invoice.payments && invoice.payments.length > 0" class="mt-3">
-										<div class="text-xs font-medium text-gray-600 mb-2">{{ __('Payment History') }}</div>
+										<div class="text-xs font-medium text-pos-muted mb-2">{{ __('Payment History') }}</div>
 										<div class="grid grid-cols-2 md:grid-cols-3 gap-2">
 											<div
 												v-for="(payment, idx) in invoice.payments"
@@ -155,18 +155,18 @@
 												:class="[
 													'flex flex-col p-2 rounded-lg border text-sm',
 													payment.source === 'Payment Entry'
-														? 'bg-blue-50 border-blue-200'
-														: 'bg-gray-50 border-gray-200'
+														? 'bg-brand-soft border-brand/20'
+														: 'bg-pos-bg border-pos-line'
 												]"
 											>
 												<div class="flex items-center justify-between mb-1">
-													<span class="text-gray-700 font-medium">{{ payment.mode_of_payment }}</span>
-													<span class="font-semibold text-gray-900">{{ formatCurrency(payment.amount) }}</span>
+													<span class="text-pos-fg font-medium">{{ payment.mode_of_payment }}</span>
+													<span class="font-semibold text-pos-fg">{{ formatCurrency(payment.amount) }}</span>
 												</div>
 												<div class="flex items-center justify-between">
 													<span
 														v-if="payment.posting_date"
-														class="text-[9px] text-gray-500"
+														class="text-[9px] text-pos-muted"
 													>
 														{{ formatDate(payment.posting_date) }}
 													</span>
@@ -175,8 +175,8 @@
 														:class="[
 															'text-[9px] font-semibold',
 															payment.source === 'Payment Entry'
-																? 'text-blue-600'
-																: 'text-gray-500'
+																? 'text-brand-link'
+																: 'text-pos-muted'
 														]"
 													>
 														{{ getPaymentSourceLabel(payment.source) }}

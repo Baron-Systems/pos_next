@@ -20,23 +20,23 @@
 					:style="{ maxHeight: isMobileView ? 'none' : dynamicLeftColumnHeight }"
 				>
 					<!-- Delivery Date for Sales Orders -->
-					<div v-if="isSalesOrder" class="bg-orange-50 border border-orange-200 rounded-lg p-2">
+					<div v-if="isSalesOrder" class="bg-warning-soft border border-warning/20 rounded-lg p-2">
 						<div class="flex items-center gap-2">
-							<svg class="w-4 h-4 text-orange-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-4 h-4 text-warning flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
 							</svg>
-							<label class="text-xs font-medium text-orange-700 flex-shrink-0">{{ __("Delivery Date") }}</label>
+							<label class="text-xs font-medium text-warning flex-shrink-0">{{ __("Delivery Date") }}</label>
 							<input
 								type="date"
 								v-model="deliveryDate"
 								:min="today"
-								class="flex-1 h-8 border border-orange-300 rounded-lg px-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white"
+								class="flex-1 h-8 border border-warning/40 rounded-lg px-2 text-sm focus:outline-none focus:ring-2 focus:ring-warning focus:border-transparent bg-pos-card"
 							/>
 						</div>
 					</div>
 
 					<!-- Sales Person Selection (Compact) -->
-					<div v-if="settingsStore.enableSalesPersons" class="bg-purple-50 border border-purple-200 rounded-lg p-2">
+					<div v-if="settingsStore.enableSalesPersons" class="bg-brand-soft border border-brand/20 rounded-lg p-2">
 						<!-- Search Input with inline selected badge -->
 						<div class="relative">
 							<input
@@ -45,19 +45,19 @@
 								:placeholder="selectedSalesPersons.length > 0
 									? selectedSalesPersons[0].sales_person_name || selectedSalesPersons[0].sales_person
 									: __('Search sales person...')"
-								class="w-full px-3 py-2 ps-9 pe-20 text-xs border border-purple-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white"
+								class="w-full px-3 py-2 ps-9 pe-20 text-xs border border-brand/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 							/>
-							<svg class="w-4 h-4 text-purple-500 absolute start-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-4 h-4 text-brand-link absolute start-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
 							</svg>
 							<!-- Selected count badge -->
 							<div v-if="selectedSalesPersons.length > 0" class="absolute end-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-								<span class="text-[10px] font-bold text-purple-600 bg-purple-100 px-1.5 py-0.5 rounded">
+								<span class="text-[10px] font-bold text-brand-link bg-brand-soft px-1.5 py-0.5 rounded">
 									{{ selectedSalesPersons.length }}
 								</span>
 								<button
 									@click="clearSalesPersons"
-									class="text-purple-500 hover:text-purple-700 p-0.5"
+									class="text-brand-link hover:text-brand-link p-0.5"
 								>
 									<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -67,22 +67,22 @@
 						</div>
 
 						<!-- Dropdown Results (only when searching) -->
-						<div v-if="salesPersonSearch && filteredSalesPersons.length > 0" class="mt-1 max-h-32 overflow-y-auto border border-purple-200 rounded-lg bg-white">
+						<div v-if="salesPersonSearch && filteredSalesPersons.length > 0" class="mt-1 max-h-32 overflow-y-auto border border-brand/20 rounded-lg bg-pos-card">
 							<div
 								v-for="person in filteredSalesPersons"
 								:key="person.name"
 								@click="addSalesPerson(person)"
-								class="flex items-center gap-2 p-2 hover:bg-purple-50 cursor-pointer border-b border-purple-100 last:border-b-0 text-xs"
+								class="flex items-center gap-2 p-2 hover:bg-brand-soft cursor-pointer border-b border-brand/20 last:border-b-0 text-xs"
 							>
-								<svg class="w-3.5 h-3.5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="w-3.5 h-3.5 text-brand-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
 								</svg>
-								<span class="font-medium text-gray-900">{{ person.sales_person_name || person.name }}</span>
+								<span class="font-medium text-pos-fg">{{ person.sales_person_name || person.name }}</span>
 							</div>
 						</div>
 
 						<!-- No Results -->
-						<div v-if="salesPersonSearch && filteredSalesPersons.length === 0 && !loadingSalesPersons" class="mt-1 text-center py-2 text-xs text-gray-500">
+						<div v-if="salesPersonSearch && filteredSalesPersons.length === 0 && !loadingSalesPersons" class="mt-1 text-center py-2 text-xs text-pos-muted">
 							{{ __('No sales persons found') }}
 						</div>
 
@@ -91,17 +91,17 @@
 							<div
 								v-for="person in selectedSalesPersons"
 								:key="person.sales_person"
-								class="inline-flex items-center gap-1 px-2 py-1 bg-purple-100 border border-purple-300 rounded text-xs"
+								class="inline-flex items-center gap-1 px-2 py-1 bg-brand-soft border border-brand/40 rounded text-xs"
 							>
-								<span class="font-medium text-gray-900 truncate max-w-[100px]">
+								<span class="font-medium text-pos-fg truncate max-w-[100px]">
 									{{ person.sales_person_name || person.sales_person }}
 								</span>
-								<span v-if="settingsStore.isMultipleSalesPersons" class="text-purple-600 font-semibold">
+								<span v-if="settingsStore.isMultipleSalesPersons" class="text-brand-link font-semibold">
 									{{ person.allocated_percentage }}%
 								</span>
 								<button
 									@click="removeSalesPerson(person.sales_person)"
-									class="text-purple-500 hover:text-purple-700"
+									class="text-brand-link hover:text-brand-link"
 								>
 									<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -115,86 +115,86 @@
 					<div v-if="allowCreditSale && totalAvailableCredit !== 0" :class="[
 						'rounded-lg border p-2 flex items-center justify-between',
 						totalAvailableCredit < 0
-							? 'bg-red-50 border-red-200'
-							: 'bg-emerald-50 border-emerald-200'
+							? 'bg-danger-soft border-danger/20'
+							: 'bg-success-soft border-success/20'
 					]">
 						<span :class="[
 							'text-xs font-semibold',
-							totalAvailableCredit < 0 ? 'text-red-700' : 'text-emerald-700'
+							totalAvailableCredit < 0 ? 'text-danger' : 'text-success'
 						]">
 							{{ totalAvailableCredit < 0 ? __('Outstanding Balance') : __('Credit Balance') }}
 						</span>
 						<!-- Show remaining credit (after used amount is deducted) for positive balance -->
 						<span :class="[
 							'text-base font-bold',
-							totalAvailableCredit < 0 ? 'text-red-600' : 'text-emerald-600'
+							totalAvailableCredit < 0 ? 'text-danger' : 'text-success'
 						]">
 							{{ totalAvailableCredit < 0 ? formatCurrency(Math.abs(totalAvailableCredit)) : formatCurrency(remainingAvailableCredit) }}
 						</span>
 					</div>
 
 					<!-- Invoice Summary -->
-					<div class="bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col flex-1 min-h-0">
+					<div class="bg-pos-card rounded-lg border border-pos-line overflow-hidden flex flex-col flex-1 min-h-0">
 						<!-- Header -->
-						<div :class="['px-3 border-b border-gray-200 bg-gray-50', isCompactMode ? 'py-1.5' : 'py-2']">
+						<div :class="['px-3 border-b border-pos-line bg-pos-bg', isCompactMode ? 'py-1.5' : 'py-2']">
 							<div class="flex items-center justify-between">
-								<h3 :class="['text-gray-900 font-semibold text-start', dynamicTextSize.header]">{{ __('Invoice Summary') }}</h3>
-								<span class="text-gray-500 text-xs text-end">{{ items.length === 1 ? __('1 item') : __('{0} items', [items.length]) }}</span>
+								<h3 :class="['text-pos-fg font-semibold text-start', dynamicTextSize.header]">{{ __('Invoice Summary') }}</h3>
+								<span class="text-pos-muted text-xs text-end">{{ items.length === 1 ? __('1 item') : __('{0} items', [items.length]) }}</span>
 							</div>
-							<div v-if="customer" class="text-gray-600 text-xs mt-0.5 text-start">
+							<div v-if="customer" class="text-pos-muted text-xs mt-0.5 text-start">
 								{{ customer?.customer_name || customer?.name || customer }}
 							</div>
 						</div>
 
 						<!-- Items List (scrollable, takes available space) -->
-						<div v-if="items.length > 0" class="flex-1 overflow-y-auto divide-y divide-gray-100 min-h-0">
+						<div v-if="items.length > 0" class="flex-1 overflow-y-auto divide-y divide-pos-line min-h-0">
 							<div
 								v-for="(item, index) in items"
 								:key="index"
-								class="px-3 py-2 hover:bg-gray-50"
+								class="px-3 py-2 hover:bg-pos-bg"
 							>
 								<div class="flex items-start justify-between gap-2">
 									<div class="flex-1 min-w-0 text-start">
-										<div class="font-medium text-sm text-gray-900 truncate">{{ item.item_name || item.item_code }}</div>
-										<div class="text-xs text-gray-500 mt-0.5">
+										<div class="font-medium text-sm text-pos-fg truncate">{{ item.item_name || item.item_code }}</div>
+										<div class="text-xs text-pos-muted mt-0.5">
 											{{ formatCurrency(item.rate || item.price_list_rate) }} × {{ item.qty || item.quantity }}
 										</div>
 									</div>
-									<div class="text-sm font-semibold text-gray-900 text-end">
+									<div class="text-sm font-semibold text-pos-fg text-end">
 										{{ formatCurrency(item.amount || ((item.qty || item.quantity) * (item.rate || item.price_list_rate))) }}
 									</div>
 								</div>
 							</div>
 						</div>
-						<div v-else class="flex-1 px-3 py-4 text-center text-gray-400 text-sm flex items-center justify-center">
+						<div v-else class="flex-1 px-3 py-4 text-center text-pos-muted/70 text-sm flex items-center justify-center">
 							{{ __('No items') }}
 						</div>
 
 						<!-- Amounts Breakdown -->
-						<div class="border-t border-gray-200 bg-gray-50 px-3 py-2 space-y-1">
+						<div class="border-t border-pos-line bg-pos-bg px-3 py-2 space-y-1">
 							<!-- Additional Discount Row -->
-							<div v-if="settingsStore.allowAdditionalDiscount" class="pb-1.5 mb-1 border-b border-dashed border-orange-200">
+							<div v-if="settingsStore.allowAdditionalDiscount" class="pb-1.5 mb-1 border-b border-dashed border-warning/20">
 								<!-- Label with calculated amount -->
 								<div class="flex items-center justify-between gap-2 mb-1.5">
 									<div class="flex items-center gap-1.5 min-w-0">
-										<svg class="w-3.5 h-3.5 text-orange-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-3.5 h-3.5 text-warning flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
 										</svg>
-										<span class="text-xs font-medium text-orange-700">{{ __('Additional Discount') }}</span>
+										<span class="text-xs font-medium text-warning">{{ __('Additional Discount') }}</span>
 									</div>
-									<span v-if="localAdditionalDiscount > 0" class="text-xs font-bold text-red-600">
+									<span v-if="localAdditionalDiscount > 0" class="text-xs font-bold text-danger">
 										-{{ formatCurrency(calculatedAdditionalDiscount) }}
 									</span>
 								</div>
 								<!-- Grid: 1/2 Counter Input, 1/4 Percentage, 1/4 Amount -->
 								<div class="grid grid-cols-4 gap-1.5">
 									<!-- Counter Input (2/4 = 1/2) -->
-									<div class="col-span-2 flex items-center border border-orange-300 rounded-lg bg-white overflow-hidden">
+									<div class="col-span-2 flex items-center border border-warning/40 rounded-lg bg-pos-card overflow-hidden">
 										<!-- Decrement Button -->
 										<button
 											@click="decrementDiscount"
 											:disabled="localAdditionalDiscount <= 0"
-											class="h-9 w-9 flex items-center justify-center text-orange-600 hover:bg-orange-50 disabled:text-gray-300 disabled:hover:bg-transparent transition-colors flex-shrink-0"
+											class="h-9 w-9 flex items-center justify-center text-warning hover:bg-warning-soft disabled:text-pos-muted/50 disabled:hover:bg-transparent transition-colors flex-shrink-0"
 										>
 											<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
@@ -214,7 +214,7 @@
 										<!-- Increment Button -->
 										<button
 											@click="incrementDiscount"
-											class="h-9 w-9 flex items-center justify-center text-orange-600 hover:bg-orange-50 transition-colors flex-shrink-0"
+											class="h-9 w-9 flex items-center justify-center text-warning hover:bg-warning-soft transition-colors flex-shrink-0"
 										>
 											<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -227,8 +227,8 @@
 										:class="[
 											'h-9 rounded-lg text-sm font-bold transition-colors',
 											additionalDiscountType === 'percentage'
-												? 'bg-orange-500 text-white'
-												: 'bg-white text-orange-600 border border-orange-300 hover:bg-orange-50'
+												? 'bg-warning text-white'
+												: 'bg-pos-card text-warning border border-warning/40 hover:bg-warning-soft'
 										]"
 									>
 										%
@@ -239,8 +239,8 @@
 										:class="[
 											'h-9 rounded-lg text-sm font-bold transition-colors',
 											additionalDiscountType === 'amount'
-												? 'bg-orange-500 text-white'
-												: 'bg-white text-orange-600 border border-orange-300 hover:bg-orange-50'
+												? 'bg-warning text-white'
+												: 'bg-pos-card text-warning border border-warning/40 hover:bg-warning-soft'
 										]"
 									>
 										{{ currencySymbol }}
@@ -249,48 +249,48 @@
 							</div>
 							<!-- Subtotal -->
 							<div class="flex items-center justify-between text-sm">
-								<span class="text-gray-600 text-start">{{ __('Subtotal') }}</span>
-								<span class="font-medium text-gray-900 text-end">{{ formatCurrency(subtotal) }}</span>
+								<span class="text-pos-muted text-start">{{ __('Subtotal') }}</span>
+								<span class="font-medium text-pos-fg text-end">{{ formatCurrency(subtotal) }}</span>
 							</div>
 							<!-- Tax -->
 							<div v-if="taxAmount > 0" class="flex items-center justify-between text-sm">
-								<span class="text-gray-600 text-start">{{ __('Tax') }}</span>
-								<span class="font-medium text-gray-900 text-end">{{ formatCurrency(taxAmount) }}</span>
+								<span class="text-pos-muted text-start">{{ __('Tax') }}</span>
+								<span class="font-medium text-pos-fg text-end">{{ formatCurrency(taxAmount) }}</span>
 							</div>
 							<!-- Discount (shows the calculated additional discount amount) -->
 							<div v-if="discountAmount > 0" class="flex items-center justify-between text-sm">
-								<span class="text-gray-600 text-start">{{ __('Discount') }}</span>
-								<span class="font-medium text-red-600 text-end">-{{ formatCurrency(discountAmount) }}</span>
+								<span class="text-pos-muted text-start">{{ __('Discount') }}</span>
+								<span class="font-medium text-danger text-end">-{{ formatCurrency(discountAmount) }}</span>
 							</div>
 							<!-- Grand Total -->
-							<div class="flex items-center justify-between pt-2 mt-1 border-t border-gray-300">
-								<span :class="['font-bold text-gray-900 text-start', isCompactMode ? 'text-sm' : 'text-base']">{{ __('Grand Total') }}</span>
-								<span :class="['font-bold text-gray-900 text-end', dynamicTextSize.grandTotal]">{{ formatCurrency(grandTotal) }}</span>
+							<div class="flex items-center justify-between pt-2 mt-1 border-t border-pos-muted/30">
+								<span :class="['font-bold text-pos-fg text-start', isCompactMode ? 'text-sm' : 'text-base']">{{ __('Grand Total') }}</span>
+								<span :class="['font-bold text-pos-fg text-end', dynamicTextSize.grandTotal]">{{ formatCurrency(grandTotal) }}</span>
 							</div>
 						</div>
 
 						<!-- Payment Status - Two Equal Halves -->
-						<div class="border-t border-gray-200">
-							<div class="grid grid-cols-2 divide-x divide-gray-200">
+						<div class="border-t border-pos-line">
+							<div class="grid grid-cols-2 divide-x divide-pos-line">
 								<!-- Paid (Left Half) -->
-								<div :class="['bg-blue-50 text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">{{ __('Paid') }}</div>
-									<div :class="['font-bold text-blue-600', dynamicTextSize.amount]">{{ formatCurrency(totalPaid) }}</div>
+								<div :class="['bg-brand-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-pos-muted uppercase tracking-wide mb-1">{{ __('Paid') }}</div>
+									<div :class="['font-bold text-brand-link', dynamicTextSize.amount]">{{ formatCurrency(totalPaid) }}</div>
 								</div>
 								<!-- Remaining / Change (Right Half) -->
-								<div v-if="remainingAmount > 0" :class="['bg-orange-50 text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-orange-600 uppercase tracking-wide mb-1">{{ __('Remaining') }}</div>
-									<div :class="['font-bold text-orange-600', dynamicTextSize.amount]">{{ formatCurrency(remainingAmount) }}</div>
+								<div v-if="remainingAmount > 0" :class="['bg-warning-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-warning uppercase tracking-wide mb-1">{{ __('Remaining') }}</div>
+									<div :class="['font-bold text-warning', dynamicTextSize.amount]">{{ formatCurrency(remainingAmount) }}</div>
 								</div>
-								<div v-else-if="changeAmount > 0" :class="['bg-green-50 text-center', isCompactMode ? 'p-2' : 'p-3']">
-									<div class="text-xs font-medium text-green-600 uppercase tracking-wide mb-1">{{ __('Change Due') }}</div>
-									<div :class="['font-bold text-green-600', dynamicTextSize.amount]">{{ formatCurrency(changeAmount) }}</div>
+								<div v-else-if="changeAmount > 0" :class="['bg-success-soft text-center', isCompactMode ? 'p-2' : 'p-3']">
+									<div class="text-xs font-medium text-success uppercase tracking-wide mb-1">{{ __('Change Due') }}</div>
+									<div :class="['font-bold text-success', dynamicTextSize.amount]">{{ formatCurrency(changeAmount) }}</div>
 								</div>
-								<div v-else :class="['bg-green-50 flex flex-col items-center justify-center', isCompactMode ? 'p-2' : 'p-3']">
-									<svg class="w-5 h-5 text-green-600 mb-1" fill="currentColor" viewBox="0 0 20 20">
+								<div v-else :class="['bg-success-soft flex flex-col items-center justify-center', isCompactMode ? 'p-2' : 'p-3']">
+									<svg class="w-5 h-5 text-success mb-1" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
 									</svg>
-									<span :class="['font-bold text-green-600', dynamicTextSize.body]">{{ __('Fully Paid') }}</span>
+									<span :class="['font-bold text-success', dynamicTextSize.body]">{{ __('Fully Paid') }}</span>
 								</div>
 							</div>
 						</div>
@@ -302,7 +302,7 @@
 				<div
 					ref="rightColumnRef"
 					:class="[
-						'lg:col-span-3 bg-gray-50 rounded-lg border border-gray-200 flex flex-col',
+						'lg:col-span-3 bg-pos-bg rounded-lg border border-pos-line flex flex-col',
 						isSmallMobile ? 'p-1.5' : 'p-2 lg:p-3'
 					]"
 					:style="isMobileView ? {} : { minHeight: rightColumnMinHeight }"
@@ -310,12 +310,12 @@
 					<!-- Payment Methods -->
 					<div :class="isSmallMobile ? 'mb-1' : 'mb-1.5 lg:mb-3'">
 						<div :class="['flex items-center justify-between', isSmallMobile ? 'mb-0.5' : 'mb-1 lg:mb-2']">
-							<div :class="['text-start font-semibold text-gray-500 uppercase tracking-wide', isSmallMobile ? 'text-[10px]' : 'text-xs']">{{ __('Payment Method') }}</div>
+							<div :class="['text-start font-semibold text-pos-muted uppercase tracking-wide', isSmallMobile ? 'text-[10px]' : 'text-xs']">{{ __('Payment Method') }}</div>
 							<!-- Clear All Payments Button -->
 							<button
 								v-if="paymentEntries.length > 0"
 								@click="clearAll"
-								:class="['text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors', isSmallMobile ? 'p-1' : 'p-1.5']"
+								:class="['text-danger hover:text-danger hover:bg-danger-soft rounded-lg transition-colors', isSmallMobile ? 'p-1' : 'p-1.5']"
 								:title="__('Clear all payments')"
 							>
 								<svg :class="isSmallMobile ? 'w-4 h-4' : 'w-5 h-5'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -324,8 +324,8 @@
 							</button>
 						</div>
 						<div v-if="loadingPaymentMethods" class="flex items-center gap-2">
-							<div :class="['animate-spin rounded-full border-b-2 border-blue-500', isSmallMobile ? 'h-4 w-4' : 'h-5 w-5']"></div>
-							<span :class="['text-gray-500', isSmallMobile ? 'text-xs' : 'text-sm']">{{ __('Loading...') }}</span>
+							<div :class="['animate-spin rounded-full border-b-2 border-brand', isSmallMobile ? 'h-4 w-4' : 'h-5 w-5']"></div>
+							<span :class="['text-pos-muted', isSmallMobile ? 'text-xs' : 'text-sm']">{{ __('Loading...') }}</span>
 						</div>
 						<div v-else-if="filteredPaymentMethods.length > 0" :class="['flex flex-wrap', isSmallMobile ? 'gap-1' : 'gap-1.5 lg:gap-2']">
 							<button
@@ -341,25 +341,25 @@
 									isSmallMobile ? 'gap-0.5 px-1.5 h-7 text-[10px]' : 'gap-1 lg:gap-2 px-2.5 lg:px-4 h-8 text-xs lg:h-11 lg:text-sm',
 									lastSelectedMethod?.mode_of_payment === method.mode_of_payment
 										? isWalletPaymentMethod(method.mode_of_payment)
-											? 'border-amber-500 bg-amber-50 text-amber-700'
-											: 'border-blue-500 bg-blue-50 text-blue-700'
+											? 'border-warning bg-warning-soft text-warning'
+											: 'border-brand bg-brand-soft text-brand-link'
 										: isWalletPaymentMethod(method.mode_of_payment)
 											? availableWalletBalance > 0
-												? 'border-amber-300 bg-amber-50 hover:border-amber-500 hover:bg-amber-100 text-amber-700'
-												: 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
-											: 'border-gray-200 bg-white hover:border-blue-400 hover:bg-blue-50 text-gray-700'
+												? 'border-warning/40 bg-warning-soft hover:border-warning hover:bg-warning-soft text-warning'
+												: 'border-pos-line bg-pos-bg text-pos-muted/70 cursor-not-allowed opacity-60'
+											: 'border-pos-line bg-pos-card hover:border-brand hover:bg-brand-soft text-pos-fg'
 								]"
 							>
 								<span :class="isSmallMobile ? 'text-xs' : 'text-sm lg:text-lg'">{{ isWalletPaymentMethod(method.mode_of_payment) ? '🎁' : getPaymentIcon(method.type) }}</span>
 								<span class="truncate max-w-[80px] lg:max-w-none">{{ __(method.mode_of_payment) }}</span>
 								<!-- Wallet Balance Badge -->
 								<span v-if="isWalletPaymentMethod(method.mode_of_payment) && walletInfo.wallet_enabled"
-									:class="['font-bold rounded', isSmallMobile ? 'text-[8px] px-1 py-0.5' : 'text-[10px] px-1.5 py-0.5', availableWalletBalance > 0 ? 'text-amber-700 bg-amber-100' : 'text-gray-500 bg-gray-200']">
+									:class="['font-bold rounded', isSmallMobile ? 'text-[8px] px-1 py-0.5' : 'text-[10px] px-1.5 py-0.5', availableWalletBalance > 0 ? 'text-warning bg-warning-soft' : 'text-pos-muted bg-pos-line']">
 									{{ formatCurrency(availableWalletBalance) }}
 								</span>
 								<!-- Payment Amount Badge -->
 								<span v-if="getMethodTotal(method.mode_of_payment) > 0"
-									:class="['font-bold rounded', isSmallMobile ? 'text-[8px] px-0.5 py-0.5' : 'text-xs px-1 py-0.5', isWalletPaymentMethod(method.mode_of_payment) ? 'text-amber-600 bg-amber-200' : 'text-blue-600 bg-blue-100']">
+									:class="['font-bold rounded', isSmallMobile ? 'text-[8px] px-0.5 py-0.5' : 'text-xs px-1 py-0.5', isWalletPaymentMethod(method.mode_of_payment) ? 'text-warning bg-warning/15' : 'text-brand-link bg-brand-soft']">
 									{{ formatCurrency(getMethodTotal(method.mode_of_payment)) }}
 								</span>
 							</button>
@@ -373,24 +373,24 @@
 									isSmallMobile ? 'gap-0.5 px-1.5 h-7 text-[10px]' : 'gap-1 lg:gap-2 px-2.5 lg:px-4 h-8 text-xs lg:h-11 lg:text-sm',
 									remainingAmount === 0 || remainingAvailableCredit === 0 ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
 									getMethodTotal('Customer Credit') > 0
-										? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-										: 'border-emerald-300 bg-emerald-50 hover:border-emerald-500 hover:bg-emerald-100 text-emerald-700'
+										? 'border-success bg-success-soft text-success'
+										: 'border-success/40 bg-success-soft hover:border-success hover:bg-success-soft text-success'
 								]"
 							>
 								<span :class="isSmallMobile ? 'text-xs' : 'text-sm lg:text-lg'">💳</span>
 								<span class="truncate">{{ __('Credit Balance') }}</span>
 								<span v-if="getMethodTotal('Customer Credit') > 0"
-									:class="['font-bold text-emerald-600 bg-emerald-100 rounded', isSmallMobile ? 'text-[8px] px-0.5 py-0.5' : 'text-xs px-1 py-0.5']">
+									:class="['font-bold text-success bg-success-soft rounded', isSmallMobile ? 'text-[8px] px-0.5 py-0.5' : 'text-xs px-1 py-0.5']">
 									{{ formatCurrency(getMethodTotal('Customer Credit')) }}
 								</span>
 							</button>
 						</div>
-						<div v-else :class="['text-gray-500', isSmallMobile ? 'text-xs' : 'text-sm']">{{ __('No payment methods available') }}</div>
+						<div v-else :class="['text-pos-muted', isSmallMobile ? 'text-xs' : 'text-sm']">{{ __('No payment methods available') }}</div>
 					</div>
 
 					<!-- Quick Amounts Area (Desktop) -->
 					<div v-if="lastSelectedMethod && remainingAmount > 0" class="hidden lg:block" :class="isCompactMode ? 'mb-2' : 'mb-3'">
-						<div class="text-start text-xs font-medium text-gray-600 mb-1.5">
+						<div class="text-start text-xs font-medium text-pos-muted mb-1.5">
 							{{ __('Quick amounts for {0}', [__(lastSelectedMethod.mode_of_payment)]) }}
 						</div>
 						<div class="grid grid-cols-4 gap-1.5">
@@ -399,7 +399,7 @@
 								:key="amount"
 								@click="addCustomPayment(lastSelectedMethod, amount)"
 								:class="[
-									'font-semibold rounded-lg bg-white border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-700 hover:text-blue-600 transition-all',
+									'font-semibold rounded-lg bg-pos-card border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg hover:text-brand-link transition-all',
 									isCompactMode ? 'px-2 py-2 text-sm' : 'px-2 py-2 text-sm'
 								]"
 							>
@@ -407,8 +407,8 @@
 							</button>
 						</div>
 					</div>
-					<div v-else-if="!lastSelectedMethod && remainingAmount > 0" class="hidden lg:block" :class="['bg-blue-50 rounded-lg text-center', isCompactMode ? 'mb-2 p-2' : 'mb-3 p-3 lg:p-2']">
-						<p class="text-xs text-blue-600">{{ __('Select a payment method to start') }}</p>
+					<div v-else-if="!lastSelectedMethod && remainingAmount > 0" class="hidden lg:block" :class="['bg-brand-soft rounded-lg text-center', isCompactMode ? 'mb-2 p-2' : 'mb-3 p-3 lg:p-2']">
+						<p class="text-xs text-brand-link">{{ __('Select a payment method to start') }}</p>
 					</div>
 
 					<!-- Mobile Payment Section - Dynamic & Responsive -->
@@ -422,7 +422,7 @@
 									:key="amount"
 									@click="addCustomPayment(lastSelectedMethod, amount)"
 									:class="[
-										'font-semibold rounded bg-white border border-gray-200 text-gray-700 active:bg-blue-50 active:border-blue-400 transition-colors',
+										'font-semibold rounded bg-pos-card border border-pos-line text-pos-fg active:bg-brand-soft active:border-brand transition-colors',
 										isSmallMobile ? 'py-1 text-[10px]' : 'py-1.5 text-xs'
 									]"
 								>
@@ -434,7 +434,7 @@
 							<div :class="['flex', isSmallMobile ? 'gap-0.5' : 'gap-1']">
 								<div class="relative flex-1">
 									<span :class="[
-										'absolute start-2 top-1/2 -translate-y-1/2 text-gray-400',
+										'absolute start-2 top-1/2 -translate-y-1/2 text-pos-muted/70',
 										isSmallMobile ? 'text-[10px]' : 'text-xs'
 									]">{{ currencySymbol }}</span>
 									<input
@@ -445,7 +445,7 @@
 										min="0"
 										step="0.01"
 										:class="[
-											'w-full border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white font-semibold',
+											'w-full border border-pos-line rounded focus:outline-none focus:ring-1 focus:ring-brand bg-pos-card font-semibold',
 											isSmallMobile ? 'h-7 ps-5 pe-1.5 text-xs' : 'h-8 ps-6 pe-2 text-sm'
 										]"
 									/>
@@ -457,8 +457,8 @@
 										'font-semibold rounded transition-all flex-shrink-0',
 										isSmallMobile ? 'h-7 px-2 text-[10px]' : 'h-8 px-3 text-xs',
 										!mobileCustomAmount || mobileCustomAmount <= 0
-											? 'bg-gray-100 text-gray-400'
-											: 'bg-blue-500 text-white active:bg-blue-600'
+											? 'bg-pos-bg text-pos-muted/70'
+											: 'bg-brand text-white active:bg-brand'
 									]"
 								>
 									{{ __('Add') }}
@@ -468,8 +468,8 @@
 
 						<!-- Mobile: Select payment method prompt -->
 						<div v-else-if="!lastSelectedMethod && remainingAmount > 0"
-							:class="['bg-blue-50 rounded text-center', isSmallMobile ? 'p-1.5 mb-1' : 'p-2 mb-1.5']">
-							<p :class="isSmallMobile ? 'text-[10px]' : 'text-xs'" class="text-blue-600">{{ __('Select a payment method') }}</p>
+							:class="['bg-brand-soft rounded text-center', isSmallMobile ? 'p-1.5 mb-1' : 'p-2 mb-1.5']">
+							<p :class="isSmallMobile ? 'text-[10px]' : 'text-xs'" class="text-brand-link">{{ __('Select a payment method') }}</p>
 						</div>
 
 						<!-- Mobile Action Buttons - Always visible at bottom -->
@@ -481,7 +481,7 @@
 								<button
 									@click="addCustomPayment(lastSelectedMethod, remainingAmount)"
 									:class="[
-										'font-bold rounded-lg bg-green-500 text-white active:bg-green-600 flex items-center justify-center',
+										'font-bold rounded-lg bg-success text-white active:bg-success flex items-center justify-center',
 										mobileButtonSize.height, mobileButtonSize.text, mobileButtonSize.gap
 									]"
 								>
@@ -497,8 +497,8 @@
 									:class="[
 										'font-semibold rounded-lg flex items-center justify-center',
 										isSubmitting
-											? 'bg-orange-300 text-white cursor-not-allowed'
-											: 'bg-orange-500 text-white active:bg-orange-600',
+											? 'bg-pos-line text-pos-muted cursor-not-allowed'
+											: 'bg-warning text-white active:bg-warning',
 										mobileButtonSize.height, mobileButtonSize.text, mobileButtonSize.gap
 									]"
 								>
@@ -521,8 +521,8 @@
 								:class="[
 									'w-full font-bold rounded-lg flex items-center justify-center',
 									isSubmitting
-										? 'bg-green-300 text-white cursor-not-allowed'
-										: 'bg-green-500 text-white active:bg-green-600',
+										? 'bg-pos-line text-pos-muted cursor-not-allowed'
+										: 'bg-success text-white active:bg-success',
 									mobileButtonSize.height, mobileButtonSize.text, mobileButtonSize.gap
 								]"
 							>
@@ -540,8 +540,8 @@
 								:class="[
 									'w-full font-bold rounded-lg flex items-center justify-center',
 									isSubmitting
-										? 'bg-blue-300 text-white cursor-not-allowed'
-										: 'bg-blue-500 text-white active:bg-blue-600',
+										? 'bg-pos-line text-pos-muted cursor-not-allowed'
+										: 'bg-brand text-white active:bg-brand',
 									mobileButtonSize.height, mobileButtonSize.text, mobileButtonSize.gap
 								]"
 							>
@@ -559,10 +559,10 @@
 					<!-- End Mobile Payment Section -->
 
 					<!-- Numeric Keypad (Desktop only) -->
-					<div :class="['hidden lg:block bg-white rounded-lg border border-gray-200', isCompactMode ? 'p-2' : 'p-3']">
+					<div :class="['hidden lg:block bg-pos-card rounded-lg border border-pos-line', isCompactMode ? 'p-2' : 'p-3']">
 						<!-- Amount Display -->
-						<div :class="['bg-gray-100 rounded-lg', isCompactMode ? 'p-2 mb-2' : 'p-3 mb-3']">
-							<div dir="ltr" :class="['font-bold text-gray-900 text-center flex items-center justify-center gap-2', isCompactMode ? 'text-xl' : 'text-2xl']">
+						<div :class="['bg-pos-bg rounded-lg', isCompactMode ? 'p-2 mb-2' : 'p-3 mb-3']">
+							<div dir="ltr" :class="['font-bold text-pos-fg text-center flex items-center justify-center gap-2', isCompactMode ? 'text-xl' : 'text-2xl']">
 								<span>{{ currencySymbol }}</span>
 								<span class="font-mono tracking-wider">{{ numpadDisplay || '0.00' }}</span>
 							</div>
@@ -575,13 +575,13 @@
 								v-for="num in ['7', '8', '9']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800 transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
 							<button
 								@click="numpadBackspace"
-								:class="[dynamicNumpadSize.key, 'text-lg font-semibold rounded-lg bg-red-50 border-2 border-red-200 hover:border-red-400 hover:bg-red-100 text-red-600 transition-all active:scale-95 flex items-center justify-center']"
+								:class="[dynamicNumpadSize.key, 'text-lg font-semibold rounded-lg bg-danger-soft border-2 border-danger/20 hover:border-danger hover:bg-danger-soft text-danger transition-all active:scale-95 flex items-center justify-center']"
 							>
 								<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"/>
@@ -593,13 +593,13 @@
 								v-for="num in ['4', '5', '6']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800 transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
 							<button
 								@click="numpadClear"
-								:class="[dynamicNumpadSize.key, 'text-lg font-semibold rounded-lg bg-orange-50 border-2 border-orange-200 hover:border-orange-400 hover:bg-orange-100 text-orange-600 transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-lg font-semibold rounded-lg bg-warning-soft border-2 border-warning/20 hover:border-warning hover:bg-warning-soft text-warning transition-all active:scale-95']"
 							>
 								C
 							</button>
@@ -609,7 +609,7 @@
 								v-for="num in ['1', '2', '3']"
 								:key="num"
 								@click="numpadInput(num)"
-								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800 transition-all active:scale-95']"
+								:class="[dynamicNumpadSize.key, 'text-xl font-semibold rounded-lg bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								{{ num }}
 							</button>
@@ -619,8 +619,8 @@
 								:class="[
 									dynamicNumpadSize.addBtn, 'row-span-2 text-xl font-bold rounded-xl transition-all active:scale-95',
 									!numpadValue || numpadValue <= 0 || !lastSelectedMethod
-										? 'bg-gray-100 border-2 border-gray-200 text-gray-400 cursor-not-allowed'
-										: 'bg-blue-600 border-2 border-blue-600 hover:bg-blue-700 text-white'
+										? 'bg-pos-bg border-2 border-pos-line text-pos-muted/70 cursor-not-allowed'
+										: 'bg-brand border-2 border-brand hover:bg-brand-hover text-white'
 								]"
 							>
 								{{ __('Add') }}
@@ -629,13 +629,13 @@
 							<!-- Row 4: 00, 0, . -->
 							<button
 								@click="numpadInput('00')"
-								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800 transition-all active:scale-95']"
+								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								00
 							</button>
 							<button
 								@click="numpadInput('0')"
-								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800 transition-all active:scale-95']"
+								:class="[isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg transition-all active:scale-95']"
 							>
 								0
 							</button>
@@ -645,8 +645,8 @@
 								:class="[
 									isCompactMode ? 'h-12' : 'h-16', 'text-2xl font-semibold rounded-xl transition-all active:scale-95',
 									numpadDisplay.includes('.')
-										? 'bg-gray-100 border-2 border-gray-200 text-gray-400 cursor-not-allowed'
-										: 'bg-gray-50 border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-800'
+										? 'bg-pos-bg border-2 border-pos-line text-pos-muted/70 cursor-not-allowed'
+										: 'bg-pos-bg border-2 border-pos-line hover:border-brand hover:bg-brand-soft text-pos-fg'
 								]"
 							>
 								.
@@ -665,8 +665,8 @@
 								'flex-1 inline-flex items-center justify-center gap-2 transition-colors focus:outline-none',
 								dynamicButtonHeight, 'text-sm font-semibold px-4 rounded-lg',
 								paymentEntries.length > 0 || isSubmitting
-									? 'bg-orange-300 text-white cursor-not-allowed'
-									: 'bg-orange-500 text-white hover:bg-orange-600 active:bg-orange-700 focus-visible:ring-2 focus-visible:ring-orange-400'
+									? 'bg-pos-line text-pos-muted cursor-not-allowed'
+									: 'bg-warning text-white hover:bg-warning active:bg-warning/90 focus-visible:ring-2 focus-visible:ring-warning'
 							]"
 						>
 							<svg v-if="isSubmitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -687,8 +687,8 @@
 								'flex-1 inline-flex items-center justify-center gap-2 transition-colors focus:outline-none',
 								dynamicButtonHeight, 'text-sm font-semibold px-5 rounded-lg',
 								!canComplete || isSubmitting
-									? 'bg-blue-300 text-white cursor-not-allowed'
-									: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-400'
+									? 'bg-pos-line text-pos-muted cursor-not-allowed'
+									: 'bg-brand text-white hover:bg-brand-hover active:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand'
 							]"
 						>
 							<svg v-if="isSubmitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">

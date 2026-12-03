@@ -7,11 +7,11 @@
 		<template #body-content>
 			<div class="flex flex-col gap-5 py-2">
 				<!-- Exchange Rates Section -->
-				<div v-if="exchangeRates.length > 0" class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
-					<div class="px-4 py-3 bg-gray-100 border-b border-gray-200 flex items-center justify-between">
+				<div v-if="exchangeRates.length > 0" class="bg-pos-bg border border-pos-line rounded-lg overflow-hidden">
+					<div class="px-4 py-3 bg-pos-bg border-b border-pos-line flex items-center justify-between">
 						<div>
-							<h3 class="text-sm font-semibold text-gray-800">{{ __('أسعار الصرف') }}</h3>
-							<p class="text-xs text-gray-500 mt-0.5">
+							<h3 class="text-sm font-semibold text-pos-fg">{{ __('أسعار الصرف') }}</h3>
+							<p class="text-xs text-pos-muted mt-0.5">
 								{{ __('العملة الأساسية: {0}', [companyCurrency || '-']) }}
 							</p>
 						</div>
@@ -19,25 +19,25 @@
 							@click="isEditingRates = !isEditingRates"
 							class="text-xs px-2 py-1 rounded border transition-all"
 							:class="isEditingRates
-								? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
-								: 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'"
+								? 'bg-brand-soft text-brand-link border-brand/20 hover:bg-brand-soft'
+								: 'bg-pos-card text-pos-muted border-pos-muted/30 hover:bg-pos-bg'"
 							:disabled="isSavingRates"
 						>
 							{{ isEditingRates ? __('إلغاء') : __('تعديل الأسعار') }}
 						</button>
 					</div>
 					<div class="overflow-x-auto">
-						<table class="min-w-full divide-y divide-gray-200">
-							<thead class="bg-gray-50">
+						<table class="min-w-full divide-y divide-pos-line">
+							<thead class="bg-pos-bg">
 								<tr>
-									<th class="px-4 py-2 text-start text-xs font-medium text-gray-500 uppercase">{{ __('العملة') }}</th>
-									<th class="px-4 py-2 text-end text-xs font-medium text-gray-500 uppercase">{{ __('سعر الشراء') }}</th>
-									<th class="px-4 py-2 text-end text-xs font-medium text-gray-500 uppercase">{{ __('سعر البيع') }}</th>
+									<th class="px-4 py-2 text-start text-xs font-medium text-pos-muted uppercase">{{ __('العملة') }}</th>
+									<th class="px-4 py-2 text-end text-xs font-medium text-pos-muted uppercase">{{ __('سعر الشراء') }}</th>
+									<th class="px-4 py-2 text-end text-xs font-medium text-pos-muted uppercase">{{ __('سعر البيع') }}</th>
 								</tr>
 							</thead>
-							<tbody class="bg-white divide-y divide-gray-200">
+							<tbody class="bg-pos-card divide-y divide-pos-line">
 								<tr v-for="rate in editableRates" :key="rate.currency">
-									<td class="px-4 py-2 text-sm font-medium text-gray-900">{{ rate.currency }}</td>
+									<td class="px-4 py-2 text-sm font-medium text-pos-fg">{{ rate.currency }}</td>
 									<td class="px-4 py-2 text-sm text-end">
 										<input
 											v-if="isEditingRates"
@@ -45,9 +45,9 @@
 											type="number"
 											min="0"
 											step="0.0001"
-											class="w-24 text-end text-sm border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-green-700"
+											class="w-24 text-end text-sm border border-pos-muted/30 rounded px-2 py-1 focus:ring-1 focus:ring-brand focus:border-brand text-success"
 										/>
-										<span v-else class="text-green-700">{{ formatRate(rate.buy_rate) }}</span>
+										<span v-else class="text-success">{{ formatRate(rate.buy_rate) }}</span>
 									</td>
 									<td class="px-4 py-2 text-sm text-end">
 										<input
@@ -56,16 +56,16 @@
 											type="number"
 											min="0"
 											step="0.0001"
-											class="w-24 text-end text-sm border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-amber-700"
+											class="w-24 text-end text-sm border border-pos-muted/30 rounded px-2 py-1 focus:ring-1 focus:ring-brand focus:border-brand text-warning"
 										/>
-										<span v-else class="text-amber-700">{{ formatRate(rate.sell_rate) }}</span>
+										<span v-else class="text-warning">{{ formatRate(rate.sell_rate) }}</span>
 									</td>
 								</tr>
 							</tbody>
 						</table>
 					</div>
 					<!-- Save Rates Button -->
-					<div v-if="isEditingRates" class="px-4 py-2 bg-gray-50 border-t border-gray-200 flex justify-end">
+					<div v-if="isEditingRates" class="px-4 py-2 bg-pos-bg border-t border-pos-line flex justify-end">
 						<Button
 							variant="solid"
 							theme="blue"
@@ -86,8 +86,8 @@
 							:class="[
 								'flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all border',
 								transactionType === 'Buy'
-									? 'bg-green-600 text-white border-green-600'
-									: 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+									? 'bg-success text-white border-success'
+									: 'bg-pos-card text-pos-fg border-pos-muted/30 hover:bg-pos-bg'
 							]"
 						>
 							{{ __('شراء') }}
@@ -97,8 +97,8 @@
 							:class="[
 								'flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all border',
 								transactionType === 'Sell'
-									? 'bg-amber-600 text-white border-amber-600'
-									: 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+									? 'bg-warning text-white border-warning'
+									: 'bg-pos-card text-pos-fg border-pos-muted/30 hover:bg-pos-bg'
 							]"
 						>
 							{{ __('بيع') }}
@@ -106,7 +106,7 @@
 					</div>
 
 					<!-- Transaction Type Description -->
-					<div class="text-xs text-gray-500 bg-gray-50 rounded-lg px-3 py-2 text-center">
+					<div class="text-xs text-pos-muted bg-pos-bg rounded-lg px-3 py-2 text-center">
 						<span v-if="transactionType === 'Buy' && sourceCurrency && targetCurrency">
 							{{ __('عملية: شراء {0} — نستلم {0} وندفع {1}', [sourceCurrency, targetCurrency]) }}
 						</span>
@@ -120,10 +120,10 @@
 
 					<!-- Currency 1 -->
 					<div class="flex flex-col gap-1">
-						<label class="text-sm font-medium text-gray-700">{{ __('العملة الأولى') }}</label>
+						<label class="text-sm font-medium text-pos-fg">{{ __('العملة الأولى') }}</label>
 						<select
 							v-model="sourceCurrency"
-							class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+							class="w-full border border-pos-muted/30 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-brand"
 						>
 							<option value="">{{ __('اختر العملة') }}</option>
 							<option
@@ -138,7 +138,7 @@
 
 					<!-- Amount 1 -->
 					<div class="flex flex-col gap-1">
-						<label class="text-sm font-medium text-gray-700">
+						<label class="text-sm font-medium text-pos-fg">
 							{{ __('مبلغ العملة الأولى') }}
 						</label>
 						<input
@@ -146,17 +146,17 @@
 							type="number"
 							min="0.01"
 							step="0.01"
-							class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+							class="w-full border border-pos-muted/30 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-brand"
 							:placeholder="__('أدخل المبلغ')"
 						/>
 					</div>
 
 					<!-- Currency 2 -->
 					<div class="flex flex-col gap-1">
-						<label class="text-sm font-medium text-gray-700">{{ __('العملة الثانية') }}</label>
+						<label class="text-sm font-medium text-pos-fg">{{ __('العملة الثانية') }}</label>
 						<select
 							v-model="targetCurrency"
-							class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+							class="w-full border border-pos-muted/30 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-brand"
 						>
 							<option value="">{{ __('اختر العملة') }}</option>
 							<option
@@ -171,23 +171,23 @@
 
 					<!-- Exchange Rate -->
 					<div class="flex flex-col gap-1">
-						<label class="text-sm font-medium text-gray-700">
+						<label class="text-sm font-medium text-pos-fg">
 							{{ __('سعر الصرف') }}
-							<span v-if="isRateAutoFilled" class="text-xs text-green-600 font-normal">({{ __('تلقائي') }})</span>
+							<span v-if="isRateAutoFilled" class="text-xs text-success font-normal">({{ __('تلقائي') }})</span>
 						</label>
 						<input
 							v-model.number="exchangeRate"
 							type="number"
 							min="0.000001"
 							step="0.0001"
-							class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+							class="w-full border border-pos-muted/30 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-brand"
 							:placeholder="__('أدخل السعر أو اتركه فارغاً للتعبئة التلقائية')"
 						/>
 					</div>
 
 					<!-- Amount 2 -->
 					<div class="flex flex-col gap-1">
-						<label class="text-sm font-medium text-gray-700">
+						<label class="text-sm font-medium text-pos-fg">
 							{{ __('مبلغ العملة الثانية') }}
 						</label>
 						<input
@@ -195,7 +195,7 @@
 							type="number"
 							min="0.01"
 							step="0.01"
-							class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50"
+							class="w-full border border-pos-muted/30 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-brand bg-pos-bg"
 						/>
 					</div>
 
@@ -204,17 +204,17 @@
 						v-if="sourceCurrency && targetCurrency && amount > 0 && exchangeRate > 0"
 						:class="[
 							'border rounded-lg p-3',
-							transactionType === 'Buy' ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'
+							transactionType === 'Buy' ? 'bg-success-soft border-success/20' : 'bg-warning-soft border-warning/20'
 						]"
 					>
 						<p class="text-sm font-medium text-center"
-							:class="transactionType === 'Buy' ? 'text-green-800' : 'text-amber-800'"
+							:class="transactionType === 'Buy' ? 'text-success' : 'text-warning'"
 						>
 							{{ transactionType === 'Buy' ? __('شراء') : __('بيع') }} {{ formatNumber(amount) }} {{ sourceCurrency }}
 							<span class="mx-1">→</span>
 							{{ formatNumber(targetAmount) }} {{ targetCurrency }}
 							<span class="text-xs block mt-1"
-								:class="transactionType === 'Buy' ? 'text-green-600' : 'text-amber-600'"
+								:class="transactionType === 'Buy' ? 'text-success' : 'text-warning'"
 							>
 								{{ __('السعر: {0}', [formatNumber(exchangeRate)]) }}
 							</span>
@@ -222,8 +222,8 @@
 					</div>
 
 					<!-- Error Messages -->
-					<div v-if="errors.length > 0" class="bg-red-50 border border-red-200 rounded-lg p-3">
-						<ul class="text-sm text-red-700 space-y-1">
+					<div v-if="errors.length > 0" class="bg-danger-soft border border-danger/20 rounded-lg p-3">
+						<ul class="text-sm text-danger space-y-1">
 							<li v-for="(error, idx) in errors" :key="idx">
 								• {{ error }}
 							</li>

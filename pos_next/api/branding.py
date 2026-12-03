@@ -42,11 +42,11 @@ def get_branding_config():
 			"_c": "pos-footer-component",
 			"_s": {
 				"p": "12px 20px",
-				"bg": "#f8f9fa",
-				"bt": "1px solid #e0e0e0",
+				"bg": "rgb(var(--pos-card))",
+				"bt": "1px solid rgb(var(--pos-line))",
 				"ta": "center",
 				"fs": "13px",
-				"c": "#6b7280",
+				"c": "rgb(var(--pos-muted))",
 				"z": 100
 			}
 		}
@@ -68,11 +68,11 @@ def get_default_config():
 		"_c": "pos-footer-component",
 		"_s": {
 			"p": "12px 20px",
-			"bg": "#f8f9fa",
-			"bt": "1px solid #e0e0e0",
+			"bg": "rgb(var(--pos-card))",
+			"bt": "1px solid rgb(var(--pos-line))",
 			"ta": "center",
 			"fs": "13px",
-			"c": "#6b7280",
+			"c": "rgb(var(--pos-muted))",
 			"z": 100
 		}
 	}

@@ -12,22 +12,22 @@
 					<Transition name="dialog-content">
 						<div
 							v-if="show"
-							class="my-8 inline-block w-full max-w-md transform overflow-hidden rounded-xl bg-white text-left align-middle shadow-xl dialog-content z-dialog-content"
+							class="my-8 inline-block w-full max-w-md transform overflow-hidden rounded-xl bg-pos-card text-left align-middle shadow-xl dialog-content z-dialog-content"
 						>
 							<!-- Header - matching frappe-ui Dialog style -->
-							<div class="bg-white px-4 pb-6 pt-5 sm:px-6">
+							<div class="bg-pos-card px-4 pb-6 pt-5 sm:px-6">
 								<div class="flex">
 									<div class="w-full flex-1">
 										<div class="mb-6 flex items-center justify-between">
 											<div class="flex items-center space-x-2">
-												<h3 class="text-2xl font-semibold leading-6 text-gray-900">
+												<h3 class="text-2xl font-semibold leading-6 text-pos-fg">
 													{{ __('تعديل تفاصيل المنتج') }}
 												</h3>
 											</div>
 											<button
 												type="button"
 												@click="cancel"
-												class="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+												class="rounded-md p-1.5 text-pos-muted/70 hover:bg-pos-bg hover:text-pos-muted transition-colors"
 											>
 												<FeatherIcon name="x" class="h-4 w-4" />
 											</button>
@@ -36,9 +36,9 @@
 										<!-- Body Content -->
 										<div v-if="localItem" class="flex flex-col gap-4">
 											<!-- Item Header -->
-											<div class="flex items-center gap-3 pb-4 border-b border-gray-200">
+											<div class="flex items-center gap-3 pb-4 border-b border-pos-line">
 												<!-- Item Image -->
-												<div class="w-16 h-16 bg-gray-100 rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden">
+												<div class="w-16 h-16 bg-pos-bg rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden">
 													<img
 														v-if="localItem.image"
 														:src="localItem.image"
@@ -47,7 +47,7 @@
 													/>
 													<svg
 														v-else
-														class="h-8 w-8 text-gray-400"
+														class="h-8 w-8 text-pos-muted/70"
 														fill="none"
 														stroke="currentColor"
 														viewBox="0 0 24 24"
@@ -62,10 +62,10 @@
 												</div>
 												<!-- Item Info -->
 												<div class="flex-1 min-w-0">
-													<h3 class="text-base font-semibold text-gray-900 truncate">
+													<h3 class="text-base font-semibold text-pos-fg truncate">
 														{{ localItem.item_name }}
 													</h3>
-													<p class="text-sm text-gray-500 truncate">
+													<p class="text-sm text-pos-muted truncate">
 														{{ formatCurrency(localItem.price_list_rate || localItem.rate) }} / {{ localUom || localItem.stock_uom || __('Nos', null, 'UOM') }}
 													</p>
 												</div>
@@ -74,11 +74,11 @@
 											<!-- Unit & Warehouse -->
 											<div class="grid grid-cols-2 gap-4">
 												<div>
-													<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('وحدة القياس') }}</label>
+													<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('وحدة القياس') }}</label>
 													<SelectInput v-model="localUom" :options="uomOptions" @change="handleUomChange" />
 												</div>
 												<div>
-													<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('المستودع') }}</label>
+													<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('المستودع') }}</label>
 													<SelectInput v-model="localWarehouse" :options="warehouseOptions" @change="handleWarehouseChange" />
 												</div>
 											</div>
@@ -87,17 +87,17 @@
 											<div class="grid grid-cols-2 gap-4">
 												<!-- Quantity Control -->
 												<div>
-													<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('الكمية') }}</label>
+													<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('الكمية') }}</label>
 													<!-- For serial items, quantity is read-only (controlled by serial list) -->
-													<div v-if="isSerialQuantity" class="w-full h-7 border border-gray-300 rounded-lg bg-gray-50 flex items-center justify-center">
-														<span class="text-sm font-semibold text-gray-600">{{ localSerials.length }}</span>
+													<div v-if="isSerialQuantity" class="w-full h-7 border border-pos-muted/30 rounded-lg bg-pos-bg flex items-center justify-center">
+														<span class="text-sm font-semibold text-pos-muted">{{ localSerials.length }}</span>
 													</div>
 													<!-- For non-serial items, show quantity controls -->
-													<div v-else class="w-full h-7 border border-gray-300 rounded-lg bg-white flex items-center overflow-hidden">
+													<div v-else class="w-full h-7 border border-pos-muted/30 rounded-lg bg-pos-card flex items-center overflow-hidden">
 														<button
 															type="button"
 															@click="decrementQuantity"
-															class="w-7 h-7 min-w-7 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-base transition-colors flex items-center justify-center border-e border-gray-300"
+															class="w-7 h-7 min-w-7 bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-base transition-colors flex items-center justify-center border-e border-pos-muted/30"
 														>
 															−
 														</button>
@@ -109,7 +109,7 @@
 																step="any"
 																inputmode="decimal"
 																class="w-full text-center border-0 text-sm font-semibold focus:outline-none focus:ring-0 bg-transparent"
-																:class="localQuantity < 0 ? 'text-red-600' : ''"
+																:class="localQuantity < 0 ? 'text-danger' : ''"
 																@input="handleQuantityInput"
 																@blur="handleQuantityBlur"
 																@keydown.enter="$event.target.blur()"
@@ -118,7 +118,7 @@
 														<button
 															type="button"
 															@click="incrementQuantity"
-															class="w-7 h-7 min-w-7 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-base transition-colors flex items-center justify-center border-s border-gray-300"
+															class="w-7 h-7 min-w-7 bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-base transition-colors flex items-center justify-center border-s border-pos-muted/30"
 														>
 															+
 														</button>
@@ -127,9 +127,9 @@
 
 												<!-- Unit Price -->
 												<div>
-													<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('سعر الوحدة') }}</label>
+													<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('سعر الوحدة') }}</label>
 													<div class="relative h-7">
-														<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-gray-500 text-sm font-medium">
+														<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-pos-muted text-sm font-medium">
 															{{ currencySymbol }}
 														</span>
 														<input
@@ -138,7 +138,7 @@
 															@focus="selectAll"
 															min="0"
 															step="0.01"
-															class="w-full h-7 border border-gray-300 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+															class="w-full h-7 border border-pos-muted/30 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
 															@input="handleRateInput"
 															@blur="handleRateBlur"
 															@keydown.enter="$event.target.blur()"
@@ -148,14 +148,14 @@
 											</div>
 
 											<!-- Target Amount: line amount (qty × unit price, before item discount) -->
-											<div class="border-t border-gray-200 pt-4">
-												<label class="block text-sm font-medium text-gray-700 mb-3 text-start">{{ __('المبلغ المستهدف') }}</label>
+											<div class="border-t border-pos-line pt-4">
+												<label class="block text-sm font-medium text-pos-fg mb-3 text-start">{{ __('المبلغ المستهدف') }}</label>
 												<div class="grid grid-cols-2 gap-4">
 													<!-- Target amount → calculates quantity (price stays) -->
 													<div>
-														<label class="block text-xs text-gray-600 mb-1 text-start">{{ __('يحسب الكمية') }}</label>
+														<label class="block text-xs text-pos-muted mb-1 text-start">{{ __('يحسب الكمية') }}</label>
 														<div class="relative h-7">
-															<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-gray-500 text-sm font-medium">
+															<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-pos-muted text-sm font-medium">
 																{{ currencySymbol }}
 															</span>
 															<input
@@ -165,7 +165,7 @@
 																min="0"
 																step="0.01"
 																:disabled="isSerialQuantity || !(localRate > 0)"
-																class="w-full h-7 border border-gray-300 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed"
+																class="w-full h-7 border border-pos-muted/30 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent disabled:bg-pos-bg disabled:text-pos-muted disabled:cursor-not-allowed"
 																@input="handleTargetAmountInput"
 																@blur="handleTargetAmountBlur"
 																@keydown.enter="$event.target.blur()"
@@ -175,9 +175,9 @@
 
 													<!-- Target amount → calculates unit price (quantity stays) -->
 													<div>
-														<label class="block text-xs text-gray-600 mb-1 text-start">{{ __('يحسب السعر') }}</label>
+														<label class="block text-xs text-pos-muted mb-1 text-start">{{ __('يحسب السعر') }}</label>
 														<div class="relative h-7">
-															<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-gray-500 text-sm font-medium">
+															<span class="absolute inset-y-0 start-0 ps-3 flex items-center text-pos-muted text-sm font-medium">
 																{{ currencySymbol }}
 															</span>
 															<input
@@ -187,7 +187,7 @@
 																min="0"
 																step="0.01"
 																:disabled="!(localQuantity > 0)"
-																class="w-full h-7 border border-gray-300 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed"
+																class="w-full h-7 border border-pos-muted/30 rounded-lg ps-12 pe-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent disabled:bg-pos-bg disabled:text-pos-muted disabled:cursor-not-allowed"
 																@input="handleTargetPriceInput"
 																@blur="handleTargetPriceBlur"
 																@keydown.enter="$event.target.blur()"
@@ -196,26 +196,26 @@
 													</div>
 												</div>
 												<!-- Price is rounded to 2 decimals, so qty × price may not hit the target exactly -->
-												<p v-if="targetRoundingDiff !== 0" class="mt-2 text-xs text-amber-600 text-start">
+												<p v-if="targetRoundingDiff !== 0" class="mt-2 text-xs text-warning text-start">
 													{{ __('المبلغ الفعلي بعد التقريب: {0}', [formatCurrency(calculatedSubtotal)]) }}
 												</p>
-												<p v-if="calculatedDiscount > 0" class="mt-2 text-xs text-gray-500 text-start">
+												<p v-if="calculatedDiscount > 0" class="mt-2 text-xs text-pos-muted text-start">
 													{{ __('المبلغ المستهدف قبل خصم الصنف') }}
 												</p>
 											</div>
 
 											<!-- Unit Cost (read-only, per selected UOM) -->
-											<div class="flex items-center justify-between text-sm bg-gray-50 rounded-lg px-3 py-2">
-												<span class="text-gray-600">{{ __('تكلفة الوحدة') }} / {{ localUom || localItem.stock_uom }}</span>
-												<span class="font-semibold text-gray-700">{{ formatCurrency(unitCostForUom) }}</span>
+											<div class="flex items-center justify-between text-sm bg-pos-bg rounded-lg px-3 py-2">
+												<span class="text-pos-muted">{{ __('تكلفة الوحدة') }} / {{ localUom || localItem.stock_uom }}</span>
+												<span class="font-semibold text-pos-fg">{{ formatCurrency(unitCostForUom) }}</span>
 											</div>
 
 											<!-- Serial Numbers Section (only for serial items) -->
-											<div v-if="isSerialQuantity" class="border-t border-gray-200 pt-4">
+											<div v-if="isSerialQuantity" class="border-t border-pos-line pt-4">
 												<div class="flex items-center justify-between mb-3">
-													<label class="block text-sm font-medium text-gray-700 text-start">
+													<label class="block text-sm font-medium text-pos-fg text-start">
 														{{ __('الأرقام التسلسلية') }}
-														<span class="ms-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+														<span class="ms-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-brand-soft text-brand-link">
 															{{ localSerials.length }}
 														</span>
 													</label>
@@ -224,19 +224,19 @@
 													<div
 														v-for="(serial, index) in localSerials"
 														:key="serial"
-														class="flex items-center justify-between gap-2 p-2 bg-gray-50 rounded-lg"
+														class="flex items-center justify-between gap-2 p-2 bg-pos-bg rounded-lg"
 													>
 														<div class="flex items-center gap-2">
-															<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-medium">
+															<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand text-white text-xs font-medium">
 																{{ index + 1 }}
 															</span>
-															<span class="text-sm font-medium text-gray-900">{{ serial }}</span>
+															<span class="text-sm font-medium text-pos-fg">{{ serial }}</span>
 														</div>
 														<button
 															type="button"
 															@click="removeSerial(serial)"
 															:disabled="localSerials.length <= 1"
-															class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+															class="p-1 text-pos-muted/70 hover:text-danger hover:bg-danger-soft rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 															:title="localSerials.length <= 1 ? __('لا يمكن حذف آخر رقم تسلسلي') : __('حذف الرقم التسلسلي')"
 														>
 															<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -248,17 +248,17 @@
 											</div>
 
 											<!-- Item Discount Section (only if allowed by POS Profile) -->
-											<div v-if="settingsStore.allowItemDiscount" class="border-t border-gray-200 pt-4">
-												<label class="block text-sm font-medium text-gray-700 mb-3 text-start">{{ __('خصم الصنف') }}</label>
+											<div v-if="settingsStore.allowItemDiscount" class="border-t border-pos-line pt-4">
+												<label class="block text-sm font-medium text-pos-fg mb-3 text-start">{{ __('خصم الصنف') }}</label>
 												<div class="grid grid-cols-2 gap-3">
 													<!-- Discount Type -->
 													<div>
-														<label class="block text-xs text-gray-600 mb-1 text-start">{{ __('نوع الخصم') }}</label>
+														<label class="block text-xs text-pos-muted mb-1 text-start">{{ __('نوع الخصم') }}</label>
 														<SelectInput v-model="discountType" :options="discountTypeOptions" @change="handleDiscountTypeChange" />
 													</div>
 													<!-- Discount Value -->
 													<div>
-														<label class="block text-xs text-gray-600 mb-1 text-start">{{ discountType === 'percentage' ? __('النسبة') : __('المبلغ') }}</label>
+														<label class="block text-xs text-pos-muted mb-1 text-start">{{ discountType === 'percentage' ? __('النسبة') : __('المبلغ') }}</label>
 														<div class="relative">
 															<input
 																v-model.number="discountValue"
@@ -267,10 +267,10 @@
 																min="0"
 																:max="discountType === 'percentage' ? 100 : undefined"
 																step="0.01"
-																class="w-full h-7 border border-gray-300 rounded-lg px-3 pe-8 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+																class="w-full h-7 border border-pos-muted/30 rounded-lg px-3 pe-8 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
 																@input="calculateDiscount"
 															/>
-															<span class="absolute inset-y-0 end-0 pe-3 flex items-center text-gray-500 text-sm">
+															<span class="absolute inset-y-0 end-0 pe-3 flex items-center text-pos-muted text-sm">
 																{{ discountType === 'percentage' ? '%' : '' }}
 															</span>
 														</div>
@@ -279,18 +279,18 @@
 											</div>
 
 											<!-- Totals -->
-											<div class="bg-gray-50 rounded-lg p-4 flex flex-col gap-2">
+											<div class="bg-pos-bg rounded-lg p-4 flex flex-col gap-2">
 												<div class="flex items-center justify-between text-sm">
-													<span class="text-gray-600">{{ __('المجموع الفرعي:') }}</span>
-													<span class="font-semibold text-gray-900">{{ formatCurrency(calculatedSubtotal) }}</span>
+													<span class="text-pos-muted">{{ __('المجموع الفرعي:') }}</span>
+													<span class="font-semibold text-pos-fg">{{ formatCurrency(calculatedSubtotal) }}</span>
 												</div>
-												<div v-if="calculatedDiscount > 0" class="flex items-center justify-between text-sm text-red-600">
+												<div v-if="calculatedDiscount > 0" class="flex items-center justify-between text-sm text-danger">
 													<span>{{ __('الخصم:') }}</span>
 													<span class="font-semibold">-{{ formatCurrency(calculatedDiscount) }}</span>
 												</div>
-												<div class="flex items-center justify-between pt-2 border-t border-gray-200">
-													<span class="text-base font-bold text-gray-900">{{ __('الإجمالي:') }}</span>
-													<span class="text-lg font-bold text-blue-600">{{ formatCurrency(calculatedTotal) }}</span>
+												<div class="flex items-center justify-between pt-2 border-t border-pos-line">
+													<span class="text-base font-bold text-pos-fg">{{ __('الإجمالي:') }}</span>
+													<span class="text-lg font-bold text-brand-link">{{ formatCurrency(calculatedTotal) }}</span>
 												</div>
 											</div>
 										</div>

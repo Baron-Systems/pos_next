@@ -24,37 +24,37 @@ export const icons = {
 // Theme Configurations for Section Headers
 export const sectionThemes = {
 	purple: {
-		headerGradient: "from-purple-50 via-indigo-50 to-blue-50",
-		iconBg: "bg-purple-100",
-		iconColor: "text-purple-600",
-		badgeBg: "bg-purple-100",
-		badgeColor: "text-purple-700",
+		headerGradient: "from-brand-soft via-brand-soft to-brand-soft",
+		iconBg: "bg-brand-soft",
+		iconColor: "text-brand-link",
+		badgeBg: "bg-brand-soft",
+		badgeColor: "text-brand-link",
 	},
 	green: {
-		headerGradient: "from-green-50 via-emerald-50 to-teal-50",
-		iconBg: "bg-green-100",
-		iconColor: "text-green-600",
-		badgeBg: "bg-green-100",
-		badgeColor: "text-green-700",
+		headerGradient: "from-success-soft via-success-soft to-teal-50",
+		iconBg: "bg-success-soft",
+		iconColor: "text-success",
+		badgeBg: "bg-success-soft",
+		badgeColor: "text-success",
 	},
 }
 
 // Theme Configurations for Subsections
 export const subsectionThemes = {
 	gray: {
-		gradient: "from-gray-50 to-gray-100",
-		border: "border-gray-200",
-		iconColor: "text-indigo-600",
+		gradient: "from-pos-bg to-pos-bg",
+		border: "border-pos-line",
+		iconColor: "text-brand-link",
 	},
 	blue: {
-		gradient: "from-blue-50 to-indigo-50",
-		border: "border-blue-200",
-		iconColor: "text-blue-600",
+		gradient: "from-brand-soft to-brand-soft",
+		border: "border-brand/20",
+		iconColor: "text-brand-link",
 	},
 	emerald: {
-		gradient: "from-emerald-50 to-green-50",
-		border: "border-green-200",
-		iconColor: "text-green-600",
+		gradient: "from-success-soft to-success-soft",
+		border: "border-success/20",
+		iconColor: "text-success",
 	},
 	teal: {
 		gradient: "from-teal-50 to-cyan-50",
@@ -69,7 +69,7 @@ export const subsectionThemes = {
 export function getSectionHeaderClasses(theme) {
 	const config = sectionThemes[theme] || sectionThemes.purple
 	return {
-		header: `px-6 py-4 bg-gradient-to-r ${config.headerGradient} border-b border-gray-200`,
+		header: `px-6 py-4 bg-gradient-to-r ${config.headerGradient} border-b border-pos-line`,
 		iconContainer: `p-2 ${config.iconBg} rounded-lg`,
 		icon: `w-6 h-6 ${config.iconColor}`,
 		badge: `flex items-center space-x-2 px-3 py-1.5 ${config.badgeBg} rounded-full`,

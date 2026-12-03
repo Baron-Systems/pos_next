@@ -1,18 +1,18 @@
 <template>
-	<div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+	<div class="bg-pos-card rounded-lg border border-pos-line overflow-hidden">
 		<button
 			v-if="collapsible"
 			@click="isCollapsed = !isCollapsed"
-			class="w-full px-5 py-3 flex items-center justify-between hover:bg-gray-50 transition-colors"
+			class="w-full px-5 py-3 flex items-center justify-between hover:bg-pos-bg transition-colors"
 		>
 			<div class="flex items-center gap-2.5">
-				<div class="p-1.5 bg-blue-50 rounded">
-					<component :is="getIcon(icon)" class="w-4 h-4 text-blue-600" />
+				<div class="p-1.5 bg-brand-soft rounded">
+					<component :is="getIcon(icon)" class="w-4 h-4 text-brand-link" />
 				</div>
-				<h2 class="text-base font-semibold text-gray-900">{{ title }}</h2>
+				<h2 class="text-base font-semibold text-pos-fg">{{ title }}</h2>
 			</div>
 			<svg
-				:class="['w-4 h-4 text-gray-400 transition-transform', isCollapsed ? '' : 'transform rotate-180']"
+				:class="['w-4 h-4 text-pos-muted/70 transition-transform', isCollapsed ? '' : 'transform rotate-180']"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
@@ -20,12 +20,12 @@
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
 			</svg>
 		</button>
-		<div v-else class="px-5 py-3 border-b border-gray-100">
+		<div v-else class="px-5 py-3 border-b border-pos-line">
 			<div class="flex items-center gap-2.5">
-				<div class="p-1.5 bg-blue-50 rounded">
-					<component :is="getIcon(icon)" class="w-4 h-4 text-blue-600" />
+				<div class="p-1.5 bg-brand-soft rounded">
+					<component :is="getIcon(icon)" class="w-4 h-4 text-brand-link" />
 				</div>
-				<h2 class="text-base font-semibold text-gray-900">{{ title }}</h2>
+				<h2 class="text-base font-semibold text-pos-fg">{{ title }}</h2>
 			</div>
 		</div>
 		<div v-show="!isCollapsed" class="p-5">

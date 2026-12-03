@@ -9,13 +9,13 @@
 			<div class="flex flex-col gap-3">
 				<!-- Empty State -->
 				<div v-if="drafts.length === 0" class="text-center py-10">
-					<div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<div class="w-20 h-20 bg-pos-bg rounded-full flex items-center justify-center mx-auto mb-4">
+						<svg class="h-10 w-10 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 						</svg>
 					</div>
-					<p class="text-lg font-medium text-gray-900">{{ __('No draft invoices') }}</p>
-					<p class="text-sm text-gray-500 mt-1">{{ __('Save invoices as drafts to continue later') }}</p>
+					<p class="text-lg font-medium text-pos-fg">{{ __('No draft invoices') }}</p>
+					<p class="text-sm text-pos-muted mt-1">{{ __('Save invoices as drafts to continue later') }}</p>
 				</div>
 
 				<!-- Drafts List -->
@@ -23,25 +23,25 @@
 					<div
 						v-for="draft in drafts"
 						:key="draft.draft_id"
-						class="bg-white border border-gray-200 rounded-lg p-4 hover:border-blue-400 hover:shadow-sm transition-all cursor-pointer"
+						class="bg-pos-card border border-pos-line rounded-lg p-4 hover:border-brand hover:shadow-sm transition-all cursor-pointer"
 						@click="$emit('load-draft', draft)"
 					>
 						<div class="flex items-start justify-between mb-3">
 							<div class="flex-1">
-								<h4 class="text-base font-semibold text-gray-900">
+								<h4 class="text-base font-semibold text-pos-fg">
 									{{ draft.draft_id }}
 								</h4>
-								<p v-if="draft.customer" class="text-sm text-gray-500 mt-1">
+								<p v-if="draft.customer" class="text-sm text-pos-muted mt-1">
 									{{ __('Customer: {0}', [(draft.customer?.customer_name || draft.customer?.name || draft.customer)]) }}
 								</p>
-								<p class="text-sm text-gray-400 mt-1">
+								<p class="text-sm text-pos-muted/70 mt-1">
 									{{ formatDateTime(draft.created_at) }}
 								</p>
 							</div>
 							<div class="flex items-center gap-2">
 								<button
 									@click.stop="handlePrintDraft(draft)"
-									class="text-gray-400 hover:text-blue-600 transition-colors p-2"
+									class="text-pos-muted/70 hover:text-brand-link transition-colors p-2"
 									:title="__('Print draft')"
 								>
 									<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -50,7 +50,7 @@
 								</button>
 								<button
 									@click.stop="openNoteDialog(draft)"
-									class="text-gray-400 hover:text-amber-600 transition-colors p-2"
+									class="text-pos-muted/70 hover:text-warning transition-colors p-2"
 									:title="__('Note')"
 								>
 									<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,7 +59,7 @@
 								</button>
 								<button
 									@click.stop="handleDeleteDraft(draft.draft_id)"
-									class="text-gray-400 hover:text-red-600 transition-colors p-2"
+									class="text-pos-muted/70 hover:text-danger transition-colors p-2"
 									:title="__('Delete draft')"
 								>
 									<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,34 +71,34 @@
 
 						<!-- Note Preview -->
 						<div v-if="draft.note" class="mb-3">
-							<p class="text-sm text-amber-800 bg-amber-50 px-3 py-2 rounded leading-snug line-clamp-2">
+							<p class="text-sm text-warning bg-warning-soft px-3 py-2 rounded leading-snug line-clamp-2">
 								{{ draft.note }}
 							</p>
 						</div>
 
 						<!-- Items Preview -->
 						<div class="flex items-center justify-between text-sm">
-							<span class="text-gray-600">
+							<span class="text-pos-muted">
 								{{ __('{0} item(s)', [draft.items?.length || 0]) }}
 							</span>
-							<span class="font-bold text-base text-blue-600">
+							<span class="font-bold text-base text-brand-link">
 								{{ formatCurrency(calculateTotal(draft.items)) }}
 							</span>
 						</div>
 
 						<!-- Items List (condensed) -->
-						<div v-if="draft.items && draft.items.length > 0" class="mt-3 pt-3 border-t border-gray-100">
+						<div v-if="draft.items && draft.items.length > 0" class="mt-3 pt-3 border-t border-pos-line">
 							<div class="flex flex-wrap gap-2">
 								<span
 									v-for="(item, idx) in draft.items.slice(0, 3)"
 									:key="idx"
-									class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
+									class="text-xs bg-pos-bg text-pos-fg px-2 py-1 rounded"
 								>
 									{{ item.item_name }} ({{ item.quantity || item.qty }})
 								</span>
 								<span
 									v-if="draft.items.length > 3"
-									class="text-xs text-gray-500 px-2 py-1"
+									class="text-xs text-pos-muted px-2 py-1"
 								>
 									{{ __('+{0} more', [draft.items.length - 3]) }}
 								</span>
@@ -135,7 +135,7 @@
 				<textarea
 					v-model="noteText"
 					rows="3"
-					class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+					class="w-full border border-pos-muted/30 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
 					:placeholder="__('Enter note for this draft invoice...')"
 				></textarea>
 			</div>
@@ -159,7 +159,7 @@
 	>
 		<template #body-content>
 			<div class="py-3">
-				<p class="text-sm text-gray-600">
+				<p class="text-sm text-pos-muted">
 					{{ __('Permanently delete this draft invoice?') }}
 				</p>
 			</div>
@@ -183,7 +183,7 @@
 	>
 		<template #body-content>
 			<div class="py-3">
-				<p class="text-sm text-gray-600">
+				<p class="text-sm text-pos-muted">
 					{{ __('Permanently delete all {0} draft invoices?', [drafts.length]) }}
 				</p>
 			</div>

@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="flex flex-col bg-gray-50 overflow-x-hidden"
+		class="flex flex-col bg-pos-bg overflow-x-hidden"
 		style="height: 100vh; max-height: 100vh"
 	>
 		<!-- Loading State -->
@@ -41,10 +41,10 @@
 					<button
 						v-if="shiftStore.hasOpenShift"
 						@click="uiStore.showOpenShiftDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 flex items-center gap-3 transition-colors"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
 					>
 						<svg
-							class="w-5 h-5 text-blue-600"
+							class="w-5 h-5 text-brand-link"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -60,10 +60,10 @@
 					</button>
 					<button
 						@click="uiStore.showDraftDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 flex items-center gap-3 transition-colors relative"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors relative"
 					>
 						<svg
-							class="w-5 h-5 text-purple-600"
+							class="w-5 h-5 text-brand-link"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -78,17 +78,17 @@
 						<span>{{ __("Draft Invoices") }}</span>
 						<span
 							v-if="draftsStore.draftsCount > 0"
-							class="ms-auto text-xs bg-purple-600 text-white px-1.5 py-0.5 rounded-full"
+							class="ms-auto text-xs bg-brand text-white px-1.5 py-0.5 rounded-full"
 						>
 							{{ draftsStore.draftsCount }}
 						</span>
 					</button>
 					<button
 						@click="uiStore.showHistoryDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 flex items-center gap-3 transition-colors"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-brand-soft flex items-center gap-3 transition-colors"
 					>
 						<svg
-							class="w-5 h-5 text-indigo-600"
+							class="w-5 h-5 text-brand-link"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -108,10 +108,10 @@
 							uiStore.showOfflineInvoicesDialog = true;
 							offlineStore.loadPendingInvoices();
 						"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 flex items-center gap-3 transition-colors relative"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors relative"
 					>
 						<svg
-							class="w-5 h-5 text-orange-600"
+							class="w-5 h-5 text-warning"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -125,17 +125,17 @@
 						</svg>
 						<span>{{ __("Offline Invoices") }}</span>
 						<span
-							class="ms-auto text-xs bg-orange-600 text-white px-1.5 py-0.5 rounded-full"
+							class="ms-auto text-xs bg-warning text-white px-1.5 py-0.5 rounded-full"
 						>
 							{{ offlineStore.pendingInvoicesCount }}
 						</span>
 					</button>
 					<button
 						@click="uiStore.showReturnDialog = true"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-red-50 flex items-center gap-3 transition-colors"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-danger-soft flex items-center gap-3 transition-colors"
 					>
 						<svg
-							class="w-5 h-5 text-red-600"
+							class="w-5 h-5 text-danger"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -153,10 +153,10 @@
 				<template #additional-actions>
 					<button
 						@click="handleCloseShift()"
-						class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 flex items-center gap-3 transition-colors"
+						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-warning-soft flex items-center gap-3 transition-colors"
 					>
 						<svg
-							class="w-5 h-5 text-orange-600"
+							class="w-5 h-5 text-warning"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -197,15 +197,15 @@
 				>
 					<!-- Mobile Tab Navigation -->
 					<div
-						class="lg:hidden bg-white border-b border-gray-200 flex shadow-sm sticky top-0 z-[100]"
+						class="lg:hidden bg-pos-card border-b border-pos-line flex shadow-sm sticky top-0 z-[100]"
 					>
 						<button
 							@click="handleTabSwitch('items')"
 							:class="[
 								'flex-1 px-3 py-3 text-sm font-semibold transition-[color,background-color,border-color] duration-100 relative touch-manipulation',
 								uiStore.mobileActiveTab === 'items'
-									? 'text-blue-600 border-b-3 border-blue-600 bg-blue-50'
-									: 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-100',
+									? 'text-brand-link border-b-3 border-brand bg-brand-soft'
+									: 'text-pos-muted hover:text-pos-fg hover:bg-pos-bg active:bg-pos-bg',
 							]"
 							:aria-label="__('View items')"
 							:aria-selected="uiStore.mobileActiveTab === 'items'"
@@ -233,8 +233,8 @@
 							:class="[
 								'flex-1 px-3 py-3 text-sm font-semibold transition-[color,background-color,border-color] duration-100 relative touch-manipulation',
 								uiStore.mobileActiveTab === 'cart'
-									? 'text-blue-600 border-b-3 border-blue-600 bg-blue-50'
-									: 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-100',
+									? 'text-brand-link border-b-3 border-brand bg-brand-soft'
+									: 'text-pos-muted hover:text-pos-fg hover:bg-pos-bg active:bg-pos-bg',
 							]"
 							:aria-label="__('View cart')"
 							:aria-selected="uiStore.mobileActiveTab === 'cart'"
@@ -257,7 +257,7 @@
 								<span>{{ __("Cart") }}</span>
 								<span
 									v-if="cartStore.itemCount > 0"
-									class="bg-blue-600 text-white text-[10px] font-bold rounded-full min-w-[20px] h-5 px-1.5 flex items-center justify-center shadow-sm"
+									class="bg-brand text-white text-[10px] font-bold rounded-full min-w-[20px] h-5 px-1.5 flex items-center justify-center shadow-sm"
 								>
 									{{ cartStore.itemCount }}
 								</span>
@@ -274,7 +274,7 @@
 								width: uiStore.isDesktop ? uiStore.leftPanelWidth + 'px' : '100%',
 							}"
 							:class="[
-								'flex flex-col bg-white overflow-hidden',
+								'flex flex-col bg-pos-card overflow-hidden',
 								uiStore.isDesktop ? 'flex-shrink-0' : 'flex-1',
 							]"
 							style="contain: layout style paint"
@@ -297,9 +297,9 @@
 						role="separator"
 						aria-orientation="vertical"
 						@pointerdown="startResize"
-						class="w-1 bg-gray-200 hover:bg-blue-400 cursor-col-resize relative flex-shrink-0 transition-[background-color] duration-100 hidden lg:block"
+						class="w-1 bg-pos-line hover:bg-brand/70 cursor-col-resize relative flex-shrink-0 transition-[background-color] duration-100 hidden lg:block"
 						:class="{
-							'bg-blue-500': uiStore.isResizing,
+							'bg-brand': uiStore.isResizing,
 							'pointer-events-none opacity-0': uiStore.isAnyDialogOpen,
 							'z-[1]': !uiStore.isAnyDialogOpen,
 						}"
@@ -309,10 +309,10 @@
 							style="cursor: col-resize"
 						></div>
 						<div
-							class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-12 bg-gray-400 rounded-full"
+							class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-12 bg-pos-muted rounded-full"
 							:class="{
-								'bg-blue-600': uiStore.isResizing,
-								'bg-blue-500': !uiStore.isResizing,
+								'bg-brand': uiStore.isResizing,
+								'bg-brand': !uiStore.isResizing,
 							}"
 							style="transition: background-color 0.1s ease; opacity: 0.8"
 						></div>
@@ -323,7 +323,7 @@
 						<div
 							v-if="uiStore.isDesktop || uiStore.mobileActiveTab === 'cart'"
 							:class="[
-								'flex flex-col bg-gray-50 overflow-hidden',
+								'flex flex-col bg-pos-bg overflow-hidden',
 								uiStore.isDesktop ? 'flex-1' : 'flex-1',
 							]"
 							style="min-width: 300px; contain: layout style paint"
@@ -390,7 +390,7 @@
 							cartStore.itemCount > 0
 						"
 						@click="uiStore.setMobileTab('cart')"
-						class="lg:hidden fixed bottom-20 end-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl hover:from-blue-700 hover:to-blue-800 active:from-blue-800 active:to-blue-900 transition-[background,box-shadow,transform] duration-200 z-50 touch-manipulation active:scale-95 ring-4 ring-blue-100"
+						class="lg:hidden fixed bottom-20 end-4 bg-gradient-to-r from-brand to-brand-hover text-white rounded-full p-4 shadow-2xl hover:shadow-3xl hover:from-brand-hover hover:to-brand-hover active:from-brand-hover active:to-brand-hover transition-[background,box-shadow,transform] duration-200 z-50 touch-manipulation active:scale-95 ring-4 ring-brand"
 						:aria-label="__('View cart with {0} items', [cartStore.itemCount])"
 					>
 						<div class="relative">
@@ -408,7 +408,7 @@
 								/>
 							</svg>
 							<span
-								class="absolute -top-2 -end-2 bg-red-500 text-white text-xs font-bold rounded-full min-w-[22px] h-[22px] px-1 flex items-center justify-center shadow-lg animate-pulse"
+								class="absolute -top-2 -end-2 bg-danger text-white text-xs font-bold rounded-full min-w-[22px] h-[22px] px-1 flex items-center justify-center shadow-lg animate-pulse"
 							>
 								{{ cartStore.itemCount }}
 							</span>
@@ -423,15 +423,15 @@
 			<!-- No Shift Placeholder -->
 			<div
 				v-else
-				class="flex-1 flex items-center justify-center bg-gray-50"
+				class="flex-1 flex items-center justify-center bg-pos-bg"
 				style="max-height: calc(100vh - 60px - var(--header-height, 60px))"
 			>
 				<div class="text-center">
 					<div
-						class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-blue-100"
+						class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-brand-soft"
 					>
 						<svg
-							class="h-12 w-12 text-blue-600"
+							class="h-12 w-12 text-brand-link"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -444,10 +444,10 @@
 							/>
 						</svg>
 					</div>
-					<h3 class="mt-4 text-lg font-medium text-gray-900">
+					<h3 class="mt-4 text-lg font-medium text-pos-fg">
 						{{ __("Welcome to POS-ABS") }}
 					</h3>
-					<p class="mt-2 text-sm text-gray-500">
+					<p class="mt-2 text-sm text-pos-muted">
 						{{ __("Please open a shift to start making sales") }}
 					</p>
 					<Button
@@ -704,7 +704,7 @@
 			>
 				<template #body-content>
 					<div class="py-3">
-						<p class="text-sm text-gray-600">
+						<p class="text-sm text-pos-muted">
 							{{ __("Remove all {0} items from cart?", [cartStore.itemCount]) }}
 						</p>
 					</div>
@@ -741,10 +741,10 @@
 					<div v-if="shiftStore.hasOpenShift" class="px-4 py-5">
 						<div class="text-center mb-6">
 							<div
-								class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 shadow-md mb-4"
+								class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-danger-soft to-danger/15 shadow-md mb-4"
 							>
 								<svg
-									class="h-8 w-8 text-red-600"
+									class="h-8 w-8 text-danger"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24"
@@ -757,10 +757,10 @@
 									/>
 								</svg>
 							</div>
-							<h3 class="text-lg font-bold text-red-600 mb-2">
+							<h3 class="text-lg font-bold text-danger mb-2">
 								{{ __("Your Shift is Still Open!") }}
 							</h3>
-							<p class="text-sm text-gray-600 max-w-sm mx-auto">
+							<p class="text-sm text-pos-muted max-w-sm mx-auto">
 								{{
 									__("Close your shift first to save all transactions properly")
 								}}
@@ -773,7 +773,7 @@
 							<button
 								@click="logoutWithCloseShift"
 								:disabled="session.logout.loading"
-								class="w-full flex items-center justify-center px-5 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-blue-500/30 transition-[background,box-shadow,opacity,transform] duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
+								class="w-full flex items-center justify-center px-5 py-4 bg-gradient-to-r from-brand to-brand-hover hover:from-brand-hover hover:to-brand-hover text-white font-semibold rounded-lg shadow-lg hover:shadow-blue-500/30 transition-[background,box-shadow,opacity,transform] duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
 							>
 								<svg
 									class="w-5 h-5 me-2"
@@ -796,14 +796,14 @@
 								<button
 									@click="confirmLogout"
 									:disabled="session.logout.loading"
-									class="px-4 py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold text-sm rounded-lg shadow-md hover:shadow-red-500/30 transition-[background,box-shadow,opacity] duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+									class="px-4 py-3 bg-gradient-to-r from-danger to-danger hover:from-danger hover:to-danger/90 text-white font-semibold text-sm rounded-lg shadow-md hover:shadow-red-500/30 transition-[background,box-shadow,opacity] duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
 								>
 									{{ __("Skip & Sign Out") }}
 								</button>
 								<button
 									@click="uiStore.showLogoutDialog = false"
 									:disabled="session.logout.loading"
-									class="px-4 py-3 bg-white hover:bg-gray-50 text-gray-700 font-semibold text-sm rounded-lg transition-[background-color,border-color,opacity] duration-200 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-300 hover:border-gray-400"
+									class="px-4 py-3 bg-pos-card hover:bg-pos-bg text-pos-fg font-semibold text-sm rounded-lg transition-[background-color,border-color,opacity] duration-200 disabled:opacity-50 disabled:cursor-not-allowed border border-pos-muted/30 hover:border-pos-muted/30"
 								>
 									{{ __("Cancel") }}
 								</button>
@@ -815,10 +815,10 @@
 					<div v-else class="px-4 py-5">
 						<div class="text-center mb-6">
 							<div
-								class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-red-100 to-red-200 shadow-md mb-4"
+								class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-danger-soft to-danger/15 shadow-md mb-4"
 							>
 								<svg
-									class="h-8 w-8 text-red-600"
+									class="h-8 w-8 text-danger"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24"
@@ -831,10 +831,10 @@
 									/>
 								</svg>
 							</div>
-							<h3 class="text-lg font-bold text-red-600 mb-2">
+							<h3 class="text-lg font-bold text-danger mb-2">
 								{{ __("Sign Out?") }}
 							</h3>
-							<p class="text-sm text-gray-600">
+							<p class="text-sm text-pos-muted">
 								{{ __("You will be logged out of POS-ABS") }}
 							</p>
 						</div>
@@ -843,14 +843,14 @@
 							<button
 								@click="uiStore.showLogoutDialog = false"
 								:disabled="session.logout.loading"
-								class="px-5 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-blue-500/30 transition-[background-color,box-shadow,opacity,transform] duration-200 disabled:opacity-50 transform hover:scale-[1.02] active:scale-[0.98]"
+								class="px-5 py-4 bg-brand hover:bg-brand-hover text-white font-semibold rounded-lg shadow-md hover:shadow-blue-500/30 transition-[background-color,box-shadow,opacity,transform] duration-200 disabled:opacity-50 transform hover:scale-[1.02] active:scale-[0.98]"
 							>
 								{{ __("Cancel") }}
 							</button>
 							<button
 								@click="confirmLogout"
 								:disabled="session.logout.loading"
-								class="px-5 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold rounded-lg shadow-lg hover:shadow-red-500/30 transition-[background,box-shadow,opacity,transform] duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
+								class="px-5 py-4 bg-gradient-to-r from-danger to-danger/90 hover:from-danger/90 hover:to-danger/90 text-white font-semibold rounded-lg shadow-lg hover:shadow-red-500/30 transition-[background,box-shadow,opacity,transform] duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
 							>
 								<span v-if="!session.logout.loading">{{ __("Sign Out") }}</span>
 								<span v-else class="flex items-center justify-center">
@@ -890,10 +890,10 @@
 				<template #body-content>
 					<div class="text-center py-6">
 						<div
-							class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100"
+							class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-success-soft"
 						>
 							<svg
-								class="h-6 w-6 text-green-600"
+								class="h-6 w-6 text-success"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -906,12 +906,12 @@
 								/>
 							</svg>
 						</div>
-						<h3 class="mt-4 text-lg font-medium text-gray-900">
+						<h3 class="mt-4 text-lg font-medium text-pos-fg">
 							{{
 								__("Invoice {0} created successfully!", [uiStore.lastInvoiceName])
 							}}
 						</h3>
-						<p class="mt-2 text-sm text-gray-500">
+						<p class="mt-2 text-sm text-pos-muted">
 							{{ __("Paid: {0}", [formatCurrency(uiStore.lastPaidAmount)]) }}
 						</p>
 					</div>
@@ -944,14 +944,14 @@
 			>
 				<template #body-content>
 					<div class="py-3">
-						<p class="text-sm text-gray-700 whitespace-pre-line">
+						<p class="text-sm text-pos-fg whitespace-pre-line">
 							{{ uiStore.errorDialogMessage || __("An unexpected error occurred.") }}
 						</p>
 						<div
 							v-if="uiStore.errorDetails"
-							class="mt-3 pt-3 border-t border-gray-200"
+							class="mt-3 pt-3 border-t border-pos-line"
 						>
-							<p class="text-xs text-gray-500">{{ uiStore.errorDetails }}</p>
+							<p class="text-xs text-pos-muted">{{ uiStore.errorDetails }}</p>
 						</div>
 					</div>
 				</template>
@@ -1977,6 +1977,7 @@ function handleCustomerSelected(selectedCustomer) {
 }
 
 function handleCreateCustomer(searchValue) {
+	if (!posSettingsStore.allowCreateCustomer) return;
 	editCustomer.value = null; // Clear edit mode
 	uiStore.setInitialCustomerName(searchValue || "");
 	uiStore.showCreateCustomerDialog = true;
@@ -2333,20 +2334,26 @@ async function handlePaymentCompleted(paymentData, options = {}) {
 					draftsStore.deleteDraft(draftIdToDelete);
 				}
 
-				// Refresh stock - Direct API (50-200ms), no Socket.IO lag!
-				await stockStore.refresh(soldItemCodes, shiftStore.profileWarehouse);
+				// The invoice is already submitted at this point. Stock refresh and
+				// printing run in the background so the cashier can start the next
+				// sale immediately; failures never affect the saved invoice.
+
+				// Refresh displayed stock (server re-validates stock on every sale anyway)
+				stockStore
+					.refresh(soldItemCodes, shiftStore.profileWarehouse)
+					.catch((error) => log.error("Background stock refresh failed:", error));
 
 				// Always track last invoice so the print/last-total buttons work
 				uiStore.setLastInvoice(invoiceName, invoiceTotal, paidAmount);
 
 				if (shiftStore.autoPrintEnabled || forcePrint) {
-					try {
-						await handlePrintInvoice({ name: invoiceName });
-						showSuccess(__("Invoice {0} created and sent to printer", [invoiceName]));
-					} catch (error) {
+					showSuccess(__("Invoice {0} created and sent to printer", [invoiceName]));
+					// Non-blocking toast (not a modal) so it doesn't steal focus from
+					// the barcode field while the next invoice is being entered
+					printInvoiceByName(invoiceName).catch((error) => {
 						log.error("Auto-print error:", error);
 						showWarning(__("Invoice {0} created but print failed", [invoiceName]));
-					}
+					});
 				} else {
 					if (showSuccessDialogEnabled.value) {
 						uiStore.showSuccess(invoiceName, invoiceTotal, paidAmount);
@@ -2623,6 +2630,7 @@ async function handleLoadDraft(draft) {
 		cartStore.setCustomer(draftData.customer);
 		cartStore.currentDraftId = draft.draft_id; // Set current draft ID
 		cartStore.draftNote = draftData.note || ""; // Restore draft note
+		cartStore.markSaved(); // loaded draft matches what is stored: no "Not Saved" badge
 
 		// Rebuild incremental cache to recalculate totals
 		cartStore.rebuildIncrementalCache();
@@ -2792,6 +2800,7 @@ function handleSupplierSelected(selectedSupplier) {
 }
 
 function handleCreateSupplier(searchValue) {
+	if (!posSettingsStore.allowCreateSupplier) return;
 	uiStore.setInitialCustomerName(searchValue || "");
 	editingSupplier.value = null;
 	showCreateSupplierDialog.value = true;

@@ -6,9 +6,9 @@
 		<template #body-content>
 			<div class="flex flex-col gap-4">
 				<!-- Item Info -->
-				<div v-if="item" class="bg-blue-50 rounded-lg p-3">
+				<div v-if="item" class="bg-brand-soft rounded-lg p-3">
 					<div class="flex items-center gap-3">
-						<div class="w-12 h-12 bg-gray-100 rounded-md flex-shrink-0 flex items-center justify-center overflow-hidden">
+						<div class="w-12 h-12 bg-pos-bg rounded-md flex-shrink-0 flex items-center justify-center overflow-hidden">
 							<img
 								v-if="item.image"
 								:src="item.image"
@@ -16,24 +16,24 @@
 								loading="lazy"
 								class="w-full h-full object-cover"
 							/>
-							<svg v-else class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg v-else class="h-6 w-6 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 							</svg>
 						</div>
 						<div class="flex-1">
-							<h3 class="text-sm font-semibold text-gray-900">{{ item.item_name }}</h3>
-							<p class="text-xs text-gray-600">{{ item.item_code }}</p>
+							<h3 class="text-sm font-semibold text-pos-fg">{{ item.item_name }}</h3>
+							<p class="text-xs text-pos-muted">{{ item.item_code }}</p>
 						</div>
 						<!-- Show quantity for batch items only -->
 						<div v-if="item?.has_batch_no">
-							<p class="text-sm font-bold text-gray-900">{{ __('Qty') }}: {{ quantity }}</p>
+							<p class="text-sm font-bold text-pos-fg">{{ __('Qty') }}: {{ quantity }}</p>
 						</div>
 					</div>
 				</div>
 
 				<!-- Batch Selection -->
 				<div v-if="item?.has_batch_no">
-					<label class="block text-sm font-medium text-gray-700 mb-2">
+					<label class="block text-sm font-medium text-pos-fg mb-2">
 						{{ __('Select Batch Number') }}
 					</label>
 					<div class="flex flex-col gap-2 max-h-80 overflow-y-auto">
@@ -44,24 +44,24 @@
 							:class="[
 								'border rounded-lg p-3 cursor-pointer transition-all',
 								selectedBatch?.batch_no === batch.batch_no
-									? 'border-blue-500 bg-blue-50'
-									: 'border-gray-200 hover:border-blue-300'
+									? 'border-brand bg-brand-soft'
+									: 'border-pos-line hover:border-brand/40'
 							]"
 						>
 							<div class="flex items-start justify-between">
 								<div class="flex-1">
-									<h4 class="text-sm font-semibold text-gray-900">{{ batch.batch_no }}</h4>
+									<h4 class="text-sm font-semibold text-pos-fg">{{ batch.batch_no }}</h4>
 									<div class="flex items-center gap-3 mt-1">
-										<span class="text-xs text-gray-600">
+										<span class="text-xs text-pos-muted">
 											{{ __('Qty: {0}', [batch.qty]) }}
 										</span>
-										<span v-if="batch.expiry_date" class="text-xs text-gray-600">
+										<span v-if="batch.expiry_date" class="text-xs text-pos-muted">
 											{{ __('Exp: {0}', [formatDate(batch.expiry_date)]) }}
 										</span>
 									</div>
 								</div>
 								<div v-if="selectedBatch?.batch_no === batch.batch_no" class="flex-shrink-0">
-									<svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+									<svg class="w-5 h-5 text-brand-link" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
 									</svg>
 								</div>
@@ -74,9 +74,9 @@
 				<div v-if="item?.has_serial_no">
 					<!-- Header with count and actions -->
 					<div class="flex items-center justify-between mb-2">
-						<label class="block text-sm font-medium text-gray-700">
+						<label class="block text-sm font-medium text-pos-fg">
 							{{ __('Select Serial Numbers') }}
-							<span v-if="totalSelectedSerials > 0" class="ms-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+							<span v-if="totalSelectedSerials > 0" class="ms-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-brand-soft text-brand-link">
 								{{ __("{0} selected", [totalSelectedSerials]) }}
 							</span>
 						</label>
@@ -85,7 +85,7 @@
 								v-if="selectedSerials.length > 0"
 								type="button"
 								@click="clearAllSerials"
-								class="text-xs text-gray-600 hover:text-gray-800 font-medium"
+								class="text-xs text-pos-muted hover:text-pos-fg font-medium"
 							>
 								{{ __('Clear All') }}
 							</button>
@@ -93,7 +93,7 @@
 								v-if="filteredSerials.length > 0 && selectedSerials.length < filteredSerials.length"
 								type="button"
 								@click="selectAllSerials"
-								class="text-xs text-blue-600 hover:text-blue-800 font-medium"
+								class="text-xs text-brand-link hover:text-brand-link font-medium"
 							>
 								{{ __('Select All') }}
 							</button>
@@ -106,36 +106,36 @@
 							v-model="serialSearchQuery"
 							type="text"
 							:placeholder="__('Search serial numbers...')"
-							class="w-full px-3 py-2 ps-9 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+							class="w-full px-3 py-2 ps-9 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand"
 						/>
-						<svg class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 						</svg>
 					</div>
 
 					<!-- Loading State -->
 					<div v-if="isLoadingSerials" class="flex items-center justify-center py-8">
-						<svg class="animate-spin h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24">
+						<svg class="animate-spin h-6 w-6 text-brand-link" fill="none" viewBox="0 0 24 24">
 							<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
 							<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
 						</svg>
-						<span class="ms-2 text-sm text-gray-600">{{ __('Loading serial numbers...') }}</span>
+						<span class="ms-2 text-sm text-pos-muted">{{ __('Loading serial numbers...') }}</span>
 					</div>
 
 					<!-- Empty State -->
 					<div v-else-if="availableSerials.length === 0" class="text-center py-8">
-						<svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-12 w-12 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
 						</svg>
-						<p class="mt-2 text-sm text-gray-600">{{ __('No serial numbers available') }}</p>
+						<p class="mt-2 text-sm text-pos-muted">{{ __('No serial numbers available') }}</p>
 					</div>
 
 					<!-- No Results State -->
 					<div v-else-if="filteredSerials.length === 0" class="text-center py-8">
-						<svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-12 w-12 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 						</svg>
-						<p class="mt-2 text-sm text-gray-600">{{ __('No serial numbers match your search') }}</p>
+						<p class="mt-2 text-sm text-pos-muted">{{ __('No serial numbers match your search') }}</p>
 					</div>
 
 					<!-- Serial Numbers List -->
@@ -147,22 +147,22 @@
 							:class="[
 								'border rounded-lg p-3 cursor-pointer transition-all',
 								isSerialSelected(serial.serial_no)
-									? 'border-blue-500 bg-blue-50'
-									: 'border-gray-200 hover:border-blue-300'
+									? 'border-brand bg-brand-soft'
+									: 'border-pos-line hover:border-brand/40'
 							]"
 						>
 							<div class="flex items-center gap-3">
 								<!-- Selection order badge (start) -->
 								<span
 									v-if="isSerialSelected(serial.serial_no)"
-									class="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-medium"
+									class="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand text-white text-xs font-medium"
 								>
 									{{ getSelectionOrder(serial.serial_no) }}
 								</span>
 								<!-- Serial info (center) -->
 								<div class="flex-1 min-w-0 text-start">
-									<h4 class="text-sm font-semibold text-gray-900">{{ serial.serial_no }}</h4>
-									<p v-if="serial.warehouse" class="text-xs text-gray-600">
+									<h4 class="text-sm font-semibold text-pos-fg">{{ serial.serial_no }}</h4>
+									<p v-if="serial.warehouse" class="text-xs text-pos-muted">
 										{{ serial.warehouse }}
 									</p>
 								</div>
@@ -170,8 +170,8 @@
 								<div :class="[
 									'flex-shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ms-auto',
 									isSerialSelected(serial.serial_no)
-										? 'bg-blue-600 border-blue-600'
-										: 'border-gray-300 bg-white'
+										? 'bg-brand border-brand'
+										: 'border-pos-muted/30 bg-pos-card'
 								]">
 									<svg v-if="isSerialSelected(serial.serial_no)" class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>

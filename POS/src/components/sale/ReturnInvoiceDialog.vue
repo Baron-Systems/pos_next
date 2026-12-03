@@ -7,13 +7,13 @@
 		<template #body-content>
 			<div class="flex flex-col gap-4">
 				<!-- Offline Mode Warning -->
-				<div v-if="isOffline" class="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3">
-					<div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center">
-						<FeatherIcon name="wifi-off" class="w-5 h-5 text-amber-600" />
+				<div v-if="isOffline" class="bg-warning-soft border border-warning/20 rounded-lg p-4 flex items-start gap-3">
+					<div class="flex-shrink-0 w-10 h-10 rounded-full bg-warning-soft flex items-center justify-center">
+						<FeatherIcon name="wifi-off" class="w-5 h-5 text-warning" />
 					</div>
 					<div class="flex-1 min-w-0 text-start">
-						<h4 class="text-sm font-bold text-amber-900">{{ __('Offline Mode') }}</h4>
-						<p class="text-xs text-amber-700 mt-1">
+						<h4 class="text-sm font-bold text-warning">{{ __('Offline Mode') }}</h4>
+						<p class="text-xs text-warning mt-1">
 							{{ __('Return invoices cannot be processed while offline. Please connect to the internet to search for invoices and create returns.') }}
 						</p>
 					</div>
@@ -21,7 +21,7 @@
 
 				<!-- Recent Invoices List -->
 				<div>
-					<label class="block text-sm text-start font-medium text-gray-700 mb-3">
+					<label class="block text-sm text-start font-medium text-pos-fg mb-3">
 						{{ __('Select Invoice to Return') }}
 					</label>
 
@@ -29,7 +29,7 @@
 					<div class="mb-3 flex gap-2">
 						<div class="flex-1 relative">
 							<div class="relative">
-								<FeatherIcon name="search" class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+								<FeatherIcon name="search" class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-pos-muted/70 pointer-events-none" />
 								<input
 									ref="invoiceSearchInput"
 									v-model="invoiceListFilter"
@@ -37,8 +37,8 @@
 									:placeholder="isOffline ? __('Search unavailable offline') : __('Search by invoice, customer, or mobile...')"
 									:disabled="isOffline"
 									:class="[
-										'w-full ps-10 pe-10 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
-										isOffline ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed' : 'border-gray-300'
+										'w-full ps-10 pe-10 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand',
+										isOffline ? 'bg-pos-bg border-pos-line text-pos-muted/70 cursor-not-allowed' : 'border-pos-muted/30'
 									]"
 									@input="onSearchInput"
 									@keydown.down.prevent="navigateSuggestion(1)"
@@ -52,7 +52,7 @@
 								<button
 									v-if="invoiceListFilter"
 									@mousedown.prevent="clearSearch"
-									class="absolute end-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+									class="absolute end-3 top-1/2 -translate-y-1/2 text-pos-muted/70 hover:text-pos-muted"
 								>
 									<FeatherIcon name="x" class="w-4 h-4" />
 								</button>
@@ -61,10 +61,10 @@
 							<!-- Autocomplete Suggestions Dropdown -->
 							<div
 								v-if="showSuggestions && (searchSuggestions.length > 0 || searchInvoiceByNumberResource.loading)"
-								class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-64 overflow-y-auto"
+								class="absolute z-50 w-full mt-1 bg-pos-card border border-pos-line rounded-lg shadow-lg max-h-64 overflow-y-auto"
 							>
 								<!-- Loading indicator for server search -->
-								<div v-if="searchInvoiceByNumberResource.loading" class="px-3 py-2 flex items-center gap-2 text-blue-600 bg-blue-50">
+								<div v-if="searchInvoiceByNumberResource.loading" class="px-3 py-2 flex items-center gap-2 text-brand-link bg-brand-soft">
 									<FeatherIcon name="loader" class="w-4 h-4 animate-spin" />
 									<span class="text-sm font-medium">{{ __('Searching database...') }}</span>
 								</div>
@@ -74,26 +74,26 @@
 									:key="suggestion.name"
 									@mousedown.prevent="selectSuggestion(suggestion)"
 									:class="[
-										'px-3 py-2 cursor-pointer transition-colors border-b border-gray-100 last:border-b-0',
-										index === selectedSuggestionIndex ? 'bg-blue-50' : 'hover:bg-gray-50'
+										'px-3 py-2 cursor-pointer transition-colors border-b border-pos-line last:border-b-0',
+										index === selectedSuggestionIndex ? 'bg-brand-soft' : 'hover:bg-pos-bg'
 									]"
 								>
 									<div class="flex items-center justify-between">
 										<div class="flex-1 min-w-0">
 											<div class="flex items-center gap-2">
-												<span class="text-sm font-medium text-gray-900" v-html="highlightSearchMatch(suggestion.name, invoiceListFilter)"></span>
+												<span class="text-sm font-medium text-pos-fg" v-html="highlightSearchMatch(suggestion.name, invoiceListFilter)"></span>
 												<span :class="['px-1.5 py-0.5 text-xs font-medium rounded', getInvoiceStatusColor(suggestion)]">
 													{{ __(suggestion.status) }}
 												</span>
 											</div>
-											<p class="text-xs text-gray-500 truncate">
+											<p class="text-xs text-pos-muted truncate">
 												<span v-html="highlightSearchMatch(suggestion.customer_name, invoiceListFilter)"></span>
-												<span v-if="suggestion.contact_mobile" class="text-gray-400"> • <span v-html="highlightSearchMatch(suggestion.contact_mobile, invoiceListFilter)"></span></span>
+												<span v-if="suggestion.contact_mobile" class="text-pos-muted/70"> • <span v-html="highlightSearchMatch(suggestion.contact_mobile, invoiceListFilter)"></span></span>
 											</p>
 										</div>
 										<div class="text-end ms-2">
-											<p class="text-sm font-medium text-gray-900">{{ formatCurrency(suggestion.grand_total) }}</p>
-											<p class="text-xs text-gray-400">{{ formatDate(suggestion.posting_date) }}</p>
+											<p class="text-sm font-medium text-pos-fg">{{ formatCurrency(suggestion.grand_total) }}</p>
+											<p class="text-xs text-pos-muted/70">{{ formatDate(suggestion.posting_date) }}</p>
 										</div>
 									</div>
 								</div>
@@ -112,21 +112,21 @@
 
 					<!-- Loading State - Skeleton Loader -->
 					<div v-if="loadInvoicesResource.loading" class="flex flex-col gap-2 pe-2">
-						<div v-for="i in 4" :key="i" class="skeleton-card bg-white border border-gray-200 rounded-lg p-3">
+						<div v-for="i in 4" :key="i" class="skeleton-card bg-pos-card border border-pos-line rounded-lg p-3">
 							<div class="flex items-start gap-3">
 								<!-- Avatar skeleton -->
-								<div class="skeleton-pulse w-10 h-10 rounded-full bg-gray-200 flex-shrink-0"></div>
+								<div class="skeleton-pulse w-10 h-10 rounded-full bg-pos-line flex-shrink-0"></div>
 								<!-- Content skeleton -->
 								<div class="flex-1 min-w-0">
 									<div class="flex items-center gap-2 mb-2">
-										<div class="skeleton-pulse h-4 w-32 bg-gray-200 rounded"></div>
-										<div class="skeleton-pulse h-5 w-16 bg-gray-200 rounded-full"></div>
+										<div class="skeleton-pulse h-4 w-32 bg-pos-line rounded"></div>
+										<div class="skeleton-pulse h-5 w-16 bg-pos-line rounded-full"></div>
 									</div>
-									<div class="skeleton-pulse h-3 w-24 bg-gray-200 rounded mb-1"></div>
-									<div class="skeleton-pulse h-3 w-20 bg-gray-200 rounded"></div>
+									<div class="skeleton-pulse h-3 w-24 bg-pos-line rounded mb-1"></div>
+									<div class="skeleton-pulse h-3 w-20 bg-pos-line rounded"></div>
 								</div>
 								<!-- Amount skeleton -->
-								<div class="skeleton-pulse h-5 w-16 bg-gray-200 rounded flex-shrink-0"></div>
+								<div class="skeleton-pulse h-5 w-16 bg-pos-line rounded flex-shrink-0"></div>
 							</div>
 						</div>
 					</div>
@@ -137,54 +137,54 @@
 							v-for="invoice in filteredInvoiceList"
 							:key="invoice.name"
 							@click="openReturnModal(invoice)"
-							class="bg-white border border-gray-200 rounded-lg p-3 hover:border-blue-400 hover:bg-blue-50/30 cursor-pointer transition-all"
+							class="bg-pos-card border border-pos-line rounded-lg p-3 hover:border-brand hover:bg-brand-soft/30 cursor-pointer transition-all"
 						>
 							<div class="flex items-start justify-between gap-3">
 								<!-- Invoice Info (Start Side) -->
 								<div class="flex-1 min-w-0">
 									<div class="flex items-center gap-2 flex-wrap">
-										<h4 class="text-sm font-bold text-gray-900">{{ invoice.name }}</h4>
+										<h4 class="text-sm font-bold text-pos-fg">{{ invoice.name }}</h4>
 										<span :class="['px-2 py-0.5 text-xs font-semibold rounded-full whitespace-nowrap', getInvoiceStatusColor(invoice)]">
 											{{ __(invoice.status) }}
 										</span>
 									</div>
-									<p class="text-xs text-gray-600 mt-1 text-start">
+									<p class="text-xs text-pos-muted mt-1 text-start">
 										{{ invoice.customer_name }}
-										<span v-if="invoice.contact_mobile" class="text-gray-400"> • {{ invoice.contact_mobile }}</span>
+										<span v-if="invoice.contact_mobile" class="text-pos-muted/70"> • {{ invoice.contact_mobile }}</span>
 									</p>
-									<p class="text-xs text-gray-500 text-start">{{ formatDate(invoice.posting_date) }}</p>
+									<p class="text-xs text-pos-muted text-start">{{ formatDate(invoice.posting_date) }}</p>
 								</div>
 								<!-- Amount (End Side) -->
 								<div class="text-end flex-shrink-0">
-									<p class="text-sm font-bold text-gray-900">{{ formatCurrency(invoice.grand_total) }}</p>
+									<p class="text-sm font-bold text-pos-fg">{{ formatCurrency(invoice.grand_total) }}</p>
 								</div>
 							</div>
 						</div>
 						<!-- Searching Indicator -->
 						<div v-if="searchInvoiceByNumberResource.loading && filteredInvoiceList.length === 0" class="text-center py-12">
-							<div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
-								<FeatherIcon name="loader" class="w-8 h-8 text-blue-500 animate-spin" />
+							<div class="w-16 h-16 bg-brand-soft rounded-full flex items-center justify-center mx-auto mb-4">
+								<FeatherIcon name="loader" class="w-8 h-8 text-brand-link animate-spin" />
 							</div>
-							<p class="text-sm font-medium text-gray-900 mb-1">{{ __('Searching...') }}</p>
-							<p class="text-xs text-gray-500">{{ __('Looking for invoice in database') }}</p>
+							<p class="text-sm font-medium text-pos-fg mb-1">{{ __('Searching...') }}</p>
+							<p class="text-xs text-pos-muted">{{ __('Looking for invoice in database') }}</p>
 						</div>
 						<!-- Enhanced Empty State -->
 						<div v-else-if="!loadInvoicesResource.loading && filteredInvoiceList.length === 0" class="text-center py-12">
 							<!-- Offline Empty State -->
 							<template v-if="isOffline">
-								<div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-									<FeatherIcon name="wifi-off" class="w-8 h-8 text-amber-500" />
+								<div class="w-16 h-16 bg-warning-soft rounded-full flex items-center justify-center mx-auto mb-4">
+									<FeatherIcon name="wifi-off" class="w-8 h-8 text-warning" />
 								</div>
-								<p class="text-sm font-medium text-gray-900 mb-1 text-center">{{ __('No connection') }}</p>
-								<p class="text-xs text-gray-500 text-center">{{ __('Connect to the internet to load invoices') }}</p>
+								<p class="text-sm font-medium text-pos-fg mb-1 text-center">{{ __('No connection') }}</p>
+								<p class="text-xs text-pos-muted text-center">{{ __('Connect to the internet to load invoices') }}</p>
 							</template>
 							<!-- Online Empty State -->
 							<template v-else>
-								<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-									<FeatherIcon name="file-text" class="w-8 h-8 text-gray-400" />
+								<div class="w-16 h-16 bg-pos-bg rounded-full flex items-center justify-center mx-auto mb-4">
+									<FeatherIcon name="file-text" class="w-8 h-8 text-pos-muted/70" />
 								</div>
-								<p class="text-sm font-medium text-gray-900 mb-1 text-center">{{ __('No invoices found') }}</p>
-								<p class="text-xs text-gray-500 text-center">{{ __('Try a different search term or check the invoice number') }}</p>
+								<p class="text-sm font-medium text-pos-fg mb-1 text-center">{{ __('No invoices found') }}</p>
+								<p class="text-xs text-pos-muted text-center">{{ __('Try a different search term or check the invoice number') }}</p>
 							</template>
 						</div>
 					</div>
@@ -206,13 +206,13 @@
 		<template #body-content>
 			<div class="flex flex-col gap-4">
 				<!-- Invoice Details -->
-				<div v-if="originalInvoice" class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 sm:p-5 border border-blue-100 shadow-sm">
+				<div v-if="originalInvoice" class="bg-gradient-to-r from-brand-soft to-brand-soft rounded-xl p-4 sm:p-5 border border-brand/20 shadow-sm">
 					<!-- Mobile Layout -->
 					<div class="sm:hidden flex flex-col gap-3">
 						<div class="flex items-start gap-2">
-							<FeatherIcon name="file-text" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+							<FeatherIcon name="file-text" class="w-5 h-5 text-brand-link flex-shrink-0 mt-0.5" />
 							<div class="flex-1 min-w-0">
-								<h3 class="text-base font-bold text-gray-900">
+								<h3 class="text-base font-bold text-pos-fg">
 									{{ originalInvoice.name }}
 								</h3>
 								<span :class="['inline-block mt-1 px-2 py-0.5 text-xs font-semibold rounded-full', getInvoiceStatusColor(originalInvoice)]">
@@ -222,17 +222,17 @@
 						</div>
 						<div class="flex flex-col gap-2">
 							<div class="text-start">
-								<p class="text-xs text-gray-500">{{ __('Customer') }}</p>
-								<p class="text-sm font-semibold text-gray-900">{{ originalInvoice.customer_name }}</p>
+								<p class="text-xs text-pos-muted">{{ __('Customer') }}</p>
+								<p class="text-sm font-semibold text-pos-fg">{{ originalInvoice.customer_name }}</p>
 							</div>
 							<div class="flex items-center justify-between">
 								<div class="text-start">
-									<p class="text-xs text-gray-500">{{ __('Date') }}</p>
-									<p class="text-sm font-semibold text-gray-900">{{ formatDate(originalInvoice.posting_date) }}</p>
+									<p class="text-xs text-pos-muted">{{ __('Date') }}</p>
+									<p class="text-sm font-semibold text-pos-fg">{{ formatDate(originalInvoice.posting_date) }}</p>
 								</div>
 								<div class="text-end">
-									<p class="text-xs text-gray-500 mb-1">{{ __('Total') }}</p>
-									<p class="text-xl font-bold text-gray-900">
+									<p class="text-xs text-pos-muted mb-1">{{ __('Total') }}</p>
+									<p class="text-xl font-bold text-pos-fg">
 										{{ formatCurrency(originalInvoice.grand_total) }}
 									</p>
 								</div>
@@ -244,8 +244,8 @@
 					<div class="hidden sm:flex items-start justify-between">
 						<div class="flex-1">
 							<div class="flex items-center gap-2">
-								<FeatherIcon name="file-text" class="w-5 h-5 text-blue-600" />
-								<h3 class="text-base font-bold text-gray-900">
+								<FeatherIcon name="file-text" class="w-5 h-5 text-brand-link" />
+								<h3 class="text-base font-bold text-pos-fg">
 									{{ originalInvoice.name }}
 								</h3>
 								<span :class="['px-2 py-0.5 text-xs font-semibold rounded-full', getInvoiceStatusColor(originalInvoice)]">
@@ -254,18 +254,18 @@
 							</div>
 							<div class="mt-3 grid grid-cols-2 gap-6">
 								<div class="text-start">
-									<p class="text-xs text-gray-500 mb-1">{{ __('Customer') }}</p>
-									<p class="text-sm font-semibold text-gray-900">{{ originalInvoice.customer_name }}</p>
+									<p class="text-xs text-pos-muted mb-1">{{ __('Customer') }}</p>
+									<p class="text-sm font-semibold text-pos-fg">{{ originalInvoice.customer_name }}</p>
 								</div>
 								<div class="text-start">
-									<p class="text-xs text-gray-500 mb-1">{{ __('Date') }}</p>
-									<p class="text-sm font-semibold text-gray-900">{{ formatDate(originalInvoice.posting_date) }}</p>
+									<p class="text-xs text-pos-muted mb-1">{{ __('Date') }}</p>
+									<p class="text-sm font-semibold text-pos-fg">{{ formatDate(originalInvoice.posting_date) }}</p>
 								</div>
 							</div>
 						</div>
 						<div class="text-end ms-4">
-							<p class="text-xs text-gray-500 mb-1">{{ __('Total Amount') }}</p>
-							<p class="text-2xl font-bold text-gray-900">
+							<p class="text-xs text-pos-muted mb-1">{{ __('Total Amount') }}</p>
+							<p class="text-2xl font-bold text-pos-fg">
 								{{ formatCurrency(originalInvoice.grand_total) }}
 							</p>
 						</div>
@@ -275,7 +275,7 @@
 				<!-- Return Items -->
 				<div v-if="originalInvoice">
 								<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-2">
-									<label class="text-sm font-medium text-gray-700 text-start">
+									<label class="text-sm font-medium text-pos-fg text-start">
 										{{ __('Select Items to Return') }}
 									</label>
 									<div class="flex gap-2 self-end sm:self-auto">
@@ -294,9 +294,9 @@
 										v-model="itemSearchFilter"
 										type="text"
 										:placeholder="__('Search items by name or code...')"
-										class="w-full px-4 py-2.5 ps-10 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+										class="w-full px-4 py-2.5 ps-10 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
 									/>
-									<FeatherIcon name="search" class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+									<FeatherIcon name="search" class="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-pos-muted/70" />
 								</div>
 
 								<div class="flex flex-col gap-2 max-h-96 overflow-y-auto pe-2">
@@ -305,10 +305,10 @@
 										:key="index"
 										@click="toggleItemSelection(item)"
 										:class="[
-											'bg-white border rounded-xl p-4 transition-all duration-200 cursor-pointer',
+											'bg-pos-card border rounded-xl p-4 transition-all duration-200 cursor-pointer',
 											item.selected
-												? 'border-blue-400 shadow-md bg-blue-50/30'
-												: 'border-gray-200 hover:border-gray-300 hover:shadow-sm'
+												? 'border-brand shadow-md bg-brand-soft/30'
+												: 'border-pos-line hover:border-pos-muted/30 hover:shadow-sm'
 										]"
 									>
 										<!-- Desktop Layout -->
@@ -318,30 +318,30 @@
 												type="checkbox"
 												v-model="item.selected"
 												@click.stop
-												class="h-5 w-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer"
+												class="h-5 w-5 text-brand-link rounded focus:ring-2 focus:ring-brand cursor-pointer"
 											/>
 
 											<!-- Item Info -->
 											<div class="flex-1 min-w-0 text-start">
-												<h4 class="text-sm font-bold text-gray-900 truncate">
+												<h4 class="text-sm font-bold text-pos-fg truncate">
 													{{ item.item_name }}
 												</h4>
-												<p class="text-xs text-gray-500 mt-0.5">
+												<p class="text-xs text-pos-muted mt-0.5">
 													{{ item.item_code }}
 												</p>
-												<p v-if="item.already_returned > 0" class="text-xs text-amber-600 mt-1">
+												<p v-if="item.already_returned > 0" class="text-xs text-warning mt-1">
 													{{ __('⚠️ {0} already returned', [item.already_returned]) }}
 												</p>
 											</div>
 
 											<!-- Quantity Controls -->
-											<div class="flex items-center gap-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-200" @click.stop>
-												<span class="text-xs font-medium text-gray-600">{{ __('Return Qty:') }}</span>
+											<div class="flex items-center gap-3 bg-pos-bg rounded-lg px-3 py-2 border border-pos-line" @click.stop>
+												<span class="text-xs font-medium text-pos-muted">{{ __('Return Qty:') }}</span>
 												<div class="flex items-center gap-2">
 													<button
 														@click="decrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty <= 1"
-														class="w-6 h-6 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+														class="w-6 h-6 rounded-full bg-pos-card border border-pos-muted/30 flex items-center justify-center text-pos-muted hover:bg-pos-bg disabled:opacity-50 disabled:cursor-not-allowed"
 													>
 														<FeatherIcon name="minus" class="w-3 h-3" />
 													</button>
@@ -350,29 +350,30 @@
 														:max="item.quantity"
 														:disabled="!item.selected"
 														type="number"
-														min="1"
-														step="1"
+														min="0"
+														step="any"
+														inputmode="decimal"
 														@change="normalizeItemQuantity(item)"
 														@blur="normalizeItemQuantity(item)"
-														class="w-14 px-2 py-1 border border-gray-300 rounded-lg text-sm text-center font-semibold focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+														class="w-20 px-2 py-1 border border-pos-muted/30 rounded-lg text-sm text-center font-semibold focus:ring-2 focus:ring-brand focus:border-brand"
 													/>
 													<button
 														@click="incrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty >= item.quantity"
-														class="w-6 h-6 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+														class="w-6 h-6 rounded-full bg-pos-card border border-pos-muted/30 flex items-center justify-center text-pos-muted hover:bg-pos-bg disabled:opacity-50 disabled:cursor-not-allowed"
 													>
 														<FeatherIcon name="plus" class="w-3 h-3" />
 													</button>
 												</div>
-												<span class="text-xs font-semibold text-gray-700">{{ __('of {0}', [item.quantity], "item qty") }}</span>
+												<span class="text-xs font-semibold text-pos-fg">{{ __('of {0}', [item.quantity], "item qty") }}</span>
 											</div>
 
 											<!-- Rate & Amount -->
 											<div class="text-start min-w-[100px]">
-												<p class="text-sm font-bold text-gray-900">
+												<p class="text-sm font-bold text-pos-fg">
 													{{ formatCurrency(item.rate * item.return_qty) }}
 												</p>
-												<p class="text-xs text-gray-500 mt-0.5">@ {{ formatCurrency(item.rate) }}/{{ item.uom }}</p>
+												<p class="text-xs text-pos-muted mt-0.5">@ {{ formatCurrency(item.rate) }}/{{ item.uom }}</p>
 											</div>
 										</div>
 
@@ -384,16 +385,16 @@
 													type="checkbox"
 													v-model="item.selected"
 													@click.stop
-													class="h-5 w-5 mt-1 text-blue-600 rounded-md focus:ring-2 focus:ring-blue-500 cursor-pointer flex-shrink-0"
+													class="h-5 w-5 mt-1 text-brand-link rounded-md focus:ring-2 focus:ring-brand cursor-pointer flex-shrink-0"
 												/>
 												<div class="flex-1 min-w-0 text-start">
-													<h4 class="text-sm font-semibold text-gray-900 leading-tight">
+													<h4 class="text-sm font-semibold text-pos-fg leading-tight">
 														{{ item.item_name }}
 													</h4>
-													<p class="text-xs text-gray-500 mt-1">
+													<p class="text-xs text-pos-muted mt-1">
 														{{ item.item_code }}
 													</p>
-													<p v-if="item.already_returned > 0" class="text-xs text-amber-600 mt-1">
+													<p v-if="item.already_returned > 0" class="text-xs text-warning mt-1">
 														{{ __('⚠️ {0} already returned', [item.already_returned]) }}
 													</p>
 												</div>
@@ -402,14 +403,14 @@
 											<!-- Quantity Controls -->
 											<div class="flex flex-col gap-2" @click.stop>
 												<div class="flex items-center justify-between">
-													<span class="text-xs font-medium text-gray-600 text-start">{{ __('Return Qty:') }}</span>
-													<span class="text-xs text-gray-500 text-end">{{ __('of {0}', [item.quantity], "item qty") }}</span>
+													<span class="text-xs font-medium text-pos-muted text-start">{{ __('Return Qty:') }}</span>
+													<span class="text-xs text-pos-muted text-end">{{ __('of {0}', [item.quantity], "item qty") }}</span>
 												</div>
 												<div class="flex items-center gap-2">
 													<button
 														@click="decrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty <= 1"
-														class="flex-1 h-10 rounded-lg bg-white border-2 border-gray-300 flex items-center justify-center text-gray-700 active:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
+														class="flex-1 h-10 rounded-lg bg-pos-card border-2 border-pos-muted/30 flex items-center justify-center text-pos-fg active:bg-pos-bg disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
 													>
 														−
 													</button>
@@ -418,16 +419,17 @@
 														:max="item.quantity"
 														:disabled="!item.selected"
 														type="number"
-														min="1"
-														step="1"
+														min="0"
+														step="any"
+														inputmode="decimal"
 														@change="normalizeItemQuantity(item)"
 														@blur="normalizeItemQuantity(item)"
-														class="w-16 h-10 px-2 border-2 border-gray-300 rounded-lg text-lg text-center font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+														class="w-20 h-10 px-2 border-2 border-pos-muted/30 rounded-lg text-lg text-center font-bold focus:ring-2 focus:ring-brand focus:border-brand"
 													/>
 													<button
 														@click="incrementReturnQuantity(item)"
 														:disabled="!item.selected || item.return_qty >= item.quantity"
-														class="flex-1 h-10 rounded-lg bg-white border-2 border-gray-300 flex items-center justify-center text-gray-700 active:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
+														class="flex-1 h-10 rounded-lg bg-pos-card border-2 border-pos-muted/30 flex items-center justify-center text-pos-fg active:bg-pos-bg disabled:opacity-30 disabled:cursor-not-allowed font-bold text-xl"
 													>
 														+
 													</button>
@@ -435,19 +437,19 @@
 											</div>
 
 											<!-- Price -->
-											<div class="flex items-center justify-between px-1 pt-2 border-t border-gray-100">
-												<span class="text-xs text-gray-600 text-start">{{ __('Amount:') }}</span>
+											<div class="flex items-center justify-between px-1 pt-2 border-t border-pos-line">
+												<span class="text-xs text-pos-muted text-start">{{ __('Amount:') }}</span>
 												<div class="text-end">
-													<p class="text-base font-bold text-gray-900">
+													<p class="text-base font-bold text-pos-fg">
 														{{ formatCurrency(item.rate * item.return_qty) }}
 													</p>
-													<p class="text-xs text-gray-500">@ {{ formatCurrency(item.rate) }}/{{ item.uom }}</p>
+													<p class="text-xs text-pos-muted">@ {{ formatCurrency(item.rate) }}/{{ item.uom }}</p>
 												</div>
 											</div>
 										</div>
 									</div>
 								</div>
-								<p v-if="returnItems.length === 0" class="text-center py-8 text-gray-500">
+								<p v-if="returnItems.length === 0" class="text-center py-8 text-pos-muted">
 									{{ __('No items available for return') }}
 								</p>
 							</div>
@@ -455,27 +457,27 @@
 							<!-- Payment Methods Selection -->
 							<div v-if="selectedItems.length > 0">
 								<!-- Credit Sale Return Notice -->
-								<div v-if="isOriginalCreditSale" class="bg-amber-50 rounded-xl p-4 border border-amber-200 mb-4 text-start">
-									<h4 class="text-sm font-bold text-amber-900 mb-1">{{ __('Credit Sale Return') }}</h4>
-									<p class="text-xs text-amber-800">
+								<div v-if="isOriginalCreditSale" class="bg-warning-soft rounded-xl p-4 border border-warning/20 mb-4 text-start">
+									<h4 class="text-sm font-bold text-warning mb-1">{{ __('Credit Sale Return') }}</h4>
+									<p class="text-xs text-warning">
 										{{ __('This invoice was paid on account (credit sale). The return will reverse the accounts receivable balance. No cash refund will be processed.') }}
 									</p>
 								</div>
 
 								<!-- Partially Paid Invoice Notice -->
-								<div v-if="isPartiallyPaid && !isOriginalCreditSale" class="bg-blue-50 rounded-xl p-4 border border-blue-200 mb-4 text-start">
-									<h4 class="text-sm font-bold text-blue-900 mb-1">{{ __('Partially Paid Invoice') }}</h4>
-									<p class="text-xs text-blue-800 mb-2">
+								<div v-if="isPartiallyPaid && !isOriginalCreditSale" class="bg-brand-soft rounded-xl p-4 border border-brand/20 mb-4 text-start">
+									<h4 class="text-sm font-bold text-brand-link mb-1">{{ __('Partially Paid Invoice') }}</h4>
+									<p class="text-xs text-brand-link mb-2">
 										{{ __('This invoice was partially paid. The refund will be split proportionally.') }}
 									</p>
 									<div class="flex flex-col gap-1 text-xs">
 										<div class="flex justify-between items-center">
-											<span class="text-blue-700">{{ __('Cash Refund:') }}</span>
-											<span class="font-bold text-blue-900">{{ formatCurrency(maxRefundableAmount) }}</span>
+											<span class="text-brand-link">{{ __('Cash Refund:') }}</span>
+											<span class="font-bold text-brand-link">{{ formatCurrency(maxRefundableAmount) }}</span>
 										</div>
 										<div v-if="creditAdjustmentAmount > 0" class="flex justify-between items-center">
-											<span class="text-blue-700">{{ __('Credit Adjustment:') }}</span>
-											<span class="font-bold text-blue-900">{{ formatCurrency(creditAdjustmentAmount) }}</span>
+											<span class="text-brand-link">{{ __('Credit Adjustment:') }}</span>
+											<span class="font-bold text-brand-link">{{ formatCurrency(creditAdjustmentAmount) }}</span>
 										</div>
 									</div>
 								</div>
@@ -483,7 +485,7 @@
 								<!-- Regular Payment Methods (only for non-credit sales) -->
 								<div v-if="!isOriginalCreditSale">
 								<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-2">
-									<label class="text-sm font-medium text-gray-700 text-start">
+									<label class="text-sm font-medium text-pos-fg text-start">
 										{{ __('Refund Payment Methods') }}
 									</label>
 									<Button size="sm" variant="subtle" @click="addPaymentRow" class="self-end sm:self-auto">
@@ -495,19 +497,19 @@
 									<div
 										v-for="(payment, index) in refundPayments"
 										:key="index"
-										class="bg-white border border-gray-200 rounded-xl p-3 shadow-sm"
+										class="bg-pos-card border border-pos-line rounded-xl p-3 shadow-sm"
 									>
 										<!-- Desktop: Single Row | Mobile: Two Rows -->
 										<div class="flex flex-col sm:flex-row sm:items-center gap-3">
 											<!-- Payment Method -->
 											<div class="flex items-center gap-2 flex-1">
-												<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center text-xl border border-blue-200">
+												<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-brand-soft to-brand-soft flex items-center justify-center text-xl border border-brand/20">
 													{{ payment.mode_of_payment ? getPaymentIcon(payment.mode_of_payment) : '💰' }}
 												</div>
 												<select
 													v-model="payment.mode_of_payment"
 													:style="paymentSelectStyle"
-													class="payment-select flex-1 py-2.5 border border-gray-300 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white appearance-none cursor-pointer hover:border-gray-400 transition-colors ps-3 pe-10"
+													class="payment-select flex-1 py-2.5 border border-pos-muted/30 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-pos-card appearance-none cursor-pointer hover:border-pos-muted/30 transition-colors ps-3 pe-10"
 												>
 													<option value="">{{ __('Select method...') }}</option>
 													<option v-for="method in paymentMethods" :key="method.mode_of_payment" :value="method.mode_of_payment">
@@ -520,7 +522,7 @@
 												<button
 													@click="payment.amount = Math.max(0, (payment.amount || 0) - 1)"
 													type="button"
-													class="flex-shrink-0 w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-xl transition-colors flex items-center justify-center border border-gray-300"
+													class="flex-shrink-0 w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-xl transition-colors flex items-center justify-center border border-pos-muted/30"
 												>−</button>
 												<input
 													:value="payment.amount"
@@ -529,19 +531,19 @@
 													type="text"
 													inputmode="decimal"
 													:placeholder="__('Amount')"
-													class="flex-1 min-w-0 px-3 py-2.5 text-base font-bold text-center border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:border-gray-400 transition-colors"
+													class="flex-1 min-w-0 px-3 py-2.5 text-base font-bold text-center border border-pos-muted/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand hover:border-pos-muted/30 transition-colors"
 												/>
 												<button
 													@click="payment.amount = (payment.amount || 0) + 1"
 													type="button"
-													class="flex-shrink-0 w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-xl transition-colors flex items-center justify-center border border-gray-300"
+													class="flex-shrink-0 w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-xl transition-colors flex items-center justify-center border border-pos-muted/30"
 												>+</button>
 											</div>
 											<!-- Delete Button -->
 											<button
 												v-if="refundPayments.length > 1"
 												@click="removePaymentRow(index)"
-												class="hidden sm:flex flex-shrink-0 w-9 h-9 items-center justify-center text-red-500 hover:text-red-700 hover:bg-red-50 active:bg-red-100 rounded-lg transition-colors"
+												class="hidden sm:flex flex-shrink-0 w-9 h-9 items-center justify-center text-danger hover:text-danger hover:bg-danger-soft active:bg-danger-soft rounded-lg transition-colors"
 												:title="__('Remove')"
 											>
 												<FeatherIcon name="trash-2" class="w-4 h-4" />
@@ -551,7 +553,7 @@
 										<button
 											v-if="refundPayments.length > 1"
 											@click="removePaymentRow(index)"
-											class="sm:hidden mt-2 w-full py-2 text-sm text-red-600 hover:bg-red-50 active:bg-red-100 rounded-lg transition-colors flex items-center justify-center gap-1"
+											class="sm:hidden mt-2 w-full py-2 text-sm text-danger hover:bg-danger-soft active:bg-danger-soft rounded-lg transition-colors flex items-center justify-center gap-1"
 										>
 											<FeatherIcon name="trash-2" class="w-4 h-4" />
 											{{ __('Remove') }}
@@ -560,21 +562,21 @@
 								</div>
 
 								<!-- Payment Summary -->
-								<div class="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+								<div class="mt-3 p-3 bg-pos-bg rounded-lg border border-pos-line">
 									<div class="flex items-center justify-between text-sm">
-										<span class="text-gray-600">{{ isPartiallyPaid ? __('Refundable Amount:') : __('Total Refund:') }}</span>
-										<span class="font-bold text-gray-900">{{ formatCurrency(isPartiallyPaid ? maxRefundableAmount : returnTotal) }}</span>
+										<span class="text-pos-muted">{{ isPartiallyPaid ? __('Refundable Amount:') : __('Total Refund:') }}</span>
+										<span class="font-bold text-pos-fg">{{ formatCurrency(isPartiallyPaid ? maxRefundableAmount : returnTotal) }}</span>
 									</div>
 									<div class="flex items-center justify-between text-sm mt-1">
-										<span class="text-gray-600">{{ __('Payment Total:') }}</span>
+										<span class="text-pos-muted">{{ __('Payment Total:') }}</span>
 										<span :class="[
 											'font-bold',
-											Math.abs(totalPaymentAmount - (isPartiallyPaid ? maxRefundableAmount : returnTotal)) < 0.01 ? 'text-green-600' : 'text-red-600'
+											Math.abs(totalPaymentAmount - (isPartiallyPaid ? maxRefundableAmount : returnTotal)) < 0.01 ? 'text-success' : 'text-danger'
 										]">
 											{{ formatCurrency(totalPaymentAmount) }}
 										</span>
 									</div>
-									<p v-if="Math.abs(totalPaymentAmount - (isPartiallyPaid ? maxRefundableAmount : returnTotal)) >= 0.01" class="mt-2 text-xs text-amber-600 text-start">
+									<p v-if="Math.abs(totalPaymentAmount - (isPartiallyPaid ? maxRefundableAmount : returnTotal)) >= 0.01" class="mt-2 text-xs text-warning text-start">
 										{{ isPartiallyPaid ? __('⚠️ Payment total must equal refundable amount') : __('⚠️ Payment total must equal refund amount') }}
 									</p>
 								</div>
@@ -582,54 +584,63 @@
 							</div>
 
 							<!-- Return Summary -->
-							<div v-if="selectedItems.length > 0" class="bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-4 sm:p-5 border border-red-200 shadow-sm">
+							<div v-if="selectedItems.length > 0" class="bg-gradient-to-br from-danger-soft to-warning-soft rounded-xl p-4 sm:p-5 border border-danger/20 shadow-sm">
 								<div class="flex items-center gap-2 mb-3">
-									<FeatherIcon name="corner-down-left" class="w-5 h-5 text-red-600 flex-shrink-0" />
-									<h3 class="text-sm font-bold text-gray-900">{{ __('Return Summary') }}</h3>
+									<FeatherIcon name="corner-down-left" class="w-5 h-5 text-danger flex-shrink-0" />
+									<h3 class="text-sm font-bold text-pos-fg">{{ __('Return Summary') }}</h3>
 								</div>
 								<div class="flex flex-col gap-2">
 									<div class="flex justify-between items-center">
-										<span class="text-sm text-gray-600">{{ __('Items to Return:') }}</span>
-										<span class="px-2 py-1 bg-white rounded-lg text-sm font-bold text-gray-900 border border-red-200">{{ selectedItems.length }}</span>
+										<span class="text-sm text-pos-muted">{{ __('Items to Return:') }}</span>
+										<span class="px-2 py-1 bg-pos-card rounded-lg text-sm font-bold text-pos-fg border border-danger/20">{{ selectedItems.length }}</span>
+									</div>
+									<!-- Invoice discount given back with this return -->
+									<div v-if="returnDiscountAmount > 0" class="flex justify-between items-center text-sm">
+										<span class="text-pos-muted">{{ __('Items Value:') }}</span>
+										<span class="font-medium text-pos-fg">{{ formatCurrency(returnItemsTotal) }}</span>
+									</div>
+									<div v-if="returnDiscountAmount > 0" class="flex justify-between items-center text-sm">
+										<span class="text-pos-muted">{{ __('Invoice Discount:') }}</span>
+										<span class="font-medium text-pos-fg">-{{ formatCurrency(returnDiscountAmount) }}</span>
 									</div>
 									<!-- Breakdown for partially paid invoices -->
 									<template v-if="showPartialBreakdown">
-										<div class="flex justify-between items-center text-sm pt-2 border-t border-red-200">
-											<span class="text-gray-600">{{ __('Return Value:') }}</span>
-											<span class="font-medium text-gray-700">{{ formatCurrency(returnTotal) }}</span>
+										<div class="flex justify-between items-center text-sm pt-2 border-t border-danger/20">
+											<span class="text-pos-muted">{{ __('Return Value:') }}</span>
+											<span class="font-medium text-pos-fg">{{ formatCurrency(returnTotal) }}</span>
 										</div>
 										<div class="flex justify-between items-center text-sm">
-											<span class="text-gray-600">{{ __('Credit Adjustment:') }}</span>
-											<span class="font-medium text-gray-700">-{{ formatCurrency(creditAdjustmentAmount) }}</span>
+											<span class="text-pos-muted">{{ __('Credit Adjustment:') }}</span>
+											<span class="font-medium text-pos-fg">-{{ formatCurrency(creditAdjustmentAmount) }}</span>
 										</div>
 									</template>
 									<!-- Final refund amount -->
-									<div class="flex justify-between items-center pt-2 border-t border-red-200">
-										<span class="text-sm sm:text-base font-semibold text-gray-700">{{ __(summaryRefundLabel) }}</span>
-										<span class="text-xl sm:text-2xl font-bold text-red-600">{{ formatCurrency(summaryRefundAmount) }}</span>
+									<div class="flex justify-between items-center pt-2 border-t border-danger/20">
+										<span class="text-sm sm:text-base font-semibold text-pos-fg">{{ __(summaryRefundLabel) }}</span>
+										<span class="text-xl sm:text-2xl font-bold text-danger">{{ formatCurrency(summaryRefundAmount) }}</span>
 									</div>
 								</div>
 							</div>
 
 							<!-- Return Reason -->
 							<div v-if="selectedItems.length > 0">
-								<label class="block text-sm font-medium text-gray-700 mb-2 text-start">
-									{{ __('Return Reason') }} <span class="text-gray-400">({{ __('optional') }})</span>
+								<label class="block text-sm font-medium text-pos-fg mb-2 text-start">
+									{{ __('Return Reason') }} <span class="text-pos-muted/70">({{ __('optional') }})</span>
 								</label>
 								<textarea
 									v-model="returnReason"
 									rows="3"
 									:placeholder="__('Enter reason for return (e.g., defective product, wrong item, customer request)...')"
-									class="w-full px-4 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+									class="w-full px-4 py-3 border border-pos-muted/30 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
 								></textarea>
 				</div>
 			</div>
 		</template>
 		<template #actions>
 			<div class="flex flex-col w-full gap-2">
-				<p v-if="submitError" class="text-xs text-red-600">{{ submitError }}</p>
+				<p v-if="submitError" class="text-xs text-danger">{{ submitError }}</p>
 				<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full gap-2 sm:gap-3">
-					<p v-if="selectedItems.length > 0" class="text-xs text-gray-500 flex-shrink-0 order-2 sm:order-1">
+					<p v-if="selectedItems.length > 0" class="text-xs text-pos-muted flex-shrink-0 order-2 sm:order-1">
 						{{ __('{0} item(s) selected', [selectedItems.length]) }}
 					</p>
 					<div class="flex gap-2 w-full sm:w-auto sm:ms-auto flex-shrink-0 order-1 sm:order-2">
@@ -658,11 +669,11 @@
 		:options="{ title: errorDialog.title, size: 'sm' }"
 	>
 		<template #body-content>
-			<div class="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
-				<FeatherIcon name="alert-triangle" class="h-5 w-5 flex-shrink-0 text-red-600" />
+			<div class="flex items-start gap-3 rounded-lg border border-danger/20 bg-danger-soft px-4 py-3">
+				<FeatherIcon name="alert-triangle" class="h-5 w-5 flex-shrink-0 text-danger" />
 				<div>
-					<p class="text-sm font-semibold text-red-700">{{ errorDialog.title }}</p>
-					<p class="mt-1 text-sm text-red-600 whitespace-pre-line">{{ errorDialog.message }}</p>
+					<p class="text-sm font-semibold text-danger">{{ errorDialog.title }}</p>
+					<p class="mt-1 text-sm text-danger whitespace-pre-line">{{ errorDialog.message }}</p>
 				</div>
 			</div>
 		</template>
@@ -681,36 +692,36 @@
 		<template #body-content>
 			<div class="flex flex-col items-center text-center py-4">
 				<!-- Clock/Calendar Icon -->
-				<div class="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mb-4">
-					<FeatherIcon name="clock" class="w-8 h-8 text-orange-600" />
+				<div class="w-16 h-16 rounded-full bg-warning-soft flex items-center justify-center mb-4">
+					<FeatherIcon name="clock" class="w-8 h-8 text-warning" />
 				</div>
 
 				<!-- Invoice Number -->
-				<h3 class="text-lg font-bold text-gray-900 mb-2">{{ returnExpiredDialog.invoiceName }}</h3>
+				<h3 class="text-lg font-bold text-pos-fg mb-2">{{ returnExpiredDialog.invoiceName }}</h3>
 
 				<!-- Main Message -->
-				<p class="text-gray-600 mb-4">
+				<p class="text-pos-muted mb-4">
 					{{ __('This invoice cannot be returned because the return period has expired.') }}
 				</p>
 
 				<!-- Details Box -->
-				<div class="w-full bg-gray-50 rounded-lg p-4 space-y-2">
+				<div class="w-full bg-pos-bg rounded-lg p-4 space-y-2">
 					<div class="flex justify-between text-sm">
-						<span class="text-start text-gray-500">{{ __('Invoice Date') }}</span>
-						<span class="text-end font-medium text-gray-900">{{ returnExpiredDialog.invoiceDate }}</span>
+						<span class="text-start text-pos-muted">{{ __('Invoice Date') }}</span>
+						<span class="text-end font-medium text-pos-fg">{{ returnExpiredDialog.invoiceDate }}</span>
 					</div>
 					<div class="flex justify-between text-sm">
-						<span class="text-start text-gray-500">{{ __('Days Since Purchase') }}</span>
-						<span class="text-end font-medium text-red-600">{{ returnExpiredDialog.daysSince }} {{ __('days') }}</span>
+						<span class="text-start text-pos-muted">{{ __('Days Since Purchase') }}</span>
+						<span class="text-end font-medium text-danger">{{ returnExpiredDialog.daysSince }} {{ __('days') }}</span>
 					</div>
 					<div class="flex justify-between text-sm">
-						<span class="text-start text-gray-500">{{ __('Return Allowed Within') }}</span>
-						<span class="text-end font-medium text-gray-900">{{ returnExpiredDialog.allowedDays }} {{ __('days') }}</span>
+						<span class="text-start text-pos-muted">{{ __('Return Allowed Within') }}</span>
+						<span class="text-end font-medium text-pos-fg">{{ returnExpiredDialog.allowedDays }} {{ __('days') }}</span>
 					</div>
 				</div>
 
 				<!-- Help Text -->
-				<p class="text-xs text-gray-500 mt-4">
+				<p class="text-xs text-pos-muted mt-4">
 					{{ __('Please contact your manager if you need to process this return.') }}
 				</p>
 			</div>
@@ -879,9 +890,9 @@ const fetchInvoiceResource = createResource({
 			// Map server 'qty' to 'quantity' for internal consistency
 			returnItems.value = availableItems.map((item) => ({
 				...item,
-				quantity: item.qty, // Standardize to 'quantity' from server's 'qty'
+				quantity: roundQty(item.qty), // Standardize to 'quantity' from server's 'qty'
 				selected: false,
-				return_qty: item.qty, // This will be the remaining qty after previous returns
+				return_qty: roundQty(item.qty), // This will be the remaining qty after previous returns
 				original_qty: item.original_qty || item.qty, // Track original quantity
 			}))
 			returnItems.value.forEach(normalizeItemQuantity)
@@ -937,6 +948,11 @@ const createReturnResource = createResource({
 			update_outstanding_for_self: 0, // Ensure original invoice outstanding is reduced
 			is_pos: 1,
 			update_stock: 1,
+			// Give back the invoice-level discount proportionally
+			// (ERPNext stores it negative on return invoices)
+			apply_discount_on: originalInvoice.value.apply_discount_on || "Grand Total",
+			additional_discount_percentage: 0,
+			discount_amount: -returnDiscountAmount.value,
 			items: selectedItems.value.map((item) => ({
 				item_code: item.item_code,
 				item_name: item.item_name,
@@ -1056,9 +1072,35 @@ const filteredReturnItems = computed(() => {
 
 const hasOpenShift = computed(() => Boolean(props.posOpeningShift))
 
-const returnTotal = computed(() =>
+// Value of the selected items at their invoice rate (before invoice-level discount)
+const returnItemsTotal = computed(() =>
 	selectedItems.value.reduce((sum, item) => sum + item.return_qty * item.rate, 0)
 )
+
+// Share of the original invoice that is being returned (1 = full return)
+const returnShare = computed(() => {
+	const originalTotal = Math.abs(Number(originalInvoice.value?.total) || 0)
+	if (!originalTotal) return 0
+	return Math.min(1, returnItemsTotal.value / originalTotal)
+})
+
+// Invoice-level (additional) discount that belongs to the returned items.
+// A full return gives back the whole discount; a partial return its share.
+const returnDiscountAmount = computed(() => {
+	const discount = Math.abs(Number(originalInvoice.value?.discount_amount) || 0)
+	if (!discount || !returnShare.value) return 0
+	return Math.round(discount * returnShare.value * 100) / 100
+})
+
+// Refund value = the same share of what the customer actually paid
+// (after discount and taxes), so a full return reverses the invoice exactly
+const returnTotal = computed(() => {
+	const original = originalInvoice.value
+	if (!original || !returnShare.value) return returnItemsTotal.value
+	const paidTotal = Math.abs(Number(original.rounded_total) || Number(original.grand_total) || 0)
+	if (!paidTotal) return returnItemsTotal.value
+	return Math.round(paidTotal * returnShare.value * 100) / 100
+})
 
 const totalPaymentAmount = computed(() =>
 	refundPayments.value.reduce((sum, payment) => sum + (Number(payment.amount) || 0), 0)
@@ -1200,11 +1242,21 @@ function closeErrorDialog() {
 	errorDialog.visible = false
 }
 
+// Round away float noise (e.g. 0.26000000001) while keeping fractional qty
+function roundQty(value) {
+	return Math.round((Number(value) || 0) * 1e6) / 1e6
+}
+
 function normalizeItemQuantity(item) {
-	const maxQuantity = Number(item.quantity) || 0
+	// Quantities can be fractional (weighed items, e.g. 0.26 kg): never force
+	// them up to 1, only clamp to (0, sold quantity]
+	const maxQuantity = roundQty(item.quantity)
 	const currentQuantity = Number(item.return_qty)
-	const validQuantity = Number.isFinite(currentQuantity) ? currentQuantity : 1
-	item.return_qty = Math.max(1, Math.min(validQuantity, maxQuantity || validQuantity))
+	let qty = Number.isFinite(currentQuantity) && currentQuantity > 0
+		? currentQuantity
+		: Math.min(1, maxQuantity)
+	if (maxQuantity > 0) qty = Math.min(qty, maxQuantity)
+	item.return_qty = roundQty(qty)
 }
 
 function validateSelectedItems() {
@@ -1374,13 +1426,13 @@ function handleKeyboardShortcuts(event) {
 
 function incrementReturnQuantity(item) {
 	if (item.return_qty < item.quantity) {
-		item.return_qty++
+		item.return_qty = roundQty(Math.min(Number(item.return_qty) + 1, Number(item.quantity)))
 	}
 }
 
 function decrementReturnQuantity(item) {
 	if (item.return_qty > 1) {
-		item.return_qty--
+		item.return_qty = roundQty(Number(item.return_qty) - 1)
 	}
 }
 
@@ -1540,17 +1592,17 @@ function highlightSearchMatch(text, searchTerm) {
 }
 
 .overflow-y-auto::-webkit-scrollbar-track {
-	background: #f1f1f1;
+	background: rgb(var(--pos-bg));
 	border-radius: 4px;
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb {
-	background: #cbd5e1;
+	background: rgb(var(--pos-line));
 	border-radius: 4px;
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-	background: #94a3b8;
+	background: rgb(var(--pos-muted));
 }
 
 /* Smooth transitions */
@@ -1597,7 +1649,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* Search highlight styling */
 :deep(.search-highlight) {
-	background-color: #fef08a;
+	background-color: rgb(var(--gold-soft));
 	padding: 0 2px;
 	border-radius: 2px;
 	font-weight: 600;

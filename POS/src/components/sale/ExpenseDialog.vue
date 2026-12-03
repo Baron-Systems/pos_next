@@ -8,10 +8,10 @@
 			<div class="flex flex-col gap-5 py-2 min-h-[50vh]">
 				<!-- Payment Method -->
 				<div class="flex flex-col gap-1">
-					<label class="text-base font-medium text-gray-700">{{ __('طريقة الدفع') }}</label>
+					<label class="text-base font-medium text-pos-fg">{{ __('طريقة الدفع') }}</label>
 					<select
 						v-model="modeOfPayment"
-						class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+						class="w-full border border-pos-muted/30 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand bg-pos-card"
 					>
 						<option value="" disabled>{{ __('اختر طريقة الدفع') }}</option>
 						<option v-for="method in paymentMethods" :key="method.mode_of_payment" :value="method.mode_of_payment">
@@ -22,10 +22,10 @@
 
 				<!-- Expense Name -->
 				<div class="flex flex-col gap-1">
-					<label class="text-base font-medium text-gray-700">{{ __('اسم المصروف') }}</label>
+					<label class="text-base font-medium text-pos-fg">{{ __('اسم المصروف') }}</label>
 					<select
 						v-model="selectedExpense"
-						class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+						class="w-full border border-pos-muted/30 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand bg-pos-card"
 					>
 						<option value="" disabled>{{ __('اختر المصروف') }}</option>
 						<option v-for="ex in nameExpenses" :key="ex.name" :value="ex.name">
@@ -36,14 +36,14 @@
 
 				<!-- Amount -->
 				<div class="flex flex-col gap-1">
-					<label class="text-base font-medium text-gray-700">{{ __('المبلغ') }}</label>
+					<label class="text-base font-medium text-pos-fg">{{ __('المبلغ') }}</label>
 					<input
 						v-model.number="amount"
 						ref="amountInput"
 						type="number"
 						min="0.01"
 						step="0.01"
-						class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+						class="w-full border border-pos-muted/30 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand"
 						:placeholder="__('أدخل المبلغ')"
 						@focus="handleAmountFocus"
 						@click="handleAmountClick"
@@ -53,35 +53,35 @@
 
 				<!-- Posting Date -->
 				<div class="flex flex-col gap-1">
-					<label class="text-base font-medium text-gray-700">{{ __('تاريخ القيد') }}</label>
+					<label class="text-base font-medium text-pos-fg">{{ __('تاريخ القيد') }}</label>
 					<input
 						v-model="postingDate"
 						type="date"
-						class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+						class="w-full border border-pos-muted/30 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand"
 					/>
 				</div>
 
 				<!-- Remarks -->
 				<div class="flex flex-col gap-1">
-					<label class="text-base font-medium text-gray-700">{{ __('ملاحظات') }}</label>
+					<label class="text-base font-medium text-pos-fg">{{ __('ملاحظات') }}</label>
 					<input
 						v-model="remarks"
 						type="text"
-						class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+						class="w-full border border-pos-muted/30 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand"
 						:placeholder="__('اختياري')"
 					/>
 				</div>
 
 				<!-- Errors -->
-				<div v-if="errors.length > 0" class="bg-red-50 border border-red-200 rounded-lg p-3">
-					<ul class="text-sm text-red-700 space-y-1">
+				<div v-if="errors.length > 0" class="bg-danger-soft border border-danger/20 rounded-lg p-3">
+					<ul class="text-sm text-danger space-y-1">
 						<li v-for="(error, idx) in errors" :key="idx">• {{ error }}</li>
 					</ul>
 				</div>
 
 				<!-- No expenses message -->
-				<div v-else-if="props.modelValue && !isLoading && nameExpenses.length === 0" class="bg-amber-50 border border-amber-200 rounded-lg p-3">
-					<p class="text-sm text-amber-700">{{ __('لا توجد مصاريف معرفة لهذه الشركة') }}</p>
+				<div v-else-if="props.modelValue && !isLoading && nameExpenses.length === 0" class="bg-warning-soft border border-warning/20 rounded-lg p-3">
+					<p class="text-sm text-warning">{{ __('لا توجد مصاريف معرفة لهذه الشركة') }}</p>
 				</div>
 			</div>
 		</template>

@@ -4,7 +4,7 @@
 	"start_url": ".",
 	"display": "standalone",
 	"background_color": "#ffffff",
-	"theme_color": "#1d4ed8",
+	"theme_color": "#1E2A5A",
 	"description": "Fast, offline-ready point of sale for Frappe.",
 	"icons": [
 		{

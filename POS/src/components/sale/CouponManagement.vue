@@ -2,16 +2,16 @@
 	<!-- Split Layout matching PromotionManagement -->
 	<div class="flex-1 flex overflow-hidden">
 		<!-- LEFT SIDE: Coupon List & Navigation -->
-		<div class="w-80 flex-shrink-0 border-e bg-gray-50 flex flex-col">
+		<div class="w-80 flex-shrink-0 border-e bg-pos-bg flex flex-col">
 			<!-- Search & Filter -->
-			<div class="p-4 bg-white border-b flex flex-col gap-3">
+			<div class="p-4 bg-pos-card border-b flex flex-col gap-3">
 				<FormControl
 					type="text"
 					v-model="searchQuery"
 					:placeholder="__('Search coupons...')"
 				>
 					<template #prefix>
-						<FeatherIcon name="search" class="w-4 h-4 text-gray-500" />
+						<FeatherIcon name="search" class="w-4 h-4 text-pos-muted" />
 					</template>
 				</FormControl>
 
@@ -41,7 +41,7 @@
 			</div>
 
 			<!-- Create New Button -->
-			<div class="p-4 bg-white border-b flex flex-col gap-2">
+			<div class="p-4 bg-pos-card border-b flex flex-col gap-2">
 				<Button
 					v-if="permissions.create"
 					@click="handleCreateNew"
@@ -72,16 +72,16 @@
 				<div v-if="loading && coupons.length === 0" class="flex items-center justify-center py-12">
 					<div class="text-center">
 						<LoadingIndicator class="w-6 h-6 mx-auto mb-2" />
-						<p class="text-sm text-gray-600">{{ __('Loading...') }}</p>
+						<p class="text-sm text-pos-muted">{{ __('Loading...') }}</p>
 					</div>
 				</div>
 
 				<!-- Empty State -->
 				<div v-else-if="filteredCoupons.length === 0" class="text-center py-12 px-4">
-					<div class="text-gray-400 mb-3">
+					<div class="text-pos-muted/70 mb-3">
 						<FeatherIcon name="gift" class="w-12 h-12 mx-auto" />
 					</div>
-					<p class="text-sm text-gray-600">{{ __('No coupons found') }}</p>
+					<p class="text-sm text-pos-muted">{{ __('No coupons found') }}</p>
 				</div>
 
 				<!-- Coupon Items -->
@@ -93,8 +93,8 @@
 						:class="[
 							'w-full text-start p-3 rounded-md transition-all',
 							selectedCoupon?.name === coupon.name
-								? 'bg-blue-50 ring-2 ring-blue-500 ring-inset'
-								: 'hover:bg-gray-100'
+								? 'bg-brand-soft ring-2 ring-brand ring-inset'
+								: 'hover:bg-pos-bg'
 						]"
 					>
 						<div class="flex items-start justify-between mb-2">
@@ -102,7 +102,7 @@
 								<div class="flex items-center gap-2">
 									<p :class="[
 										'text-sm font-medium truncate',
-										selectedCoupon?.name === coupon.name ? 'text-blue-900' : 'text-gray-900'
+										selectedCoupon?.name === coupon.name ? 'text-brand-link' : 'text-pos-fg'
 									]">
 										{{ coupon.coupon_code }}
 									</p>
@@ -115,7 +115,7 @@
 										{{ __('Gift') }}
 									</Badge>
 								</div>
-								<p class="text-xs text-gray-500 mt-0.5 truncate">{{ coupon.coupon_name }}</p>
+								<p class="text-xs text-pos-muted mt-0.5 truncate">{{ coupon.coupon_name }}</p>
 							</div>
 							<Badge
 								variant="subtle"
@@ -126,12 +126,12 @@
 							</Badge>
 						</div>
 						<div class="flex items-center justify-between text-xs">
-							<span class="text-gray-500">
+							<span class="text-pos-muted">
 								{{ coupon.maximum_use 
 									? __('Used: {0}/{1}', [coupon.used, coupon.maximum_use])
 									: __('Used: {0}', [coupon.used]) }}
 							</span>
-							<span class="text-gray-500">
+							<span class="text-pos-muted">
 								{{ coupon.valid_upto ? formatDate(coupon.valid_upto) : __('No expiry') }}
 							</span>
 						</div>
@@ -141,15 +141,15 @@
 		</div>
 
 		<!-- RIGHT SIDE: Work Area -->
-		<div class="flex-1 overflow-y-auto bg-white">
+		<div class="flex-1 overflow-y-auto bg-pos-card">
 			<!-- Empty State: No Selection -->
 			<div v-if="!selectedCoupon && !isCreating" class="flex items-center justify-center h-full">
 				<div class="text-center px-8 max-w-md">
-					<div class="text-gray-300 mb-4">
+					<div class="text-pos-muted/50 mb-4">
 						<FeatherIcon name="gift" class="w-16 h-16 mx-auto" />
 					</div>
-					<h3 class="text-xl font-semibold text-gray-900 mb-2">{{ __('Select a Coupon') }}</h3>
-					<p class="text-sm text-gray-600 mb-6">{{ __('Choose a coupon from the list to view and edit, or create a new one to get started') }}</p>
+					<h3 class="text-xl font-semibold text-pos-fg mb-2">{{ __('Select a Coupon') }}</h3>
+					<p class="text-sm text-pos-muted mb-6">{{ __('Choose a coupon from the list to view and edit, or create a new one to get started') }}</p>
 					<Button
 						v-if="permissions.create"
 						@click="handleCreateNew"
@@ -160,7 +160,7 @@
 						</template>
 						{{ __('Create New Coupon') }}
 					</Button>
-					<p v-else class="text-sm text-amber-600">
+					<p v-else class="text-sm text-warning">
 						{{ __("You don't have permission to create coupons") }}
 					</p>
 				</div>
@@ -173,7 +173,7 @@
 					<div class="flex items-center justify-between mb-6 pb-4 border-b">
 						<div>
 							<div class="flex items-center gap-3">
-								<h3 class="text-xl font-semibold text-gray-900">
+								<h3 class="text-xl font-semibold text-pos-fg">
 									{{ isCreating ? __('Create New Coupon') : __('Coupon Details') }}
 								</h3>
 								<Badge
@@ -185,7 +185,7 @@
 									{{ selectedCoupon.coupon_type }}
 								</Badge>
 							</div>
-							<p class="text-sm text-gray-600 mt-1">
+							<p class="text-sm text-pos-muted mt-1">
 								{{ isCreating ? __('Fill in the details to create a new coupon') : __('View and update coupon information') }}
 							</p>
 						</div>
@@ -212,7 +212,7 @@
 								</template>
 								{{ __('Delete') }}
 							</Button>
-							<div v-if="!isCreating && (permissions.write || permissions.delete)" class="w-px h-6 bg-gray-200"></div>
+							<div v-if="!isCreating && (permissions.write || permissions.delete)" class="w-px h-6 bg-pos-line"></div>
 							<Button
 								@click="handleCancel"
 								variant="ghost"
@@ -239,8 +239,8 @@
 						<Card>
 							<div class="p-5">
 								<div class="flex items-center gap-2 mb-4">
-									<FeatherIcon name="info" class="w-4 h-4 text-blue-600" />
-									<h4 class="text-sm font-semibold text-gray-900">{{ __('Basic Information') }}</h4>
+									<FeatherIcon name="info" class="w-4 h-4 text-brand-link" />
+									<h4 class="text-sm font-semibold text-pos-fg">{{ __('Basic Information') }}</h4>
 								</div>
 								<div class="grid grid-cols-2 gap-4">
 									<div class="col-span-2">
@@ -287,7 +287,7 @@
 									<!-- Customer field for Gift Cards -->
 									<div v-if="form.coupon_type === 'Gift Card'" class="col-span-2">
 										<div v-if="isCreating">
-											<label class="block text-xs font-medium text-gray-500 mb-1.5">{{ __('Customer') }} <span class="text-red-500">*</span></label>
+											<label class="block text-xs font-medium text-pos-muted mb-1.5">{{ __('Customer') }} <span class="text-danger">*</span></label>
 											<AutocompleteSelect
 												v-model="form.customer"
 												:options="customerOptions"
@@ -298,10 +298,10 @@
 											/>
 										</div>
 										<div v-else>
-											<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Customer') }}</label>
-											<div class="px-3 py-2 bg-gray-50 rounded-lg">
-												<p class="text-sm font-medium text-gray-900">{{ couponDetails.customer_name || couponDetails.customer }}</p>
-												<p class="text-xs text-gray-500">{{ couponDetails.customer }}</p>
+											<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Customer') }}</label>
+											<div class="px-3 py-2 bg-pos-bg rounded-lg">
+												<p class="text-sm font-medium text-pos-fg">{{ couponDetails.customer_name || couponDetails.customer }}</p>
+												<p class="text-xs text-pos-muted">{{ couponDetails.customer }}</p>
 											</div>
 										</div>
 									</div>
@@ -317,17 +317,17 @@
 
 									<!-- Company field -->
 									<div>
-										<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Company') }}</label>
-										<div class="px-3 py-2 bg-gray-50 rounded-lg">
-											<p class="text-sm text-gray-900">{{ isCreating ? props.company : couponDetails.company }}</p>
+										<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Company') }}</label>
+										<div class="px-3 py-2 bg-pos-bg rounded-lg">
+											<p class="text-sm text-pos-fg">{{ isCreating ? props.company : couponDetails.company }}</p>
 										</div>
 									</div>
 
 									<!-- Referral Code (view only when editing) -->
 									<div v-if="!isCreating && couponDetails.referral_code">
-										<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Referral Code') }}</label>
-										<div class="px-3 py-2 bg-blue-50 rounded-lg border border-blue-200">
-											<p class="text-sm font-medium text-blue-900">{{ couponDetails.referral_code }}</p>
+										<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Referral Code') }}</label>
+										<div class="px-3 py-2 bg-brand-soft rounded-lg border border-brand/20">
+											<p class="text-sm font-medium text-brand-link">{{ couponDetails.referral_code }}</p>
 										</div>
 									</div>
 								</div>
@@ -338,8 +338,8 @@
 						<Card>
 							<div class="p-5">
 								<div class="flex items-center gap-2 mb-4">
-									<FeatherIcon name="percent" class="w-4 h-4 text-purple-600" />
-									<h4 class="text-sm font-semibold text-gray-900">{{ __('Discount Configuration') }}</h4>
+									<FeatherIcon name="percent" class="w-4 h-4 text-brand-link" />
+									<h4 class="text-sm font-semibold text-pos-fg">{{ __('Discount Configuration') }}</h4>
 								</div>
 								<div class="grid grid-cols-2 gap-4">
 									<FormControl
@@ -401,8 +401,8 @@
 										:min="0"
 									/>
 								</div>
-								<div v-if="!isCreating && couponDetails.discount_type" class="mt-4 p-3 bg-purple-50 rounded-lg">
-									<p class="text-sm text-gray-700">
+								<div v-if="!isCreating && couponDetails.discount_type" class="mt-4 p-3 bg-brand-soft rounded-lg">
+									<p class="text-sm text-pos-fg">
 										<strong>{{ __('Current Discount:') }}</strong>
 										<span v-if="couponDetails.discount_type === 'Percentage'">
 											{{ __('{0}% off {1}', [Number(couponDetails.discount_percentage).toFixed(2), couponDetails.apply_on]) }}
@@ -425,8 +425,8 @@
 						<Card>
 							<div class="p-5">
 								<div class="flex items-center gap-2 mb-4">
-									<FeatherIcon name="calendar" class="w-4 h-4 text-green-600" />
-									<h4 class="text-sm font-semibold text-gray-900">{{ __('Validity & Usage') }}</h4>
+									<FeatherIcon name="calendar" class="w-4 h-4 text-success" />
+									<h4 class="text-sm font-semibold text-pos-fg">{{ __('Validity & Usage') }}</h4>
 								</div>
 								<div class="grid grid-cols-3 gap-4">
 									<FormControl
@@ -447,9 +447,9 @@
 										:placeholder="__('Unlimited')"
 									/>
 									<div v-if="!isCreating">
-										<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Times Used') }}</label>
-										<div class="px-3 py-2 bg-gray-50 rounded-lg">
-											<p class="text-lg font-bold text-gray-900">{{ couponDetails.used || 0 }}</p>
+										<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Times Used') }}</label>
+										<div class="px-3 py-2 bg-pos-bg rounded-lg">
+											<p class="text-lg font-bold text-pos-fg">{{ couponDetails.used || 0 }}</p>
 										</div>
 									</div>
 								</div>
@@ -458,9 +458,9 @@
 										<input
 											type="checkbox"
 											v-model="form.one_use"
-											class="rounded border-gray-300"
+											class="rounded border-pos-muted/30"
 										/>
-										<span class="text-sm text-gray-700">{{ __('Only One Use Per Customer') }}</span>
+										<span class="text-sm text-pos-fg">{{ __('Only One Use Per Customer') }}</span>
 									</label>
 								</div>
 							</div>
@@ -470,31 +470,31 @@
 						<Card v-if="!isCreating">
 							<div class="p-5">
 								<div class="flex items-center gap-2 mb-4">
-									<FeatherIcon name="activity" class="w-4 h-4 text-orange-600" />
-									<h4 class="text-sm font-semibold text-gray-900">{{ __('Coupon Status & Info') }}</h4>
+									<FeatherIcon name="activity" class="w-4 h-4 text-warning" />
+									<h4 class="text-sm font-semibold text-pos-fg">{{ __('Coupon Status & Info') }}</h4>
 								</div>
 								<div class="grid grid-cols-3 gap-4">
 									<div>
-										<label class="block text-xs font-medium text-gray-500 mb-1 text-start">{{ __('Current Status') }}</label>
+										<label class="block text-xs font-medium text-pos-muted mb-1 text-start">{{ __('Current Status') }}</label>
 										<Badge :theme="getStatusTheme(selectedCoupon.status)" variant="subtle" size="md">
 											{{ selectedCoupon.status }}
 										</Badge>
 									</div>
 									<div>
-										<label class="block text-xs font-medium text-gray-500 mb-1 text-start">{{ __('Created On') }}</label>
-										<p class="text-sm text-gray-900">{{ formatDate(couponDetails.creation) }}</p>
+										<label class="block text-xs font-medium text-pos-muted mb-1 text-start">{{ __('Created On') }}</label>
+										<p class="text-sm text-pos-fg">{{ formatDate(couponDetails.creation) }}</p>
 									</div>
 									<div>
-										<label class="block text-xs font-medium text-gray-500 mb-1 text-start">{{ __('Last Modified') }}</label>
-										<p class="text-sm text-gray-900">{{ formatDate(couponDetails.modified) }}</p>
+										<label class="block text-xs font-medium text-pos-muted mb-1 text-start">{{ __('Last Modified') }}</label>
+										<p class="text-sm text-pos-fg">{{ formatDate(couponDetails.modified) }}</p>
 									</div>
 									<div v-if="couponDetails.email_id">
-										<label class="block text-xs font-medium text-gray-500 mb-1 text-start">{{ __('Email') }}</label>
-										<p class="text-sm text-gray-900">{{ couponDetails.email_id }}</p>
+										<label class="block text-xs font-medium text-pos-muted mb-1 text-start">{{ __('Email') }}</label>
+										<p class="text-sm text-pos-fg">{{ couponDetails.email_id }}</p>
 									</div>
 									<div v-if="couponDetails.mobile_no">
-										<label class="block text-xs font-medium text-gray-500 mb-1 text-start">{{ __('Mobile') }}</label>
-										<p class="text-sm text-gray-900">{{ couponDetails.mobile_no }}</p>
+										<label class="block text-xs font-medium text-pos-muted mb-1 text-start">{{ __('Mobile') }}</label>
+										<p class="text-sm text-pos-fg">{{ couponDetails.mobile_no }}</p>
 									</div>
 								</div>
 							</div>
@@ -512,21 +512,21 @@
 			class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[400]"
 			@click.self="showDeleteConfirm = false"
 		>
-			<div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4 p-6">
+			<div class="bg-pos-card rounded-lg shadow-2xl max-w-md w-full mx-4 p-6">
 				<div class="flex items-start gap-4">
 					<div class="flex-shrink-0">
-						<div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-							<FeatherIcon name="alert-triangle" class="w-6 h-6 text-red-600" />
+						<div class="w-12 h-12 rounded-full bg-danger-soft flex items-center justify-center">
+							<FeatherIcon name="alert-triangle" class="w-6 h-6 text-danger" />
 						</div>
 					</div>
 					<div class="flex-1">
-						<h3 class="text-lg font-semibold text-gray-900 mb-2">{{ __('Delete Coupon') }}</h3>
+						<h3 class="text-lg font-semibold text-pos-fg mb-2">{{ __('Delete Coupon') }}</h3>
 							<TranslatedHTML 
 								:tag="'p'"
-								class="text-sm text-gray-600 mb-1"
+								class="text-sm text-pos-muted mb-1"
 								:inner="__('Are you sure you want to delete &lt;strong&gt;&quot;{0}&quot;&lt;strong&gt;?', [selectedCoupon?.coupon_code])"
 							/>
-						<p class="text-sm text-gray-500">
+						<p class="text-sm text-pos-muted">
 							{{ __('This action cannot be undone.') }}
 						</p>
 					</div>

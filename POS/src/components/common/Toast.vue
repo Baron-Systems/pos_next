@@ -8,9 +8,9 @@
 				<div
 					:class="[
 						'rounded-lg shadow-xl p-4 flex items-start gap-3',
-						toastNotification.type === 'success' ? 'bg-green-50 border-s-4 border-green-500' : '',
-						toastNotification.type === 'error' ? 'bg-red-50 border-s-4 border-red-500' : '',
-						toastNotification.type === 'warning' ? 'bg-orange-50 border-s-4 border-orange-500' : ''
+						toastNotification.type === 'success' ? 'bg-success-soft border-s-4 border-success' : '',
+						toastNotification.type === 'error' ? 'bg-danger-soft border-s-4 border-danger' : '',
+						toastNotification.type === 'warning' ? 'bg-warning-soft border-s-4 border-warning' : ''
 					]"
 				>
 					<div class="flex-shrink-0">
@@ -18,9 +18,9 @@
 							:name="toastNotification.type === 'success' ? 'check-circle' : toastNotification.type === 'error' ? 'x-circle' : 'alert-circle'"
 							:class="[
 								'w-5 h-5',
-								toastNotification.type === 'success' ? 'text-green-600' : '',
-								toastNotification.type === 'error' ? 'text-red-600' : '',
-								toastNotification.type === 'warning' ? 'text-orange-600' : ''
+								toastNotification.type === 'success' ? 'text-success' : '',
+								toastNotification.type === 'error' ? 'text-danger' : '',
+								toastNotification.type === 'warning' ? 'text-warning' : ''
 							]"
 						/>
 					</div>
@@ -28,9 +28,9 @@
 						<p
 							:class="[
 								'text-sm font-semibold',
-								toastNotification.type === 'success' ? 'text-green-900' : '',
-								toastNotification.type === 'error' ? 'text-red-900' : '',
-								toastNotification.type === 'warning' ? 'text-orange-900' : ''
+								toastNotification.type === 'success' ? 'text-success' : '',
+								toastNotification.type === 'error' ? 'text-danger' : '',
+								toastNotification.type === 'warning' ? 'text-warning' : ''
 							]"
 						>
 							{{ toastNotification.title }}
@@ -38,9 +38,9 @@
 						<p
 							:class="[
 								'text-sm mt-1',
-								toastNotification.type === 'success' ? 'text-green-700' : '',
-								toastNotification.type === 'error' ? 'text-red-700' : '',
-								toastNotification.type === 'warning' ? 'text-orange-700' : ''
+								toastNotification.type === 'success' ? 'text-success' : '',
+								toastNotification.type === 'error' ? 'text-danger' : '',
+								toastNotification.type === 'warning' ? 'text-warning' : ''
 							]"
 						>
 							{{ toastNotification.message }}
@@ -54,9 +54,9 @@
 							name="x"
 							:class="[
 								'w-4 h-4',
-								toastNotification.type === 'success' ? 'text-green-600 hover:text-green-900' : '',
-								toastNotification.type === 'error' ? 'text-red-600 hover:text-red-900' : '',
-								toastNotification.type === 'warning' ? 'text-orange-600 hover:text-orange-900' : ''
+								toastNotification.type === 'success' ? 'text-success hover:text-success' : '',
+								toastNotification.type === 'error' ? 'text-danger hover:text-danger' : '',
+								toastNotification.type === 'warning' ? 'text-warning hover:text-warning' : ''
 							]"
 						/>
 					</button>

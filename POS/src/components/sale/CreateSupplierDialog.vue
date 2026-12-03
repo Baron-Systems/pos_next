@@ -4,8 +4,8 @@
 			<div class="flex flex-col gap-6 min-h-[400px]">
 				<!-- Supplier Name (Required) -->
 				<div>
-					<label class="block text-start text-sm font-medium text-gray-700 mb-2">
-						{{ __("اسم المورد") }} <span class="text-red-500">*</span>
+					<label class="block text-start text-sm font-medium text-pos-fg mb-2">
+						{{ __("اسم المورد") }} <span class="text-danger">*</span>
 					</label>
 					<Input
 						v-model="customerData.customer_name"
@@ -17,7 +17,7 @@
 
 				<!-- Mobile Number with Country Code Selector -->
 				<div>
-					<label class="block text-start text-sm font-medium text-gray-700 mb-2">
+					<label class="block text-start text-sm font-medium text-pos-fg mb-2">
 						{{ __("رقم الجوال") }}
 					</label>
 					<div class="flex gap-2">
@@ -26,7 +26,7 @@
 							<button
 								type="button"
 								@click="showCountryDropdown = !showCountryDropdown"
-								class="flex items-center gap-1 w-24 ps-2 pe-1 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white hover:bg-gray-50"
+								class="flex items-center gap-1 w-24 ps-2 pe-1 py-2 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-pos-card hover:bg-pos-bg"
 							>
 								<img
 									:src="`https://flagcdn.com/h24/${currentCountryCode}.png`"
@@ -35,7 +35,7 @@
 									@error="handleFlagError"
 								/>
 								<span class="flex-1 text-start">{{ selectedCountryCode || "+20" }}</span>
-								<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="w-4 h-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
 								</svg>
 							</button>
@@ -43,15 +43,15 @@
 							<!-- Country Search Dropdown -->
 							<div
 								v-if="showCountryDropdown"
-								class="absolute start-0 z-50 mt-1 w-80 max-h-80 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden"
+								class="absolute start-0 z-50 mt-1 w-80 max-h-80 bg-pos-card rounded-lg shadow-lg border border-pos-line overflow-hidden"
 							>
-								<div class="sticky top-0 bg-white border-b border-gray-200 p-2">
+								<div class="sticky top-0 bg-pos-card border-b border-pos-line p-2">
 									<input
 										ref="countrySearchRef"
 										v-model="countrySearchQuery"
 										type="text"
 										:placeholder="__('Search country or code...')"
-										class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+										class="w-full px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand"
 										@keydown.escape="showCountryDropdown = false"
 									/>
 								</div>
@@ -61,8 +61,8 @@
 										:key="country.code"
 										type="button"
 										@click="selectCountry(country)"
-										class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-start"
-										:class="{ 'bg-blue-50': selectedCountryCode === country.isd }"
+										class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-pos-bg transition-colors text-start"
+										:class="{ 'bg-brand-soft': selectedCountryCode === country.isd }"
 									>
 										<img
 											:src="`https://flagcdn.com/h24/${country.code.toLowerCase()}.png`"
@@ -70,10 +70,10 @@
 											class="w-6 h-auto rounded-sm shadow-sm"
 											@error="(e) => (e.target.style.display = 'none')"
 										/>
-										<span class="flex-1 text-sm font-medium text-gray-700">{{ country.name }}</span>
-										<span class="text-sm text-gray-500">{{ country.isd }}</span>
+										<span class="flex-1 text-sm font-medium text-pos-fg">{{ country.name }}</span>
+										<span class="text-sm text-pos-muted">{{ country.isd }}</span>
 									</button>
-									<div v-if="filteredCountries.length === 0" class="px-4 py-8 text-center text-sm text-gray-500">
+									<div v-if="filteredCountries.length === 0" class="px-4 py-8 text-center text-sm text-pos-muted">
 										{{ __("No countries found") }}
 									</div>
 								</div>
@@ -85,19 +85,19 @@
 							v-model="phoneNumber"
 							type="tel"
 							:placeholder="__('Enter phone number')"
-							class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-start"
+							class="flex-1 px-3 py-2 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand text-start"
 							@input="updateMobileNumber"
 						/>
 					</div>
 					<!-- Debug info (remove in production) -->
-					<div v-if="showDebugInfo" class="text-xs text-gray-400 mt-1">
+					<div v-if="showDebugInfo" class="text-xs text-pos-muted/70 mt-1">
 						ISD: {{ selectedCountryCode }} | Number: {{ phoneNumber }} | Full: {{ customerData.mobile_no }}
 					</div>
 				</div>
 
 				<!-- Email -->
 				<div>
-					<label class="block text-start text-sm font-medium text-gray-700 mb-2">
+					<label class="block text-start text-sm font-medium text-pos-fg mb-2">
 						{{ __("البريد الإلكتروني") }}
 					</label>
 					<Input v-model="customerData.email_id" type="email" :placeholder="__('Enter email address')" />
@@ -105,12 +105,12 @@
 
 				<!-- Customer Group -->
 				<div>
-					<label class="block text-start text-sm font-medium text-gray-700 mb-2">
+					<label class="block text-start text-sm font-medium text-pos-fg mb-2">
 						{{ __("Supplier Group") }}
 					</label>
 					<select
 						v-model="customerData.customer_group"
-						class="w-full px-8 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+						class="w-full px-8 py-2 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand"
 					>
 						<option value="">{{ __("Select Supplier Group") }}</option>
 						<option v-for="group in customerGroups" :key="group" :value="group">
@@ -121,12 +121,12 @@
 
 				<!-- Territory -->
 				<div>
-					<label class="block text-start text-sm font-medium text-gray-700 mb-2">
+					<label class="block text-start text-sm font-medium text-pos-fg mb-2">
 						{{ __("Territory") }}
 					</label>
 					<select
 						v-model="customerData.territory"
-						class="w-full px-8 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+						class="w-full px-8 py-2 border border-pos-muted/30 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand"
 					>
 						<option value="">{{ __("Select Territory") }}</option>
 						<option v-for="territory in territories" :key="territory" :value="territory">
@@ -140,9 +140,9 @@
 		<template #actions>
 			<div class="flex flex-col gap-2">
 				<!-- Permission Warning -->
-				<div v-if="!hasPermission" class="px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg">
+				<div v-if="!hasPermission" class="px-3 py-2 bg-warning-soft border border-warning/20 rounded-lg">
 					<div class="flex items-start gap-2">
-						<svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+						<svg class="w-5 h-5 text-warning flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
 							<path
 								fill-rule="evenodd"
 								d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
@@ -150,8 +150,8 @@
 							/>
 						</svg>
 						<div class="flex-1">
-							<p class="text-sm font-medium text-amber-900">{{ __("Permission Required") }}</p>
-							<p class="text-xs text-amber-700 mt-0.5">
+							<p class="text-sm font-medium text-warning">{{ __("Permission Required") }}</p>
+							<p class="text-xs text-warning mt-0.5">
 								{{ __("You don't have permission to create suppliers. Contact your administrator.") }}
 							</p>
 						</div>
@@ -175,7 +175,7 @@
 				<!-- Debug Toggle (remove in production) -->
 				<button
 					@click="showDebugInfo = !showDebugInfo"
-					class="text-xs text-gray-400 hover:text-gray-600"
+					class="text-xs text-pos-muted/70 hover:text-pos-muted"
 					type="button"
 				>
 					{{ showDebugInfo ? __('Hide Debug') : __('Show Debug') }}

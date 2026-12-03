@@ -14,13 +14,13 @@
 						<div
 							v-if="!isClearing"
 							key="confirm"
-							class="bg-white rounded-2xl shadow-2xl p-8 max-w-md mx-4 transform"
+							class="bg-pos-card rounded-2xl shadow-2xl p-8 max-w-md mx-4 transform"
 						>
 							<!-- Icon -->
 							<div class="flex justify-center mb-6">
-								<div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
+								<div class="w-20 h-20 bg-danger-soft rounded-full flex items-center justify-center">
 									<svg
-										class="w-10 h-10 text-red-600"
+										class="w-10 h-10 text-danger"
 										fill="none"
 										stroke="currentColor"
 										viewBox="0 0 24 24"
@@ -36,10 +36,10 @@
 							</div>
 
 							<!-- Title & Message -->
-							<h3 class="text-2xl font-bold text-gray-900 text-center mb-3">
+							<h3 class="text-2xl font-bold text-pos-fg text-center mb-3">
 								{{ __('Clear Cache?') }}
 							</h3>
-							<p class="text-gray-600 text-center mb-8 leading-relaxed">
+							<p class="text-pos-muted text-center mb-8 leading-relaxed">
 								{{ __('This will clear all cached items, customers, and stock data. Invoices and drafts will be preserved.') }}
 							</p>
 
@@ -47,13 +47,13 @@
 							<div class="flex gap-3">
 								<button
 									@click="$emit('cancel')"
-									class="flex-1 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition-all active:scale-95"
+									class="flex-1 px-6 py-3 bg-pos-bg hover:bg-pos-line text-pos-fg font-semibold rounded-xl transition-all active:scale-95"
 								>
 									{{ __('Cancel') }}
 								</button>
 								<button
 									@click="handleConfirm"
-									class="flex-1 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl transition-all active:scale-95 shadow-lg shadow-red-500/30"
+									class="flex-1 px-6 py-3 bg-danger hover:bg-danger/90 text-white font-semibold rounded-xl transition-all active:scale-95 shadow-lg shadow-red-500/30"
 								>
 									{{ __('Clear Cache') }}
 								</button>
@@ -64,18 +64,18 @@
 						<div
 							v-else
 							key="clearing"
-							class="bg-white rounded-2xl shadow-2xl p-12 max-w-md mx-4 transform"
+							class="bg-pos-card rounded-2xl shadow-2xl p-12 max-w-md mx-4 transform"
 						>
 							<div class="flex flex-col items-center">
 								<!-- Animated Icon Container -->
 								<div class="relative mb-6">
 									<!-- Outer spinning ring -->
-									<div class="w-24 h-24 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin"></div>
+									<div class="w-24 h-24 rounded-full border-4 border-brand/20 border-t-brand animate-spin"></div>
 
 									<!-- Inner icon -->
 									<div class="absolute inset-0 flex items-center justify-center">
 										<svg
-											class="w-10 h-10 text-blue-600 animate-pulse"
+											class="w-10 h-10 text-brand-link animate-pulse"
 											fill="currentColor"
 											viewBox="0 0 24 24"
 										>
@@ -85,18 +85,18 @@
 								</div>
 
 								<!-- Text -->
-								<h3 class="text-xl font-bold text-gray-900 mb-2">
+								<h3 class="text-xl font-bold text-pos-fg mb-2">
 									{{ __('Clearing Cache...') }}
 								</h3>
-								<p class="text-gray-500 text-center">
+								<p class="text-pos-muted text-center">
 									{{ __('Please wait while we clear your cached data') }}
 								</p>
 
 								<!-- Progress dots animation -->
 								<div class="flex gap-2 mt-6">
-									<div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
-									<div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
-									<div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+									<div class="w-2 h-2 bg-brand rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+									<div class="w-2 h-2 bg-brand rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+									<div class="w-2 h-2 bg-brand rounded-full animate-bounce" style="animation-delay: 300ms"></div>
 								</div>
 							</div>
 						</div>

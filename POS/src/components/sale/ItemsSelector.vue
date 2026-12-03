@@ -1,7 +1,7 @@
 <template>
-	<div class="flex flex-col h-full bg-gray-50">
+	<div class="flex flex-col h-full bg-pos-bg">
 		<!-- Item Groups Filter: searchable dropdown -->
-		<div v-if="!compact" class="px-1.5 sm:px-3 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 bg-white border-b border-gray-200">
+		<div v-if="!compact" class="px-1.5 sm:px-3 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 bg-pos-card border-b border-pos-line">
 			<SelectInput
 				:model-value="selectedItemGroup || ''"
 				:options="itemGroupOptions"
@@ -9,28 +9,28 @@
 				:search-placeholder="__('ابحث عن مجموعة...')"
 				:no-results-text="__('لا توجد نتائج')"
 				:max-displayed="itemGroupOptions.length"
-				select-class="!h-9 !text-sm !bg-white !border-gray-300 hover:!bg-gray-50"
+				select-class="!h-9 !text-sm !bg-pos-card !border-pos-muted/30 hover:!bg-pos-bg"
 				@change="(group) => itemStore.setSelectedItemGroup(group || null)"
 			/>
 		</div>
 
 		<!-- Cache Sync Indicator -->
-		<div v-if="!compact && cacheSyncing" class="px-1.5 sm:px-3 py-1 bg-blue-50 border-b border-blue-200">
-			<div class="flex items-center justify-center gap-2 text-[10px] sm:text-xs text-blue-700">
-				<div class="animate-spin rounded-full h-3 w-3 border-b-2 border-blue-600"></div>
+		<div v-if="!compact && cacheSyncing" class="px-1.5 sm:px-3 py-1 bg-brand-soft border-b border-brand/20">
+			<div class="flex items-center justify-center gap-2 text-[10px] sm:text-xs text-brand-link">
+				<div class="animate-spin rounded-full h-3 w-3 border-b-2 border-brand"></div>
 				<span>{{ __('Syncing catalog in background... {0} items cached', [cacheStats.items]) }}</span>
 			</div>
 		</div>
 
 		<!-- Search Bar: Barcode (auto-clear) + Manual search (no auto-clear) -->
 		<Teleport to="#cart-only-search-target" :disabled="!compact">
-			<div :class="compact ? 'bg-transparent border-0' : 'px-1.5 sm:px-3 py-1.5 sm:py-2 bg-white border-b border-gray-200'">
+			<div :class="compact ? 'bg-transparent border-0' : 'px-1.5 sm:px-3 py-1.5 sm:py-2 bg-pos-card border-b border-pos-line'">
 			<div :class="compact ? 'flex flex-row items-center gap-1 sm:gap-2' : 'flex flex-row-reverse items-center gap-1 sm:gap-2'">
 				<div class="flex flex-1 gap-1 sm:gap-2 min-w-0">
 					<!-- Manual search: for typing, never auto-clears -->
 					<div v-if="!compact" class="relative flex-1 min-w-0">
 						<div class="absolute inset-y-0 start-2 sm:start-3 flex items-center pointer-events-none">
-							<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 							</svg>
 						</div>
@@ -46,7 +46,7 @@
 							@click="handleSearchClick"
 							:class="[
 								'w-full text-[11px] sm:text-sm border rounded-lg px-2 sm:px-3 py-2 ps-7 sm:ps-9 pe-8 focus:outline-none transition-all',
-								'border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+								'border-pos-muted/30 focus:ring-2 focus:ring-brand focus:border-transparent'
 							]"
 							:aria-label="__('Search items')"
 						/>
@@ -54,7 +54,7 @@
 							v-if="searchTerm && searchTerm.trim()"
 							type="button"
 							@click.stop="clearManualSearch"
-							class="absolute inset-y-0 end-1 flex items-center justify-center w-6 h-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors touch-manipulation"
+							class="absolute inset-y-0 end-1 flex items-center justify-center w-6 h-full text-pos-muted/70 hover:text-pos-muted hover:bg-pos-bg rounded transition-colors touch-manipulation"
 							:title="__('Clear search')"
 							:aria-label="__('Clear search')"
 						>
@@ -66,7 +66,7 @@
 					<!-- Barcode input: hidden on mobile, shown on larger screens -->
 					<div class="relative w-28 sm:w-36 flex-shrink-0 hidden sm:block">
 						<div class="absolute inset-y-0 start-2 flex items-center pointer-events-none">
-							<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
 							</svg>
 						</div>
@@ -78,7 +78,7 @@
 							:placeholder="BARCODE_PLACEHOLDER"
 							@keydown="handleBarcodeKeyDown"
 							@blur="handleSearchBlur"
-							class="w-full text-[11px] sm:text-sm border-2 border-green-400 bg-green-50 rounded-lg px-2 py-2 ps-7 pe-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+							class="w-full text-[11px] sm:text-sm border-2 border-success bg-success-soft rounded-lg px-2 py-2 ps-7 pe-2 focus:outline-none focus:ring-2 focus:ring-success focus:border-transparent"
 							:aria-label="__('Barcode scan')"
 						/>
 					</div>
@@ -89,7 +89,7 @@
 						@click="toggleBarcodeScanner"
 						:class="[
 							'p-1 sm:p-1.5 rounded transition-[background-color] duration-75 touch-manipulation',
-							scannerEnabled ? 'bg-green-100 hover:bg-green-200 text-green-700' : 'hover:bg-gray-100 text-gray-600'
+							scannerEnabled ? 'bg-success-soft hover:bg-success/15 text-success' : 'hover:bg-pos-bg text-pos-muted'
 						]"
 						:title="scannerEnabled ? __('Barcode: ON') : __('Barcode: OFF')"
 						:aria-label="scannerEnabled ? __('Disable barcode') : __('Enable barcode')"
@@ -102,7 +102,7 @@
 						@click="toggleAutoAdd"
 						:class="[
 							'p-1 sm:p-1.5 rounded flex items-center gap-0.5 text-[9px] sm:text-xs font-medium px-1 sm:px-2 touch-manipulation',
-							autoAddEnabled ? 'bg-blue-100 hover:bg-blue-200 text-blue-700' : 'hover:bg-gray-100 text-gray-600'
+							autoAddEnabled ? 'bg-brand-soft hover:bg-brand/15 text-brand-link' : 'hover:bg-pos-bg text-pos-muted'
 						]"
 						:title="autoAddEnabled ? __('Auto-Add: ON (manual search)') : __('Auto-Add: OFF')"
 						:aria-label="autoAddEnabled ? __('Disable auto-add') : __('Enable auto-add')"
@@ -113,12 +113,12 @@
 						<span class="hidden xs:inline">{{ __('Auto') }}</span>
 					</button>
 				</div>
-				<div v-if="!compact" class="flex items-center gap-0.5 bg-gray-100 rounded-lg p-0.5 flex-shrink-0">
+				<div v-if="!compact" class="flex items-center gap-0.5 bg-pos-bg rounded-lg p-0.5 flex-shrink-0">
 					<button
 						@click="setViewMode('grid')"
 						:class="[
 							'p-1.5 sm:p-2 rounded transition-[background-color,box-shadow] duration-75 touch-manipulation',
-							viewMode === 'grid' ? 'bg-white shadow-sm' : 'hover:bg-gray-200 active:bg-gray-300'
+							viewMode === 'grid' ? 'bg-pos-card shadow-sm' : 'hover:bg-pos-line active:bg-pos-line'
 						]"
 						:title="__('Grid View')"
 						:aria-label="__('Switch to grid view')"
@@ -131,7 +131,7 @@
 						@click="setViewMode('list')"
 						:class="[
 							'p-1.5 sm:p-2 rounded transition-[background-color,box-shadow] duration-75 touch-manipulation',
-							viewMode === 'list' ? 'bg-white shadow-sm' : 'hover:bg-gray-200 active:bg-gray-300'
+							viewMode === 'list' ? 'bg-pos-card shadow-sm' : 'hover:bg-pos-line active:bg-pos-line'
 						]"
 						:title="__('List View')"
 						:aria-label="__('Switch to list view')"
@@ -150,8 +150,8 @@
 						:class="[
 							'p-1.5 sm:p-2 rounded-lg transition-[background-color,box-shadow] duration-75 touch-manipulation border',
 							sortBy
-								? 'bg-blue-50 border-blue-400 text-blue-700 shadow-sm'
-								: 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50 active:bg-gray-100'
+								? 'bg-brand-soft border-brand text-brand-link shadow-sm'
+								: 'bg-pos-card border-pos-muted/30 text-pos-muted hover:bg-pos-bg active:bg-pos-bg'
 						]"
 						:title="sortBy
 							? (sortOrder === 'asc'
@@ -169,11 +169,11 @@
 					<div
 						v-if="showSortDropdown"
 						@click.stop
-						class="absolute end-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-[9999]"
+						class="absolute end-0 mt-1 w-56 bg-pos-card rounded-lg shadow-xl border border-pos-line z-[9999]"
 						style="box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);"
 					>
 						<div class="py-2">
-							<div class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase border-b border-gray-100">
+							<div class="px-3 py-2 text-xs font-semibold text-pos-muted uppercase border-b border-pos-line">
 								{{ __('Sort Items') }}
 							</div>
 							<div class="py-1">
@@ -182,18 +182,18 @@
 									@click="handleSortToggle(null)"
 									:class="[
 										'w-full px-3 py-2 text-sm transition-colors flex items-center justify-between group',
-										!sortBy ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-50'
+										!sortBy ? 'bg-brand-soft text-brand-link' : 'text-pos-fg hover:bg-pos-bg'
 									]"
 								>
 									<span class="flex items-center gap-2.5">
-										<svg class="w-4 h-4 text-gray-400 group-hover:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-4 h-4 text-pos-muted/70 group-hover:text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 										</svg>
 										<span>{{ __('No Sorting') }}</span>
 									</span>
 								</button>
 
-								<div class="h-px bg-gray-100 my-1"></div>
+								<div class="h-px bg-pos-bg my-1"></div>
 
 								<!-- Sort Options Loop -->
 								<button
@@ -202,11 +202,11 @@
 									@click="handleSortToggle(option.field)"
 									:class="[
 										'w-full px-3 py-2 text-sm transition-colors flex items-center justify-between group',
-										sortBy === option.field ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-50'
+										sortBy === option.field ? 'bg-brand-soft text-brand-link' : 'text-pos-fg hover:bg-pos-bg'
 									]"
 								>
 									<span class="flex items-center gap-2.5">
-										<svg class="w-4 h-4 text-gray-400 group-hover:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-4 h-4 text-pos-muted/70 group-hover:text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="option.icon"/>
 										</svg>
 										<span>{{ option.label }}</span>
@@ -214,7 +214,7 @@
 									<!-- Sort direction icon -->
 									<svg
 										class="w-5 h-5"
-										:class="sortBy === option.field ? 'text-blue-600' : 'text-gray-300'"
+										:class="sortBy === option.field ? 'text-brand-link' : 'text-pos-muted/50'"
 										fill="none"
 										stroke="currentColor"
 										viewBox="0 0 24 24"
@@ -234,8 +234,8 @@
 		<!-- Initial Loading State - Only for first load -->
 		<div v-if="loading && !filteredItems" class="flex-1 flex items-center justify-center p-3">
 			<div class="text-center py-8">
-				<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-				<p class="mt-3 text-xs text-gray-500">{{ __('Loading items...') }}</p>
+				<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto"></div>
+				<p class="mt-3 text-xs text-pos-muted">{{ __('Loading items...') }}</p>
 			</div>
 		</div>
 
@@ -246,7 +246,7 @@
 		>
 			<div class="text-center py-8">
 				<svg
-					class="mx-auto h-8 w-8 text-gray-400"
+					class="mx-auto h-8 w-8 text-pos-muted/70"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"
@@ -258,12 +258,12 @@
 						d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
 					/>
 				</svg>
-				<p v-if="searchTerm || selectedItemGroup" class="mt-2 text-xs font-medium text-gray-700">
+				<p v-if="searchTerm || selectedItemGroup" class="mt-2 text-xs font-medium text-pos-fg">
 					<span v-if="searchTerm && selectedItemGroup">{{ __('No results for {0} in {1}', [searchTerm, selectedItemGroup]) }}</span>
 					<span v-else-if="selectedItemGroup">{{ __('No results in {0}', [selectedItemGroup]) }}</span>
 					<span v-else>{{ __('No results for {0}', [searchTerm]) }}</span>
 				</p>
-				<p v-else class="mt-2 text-xs text-gray-500">{{ __('No items available') }}</p>
+				<p v-else class="mt-2 text-xs text-pos-muted">{{ __('No items available') }}</p>
 			</div>
 		</div>
 
@@ -283,7 +283,7 @@
 						@touchend="getOptimizedClickHandler(item).touchend"
 						@click="getOptimizedClickHandler(item).click"
 						:class="[
-							'group relative bg-white border border-gray-200 rounded-lg p-1.5 sm:p-2.5 touch-manipulation transition-[border-color,box-shadow] duration-100 cursor-pointer hover:border-blue-400 hover:shadow-md',
+							'group relative bg-pos-card border border-pos-line rounded-lg p-1.5 sm:p-2.5 touch-manipulation transition-[border-color,box-shadow] duration-100 cursor-pointer hover:border-brand/50 hover:shadow-md',
 						]"
 					>
 						<!-- Favorite (pin) - small heart, does not add to cart -->
@@ -291,10 +291,10 @@
 							type="button"
 							@click.stop="toggleFavorite(item.item_code)"
 							:class="[
-								'absolute -top-1.5 -start-1.5 sm:-top-2 sm:-start-2 rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center z-20 border-2 border-white shadow-md transition-all touch-manipulation',
+								'absolute -top-1.5 -start-1.5 sm:-top-2 sm:-start-2 rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center z-20 border-2 border-pos-card shadow-md transition-all touch-manipulation',
 								isFavorite(item.item_code)
-									? 'bg-red-500 text-white hover:bg-red-600 active:scale-95'
-									: 'bg-white/90 text-gray-400 hover:text-red-400 hover:bg-white',
+									? 'bg-gold text-gold-fg hover:bg-gold/90 active:scale-95'
+									: 'bg-pos-card/90 text-pos-muted/70 hover:text-gold hover:bg-pos-card',
 							]"
 							:title="isFavorite(item.item_code) ? __('Unpin from favorites') : __('Pin as favorite / frequently used')"
 							:aria-label="isFavorite(item.item_code) ? __('Unpin') : __('Pin as favorite')"
@@ -314,7 +314,7 @@
 							:class="[
 								'absolute -top-1.5 -end-1.5 sm:-top-2 sm:-end-2 rounded-md shadow-lg z-10',
 								'px-2 sm:px-2.5 py-1 sm:py-1 text-[10px] sm:text-xs font-bold',
-								'border-2 border-white cursor-pointer select-none',
+								'border-2 border-pos-card cursor-pointer select-none',
 								'hover:scale-110 hover:shadow-xl transition-all duration-200',
 								getStockStatus((item.actual_qty ?? item.stock_qty ?? 0)).color,
 								getStockStatus((item.actual_qty ?? item.stock_qty ?? 0)).textColor
@@ -325,7 +325,7 @@
 						</div>
 
 						<!-- Item Image -->
-						<div class="relative aspect-square bg-gray-100 rounded-md mb-1.5 sm:mb-2 overflow-hidden">
+						<div class="relative aspect-square bg-pos-bg rounded-md mb-1.5 sm:mb-2 overflow-hidden">
 							<!-- Image with conditional blur on hover -->
 							<div :class="[
 								'w-full h-full transition-all duration-300',
@@ -341,7 +341,7 @@
 								>
 									<template #error>
 										<svg
-											class="h-8 w-8 sm:h-10 sm:w-10 text-gray-300"
+											class="h-8 w-8 sm:h-10 sm:w-10 text-pos-muted/50"
 											fill="none"
 											stroke="currentColor"
 											viewBox="0 0 24 24"
@@ -357,7 +357,7 @@
 								</LazyImage>
 								<div v-else class="w-full h-full flex items-center justify-center">
 									<svg
-										class="h-8 w-8 sm:h-10 sm:w-10 text-gray-300"
+										class="h-8 w-8 sm:h-10 sm:w-10 text-pos-muted/50"
 										fill="none"
 										stroke="currentColor"
 										viewBox="0 0 24 24"
@@ -382,8 +382,8 @@
 								class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 cursor-pointer select-none"
 								:title="__('Check availability in other warehouses')"
 							>
-								<div class="p-2.5 bg-white/80 backdrop-blur-sm rounded-full pointer-events-none">
-									<svg class="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+								<div class="p-2.5 bg-pos-card/80 backdrop-blur-sm rounded-full pointer-events-none">
+									<svg class="w-6 h-6 sm:w-7 sm:h-7 text-brand-link" fill="currentColor" viewBox="0 0 20 20">
 										<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
 									</svg>
 								</div>
@@ -392,12 +392,12 @@
 
 						<!-- Item Details -->
 						<div class="min-w-0">
-							<h3 class="text-[10px] sm:text-xs font-semibold text-gray-900 truncate mb-0.5 leading-tight">
+							<h3 class="text-[10px] sm:text-xs font-semibold text-pos-fg truncate mb-0.5 leading-tight">
 								{{ item.item_name }}
 							</h3>
-							<p class="text-[9px] sm:text-[10px] text-gray-500 leading-tight">
-									<span class="font-semibold text-blue-600">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</span>
-									<span class="text-gray-400">/ {{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</span>
+							<p class="text-[9px] sm:text-[10px] text-pos-muted leading-tight">
+									<span class="font-semibold text-brand-link">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</span>
+									<span class="text-pos-muted/70">/ {{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</span>
 							</p>
 						</div>
 					</div>
@@ -405,18 +405,18 @@
 
 				<!-- Loading More Indicator for Grid View -->
 				<div v-if="loadingMore" class="flex justify-center items-center py-4">
-					<div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
-					<p class="ms-2 text-xs text-gray-500">{{ __('Loading more items...') }}</p>
+					<div class="animate-spin rounded-full h-6 w-6 border-b-2 border-brand"></div>
+					<p class="ms-2 text-xs text-pos-muted">{{ __('Loading more items...') }}</p>
 				</div>
 
 				<!-- End of Results Indicator - Only show when every item is rendered -->
 				<div v-else-if="!hasMore && filteredItems.length > 0 && !searchTerm && allItemsRendered" class="flex justify-center items-center py-3">
-					<p class="text-xs text-gray-400">{{ __('All items loaded') }}</p>
+					<p class="text-xs text-pos-muted/70">{{ __('All items loaded') }}</p>
 				</div>
 
 				<!-- Search Results Count -->
 				<div v-else-if="searchTerm && filteredItems.length > 0" class="flex justify-center items-center py-3">
-					<p class="text-xs text-gray-500">{{ __('{0} items found', [filteredItems.length]) }}</p>
+					<p class="text-xs text-pos-muted">{{ __('{0} items found', [filteredItems.length]) }}</p>
 				</div>
 			</div>
 		</div>
@@ -428,17 +428,17 @@
 				class="flex-1 overflow-x-auto overflow-y-auto"
 				style="min-height: 0;"
 			>
-				<table v-if="paginatedItems.length > 0" class="min-w-full divide-y divide-gray-200">
-					<thead class="bg-gray-50 sticky top-0 z-10">
+				<table v-if="paginatedItems.length > 0" class="min-w-full divide-y divide-pos-line">
+					<thead class="bg-pos-bg sticky top-0 z-10">
 						<tr>
-							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wider bg-gray-50 border-b-2 border-gray-200 sticky top-0 z-10 w-[50px] sm:w-[60px]">{{ __('Image') }}</th>
-							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wider bg-gray-50 border-b-2 border-gray-200 sticky top-0 z-10 max-w-[120px] sm:max-w-[180px] md:max-w-[200px]">{{ __('Name') }}</th>
-							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wider bg-gray-50 border-b-2 border-gray-200 sticky top-0 z-10 w-[70px] sm:w-[100px]">{{ __('Rate') }}</th>
-							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wider bg-gray-50 border-b-2 border-gray-200 sticky top-0 z-10 w-[70px] sm:w-[100px]">{{ __('Qty') }}</th>
-							<th scope="col" class="hidden md:table-cell px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-gray-700 uppercase tracking-wider bg-gray-50 border-b-2 border-gray-200 sticky top-0 z-10 md:w-[80px]">{{ __('UOM') }}</th>
+							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-pos-fg uppercase tracking-wider bg-pos-bg border-b-2 border-pos-line sticky top-0 z-10 w-[50px] sm:w-[60px]">{{ __('Image') }}</th>
+							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-pos-fg uppercase tracking-wider bg-pos-bg border-b-2 border-pos-line sticky top-0 z-10 max-w-[120px] sm:max-w-[180px] md:max-w-[200px]">{{ __('Name') }}</th>
+							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-pos-fg uppercase tracking-wider bg-pos-bg border-b-2 border-pos-line sticky top-0 z-10 w-[70px] sm:w-[100px]">{{ __('Rate') }}</th>
+							<th scope="col" class="px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-pos-fg uppercase tracking-wider bg-pos-bg border-b-2 border-pos-line sticky top-0 z-10 w-[70px] sm:w-[100px]">{{ __('Qty') }}</th>
+							<th scope="col" class="hidden md:table-cell px-2 sm:px-3 py-2 sm:py-2.5 text-start text-[10px] sm:text-xs font-semibold text-pos-fg uppercase tracking-wider bg-pos-bg border-b-2 border-pos-line sticky top-0 z-10 md:w-[80px]">{{ __('UOM') }}</th>
 						</tr>
 					</thead>
-					<tbody class="bg-white divide-y divide-gray-200">
+					<tbody class="bg-pos-card divide-y divide-pos-line">
 						<tr
 							v-for="item in paginatedItems"
 							:key="item.item_code"
@@ -446,10 +446,10 @@
 							@touchmove.passive="getOptimizedClickHandler(item).touchmove"
 							@touchend="getOptimizedClickHandler(item).touchend"
 							@click="getOptimizedClickHandler(item).click"
-							class="group cursor-pointer hover:bg-blue-50 hover:shadow-md transition-[background-color,box-shadow] duration-100 touch-manipulation active:bg-blue-100"
+							class="group cursor-pointer hover:bg-brand-soft hover:shadow-md transition-[background-color,box-shadow] duration-100 touch-manipulation active:bg-brand-soft"
 						>
 							<td class="px-2 sm:px-3 py-2 whitespace-nowrap w-[50px] sm:w-[60px]">
-								<div class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-100 rounded flex items-center justify-center overflow-hidden">
+								<div class="w-8 h-8 sm:w-10 sm:h-10 bg-pos-bg rounded flex items-center justify-center overflow-hidden">
 									<LazyImage
 										v-if="item.image"
 										:src="item.image"
@@ -459,12 +459,12 @@
 										root-margin="100px"
 									>
 										<template #error>
-											<svg class="h-4 w-4 sm:h-5 sm:w-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<svg class="h-4 w-4 sm:h-5 sm:w-5 text-pos-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
 											</svg>
 										</template>
 									</LazyImage>
-									<svg v-else class="h-4 w-4 sm:h-5 sm:w-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<svg v-else class="h-4 w-4 sm:h-5 sm:w-5 text-pos-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
 									</svg>
 								</div>
@@ -477,8 +477,8 @@
 										:class="[
 											'flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all touch-manipulation',
 											isFavorite(item.item_code)
-												? 'text-red-500 hover:text-red-600 bg-red-50'
-												: 'text-gray-400 hover:text-red-400 hover:bg-gray-100',
+												? 'text-danger hover:text-danger bg-danger-soft'
+												: 'text-pos-muted/70 hover:text-danger/80 hover:bg-pos-bg',
 										]"
 										:title="isFavorite(item.item_code) ? __('Unpin from favorites') : __('Pin as favorite')"
 										:aria-label="isFavorite(item.item_code) ? __('Unpin') : __('Pin as favorite')"
@@ -487,13 +487,13 @@
 											<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
 										</svg>
 									</button>
-									<div class="text-xs sm:text-sm font-medium text-gray-900 truncate min-w-0" :title="item.item_name">
+									<div class="text-xs sm:text-sm font-medium text-pos-fg truncate min-w-0" :title="item.item_name">
 										{{ item.item_name }}
 									</div>
 								</div>
 							</td>
 							<td class="px-2 sm:px-3 py-2 whitespace-nowrap w-[70px] sm:w-[100px]">
-								<div class="text-xs sm:text-sm font-semibold text-blue-600">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</div>
+								<div class="text-xs sm:text-sm font-semibold text-brand-link">{{ formatCurrency(item.rate || item.price_list_rate || 0) }}</div>
 							</td>
 							<td class="px-2 sm:px-3 py-2 whitespace-nowrap w-[70px] sm:w-[100px]">
 								<!-- Stock Badge - Tap to select, long press to view warehouse availability -->
@@ -516,36 +516,36 @@
 								</div>
 								<span
 									v-else
-									class="text-xs sm:text-sm text-gray-400 italic"
+									class="text-xs sm:text-sm text-pos-muted/70 italic"
 								>
 									{{ __('N/A') }}
 								</span>
 							</td>
 							<td class="hidden md:table-cell px-2 sm:px-3 py-2 whitespace-nowrap md:w-[80px]">
-								<div class="text-xs sm:text-sm text-gray-500">{{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</div>
+								<div class="text-xs sm:text-sm text-pos-muted">{{ item.uom || item.stock_uom || __('Nos', null, 'UOM') }}</div>
 							</td>
 						</tr>
 						<!-- Loading More Indicator Row -->
 						<tr v-if="loadingMore">
-							<td colspan="6" class="px-2 sm:px-3 py-4 text-center bg-white">
+							<td colspan="6" class="px-2 sm:px-3 py-4 text-center bg-pos-card">
 								<div class="flex justify-center items-center">
-									<div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
-									<p class="ms-2 text-xs text-gray-500">{{ __('Loading more items...') }}</p>
+									<div class="animate-spin rounded-full h-6 w-6 border-b-2 border-brand"></div>
+									<p class="ms-2 text-xs text-pos-muted">{{ __('Loading more items...') }}</p>
 								</div>
 							</td>
 						</tr>
 
 						<!-- End of Results Indicator Row - Only show when every item is rendered -->
 						<tr v-else-if="!hasMore && filteredItems.length > 0 && !searchTerm && allItemsRendered">
-							<td colspan="6" class="px-2 sm:px-3 py-3 text-center bg-white">
-								<p class="text-xs text-gray-400">{{ __('All items loaded') }}</p>
+							<td colspan="6" class="px-2 sm:px-3 py-3 text-center bg-pos-card">
+								<p class="text-xs text-pos-muted/70">{{ __('All items loaded') }}</p>
 							</td>
 						</tr>
 
 						<!-- Search Results Count Row -->
 						<tr v-else-if="searchTerm && filteredItems.length > 0">
-							<td colspan="6" class="px-2 sm:px-3 py-3 text-center bg-white">
-								<p class="text-xs text-gray-500">{{ __('{0} items found', [filteredItems.length]) }}</p>
+							<td colspan="6" class="px-2 sm:px-3 py-3 text-center bg-pos-card">
+								<p class="text-xs text-pos-muted">{{ __('{0} items found', [filteredItems.length]) }}</p>
 							</td>
 						</tr>
 					</tbody>

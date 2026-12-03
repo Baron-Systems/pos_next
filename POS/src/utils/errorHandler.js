@@ -394,13 +394,13 @@ export function formatErrorReport(errorContext, additionalInfo = {}) {
 export function getErrorIconClass(errorType) {
 	switch (errorType) {
 		case "error":
-			return "text-red-600"
+			return "text-danger"
 		case "warning":
-			return "text-orange-600"
+			return "text-warning"
 		case "validation":
-			return "text-yellow-600"
+			return "text-warning"
 		default:
-			return "text-red-600"
+			return "text-danger"
 	}
 }
 

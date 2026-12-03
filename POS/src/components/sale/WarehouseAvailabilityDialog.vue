@@ -1,18 +1,18 @@
 <template>
 	<Dialog v-model="show" :options="{ size: '3xl' }" @after-leave="handleAfterLeave">
 		<template #body-title>
-			<h3 class="text-lg font-semibold text-gray-900">{{ __('الاستعلام عن المخزون وتعديل الاصناف') }}</h3>
+			<h3 class="text-lg font-semibold text-pos-fg">{{ __('الاستعلام عن المخزون وتعديل الاصناف') }}</h3>
 		</template>
 		<template #body-content>
 			<!-- Initial Loading State - shown before any content is ready -->
 			<div v-if="!isReady && loading" class="flex flex-col items-center justify-center py-12">
 				<div class="text-center">
-					<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
-					<p class="mt-4 text-sm text-gray-500">{{ __('جاري تحميل معلومات المخزون...') }}</p>
+					<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand mx-auto"></div>
+					<p class="mt-4 text-sm text-pos-muted">{{ __('جاري تحميل معلومات المخزون...') }}</p>
 				</div>
 				<button
 					@click="closeDialog"
-					class="mt-6 px-4 py-2 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-lg transition-colors"
+					class="mt-6 px-4 py-2 text-sm text-pos-muted hover:text-pos-fg hover:bg-pos-bg rounded-lg transition-colors"
 				>
 					{{ __('إلغاء') }}
 				</button>
@@ -23,20 +23,20 @@
 		<div class="max-h-[60vh] overflow-y-auto pe-1">
 			<!-- Subtitle -->
 			<div class="mb-4 mt-2 text-start">
-				<p class="text-sm text-gray-500">
+				<p class="text-sm text-pos-muted">
 					{{ isSearchMode && !selectedItemCode ? __('ابحث عن الأصناف في المستودعات') : displayItemName }}
 				</p>
 			</div>
 
 			<!-- Search Section (Search Mode) -->
-			<div v-if="isSearchMode" class="py-4 px-4 border-b border-gray-200 bg-gray-50 rounded-lg relative mb-4">
+			<div v-if="isSearchMode" class="py-4 px-4 border-b border-pos-line bg-pos-bg rounded-lg relative mb-4">
 				<div class="relative">
 					<!-- Search Icon / Loading Spinner -->
 					<div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
-						<svg v-if="!searching" class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg v-if="!searching" class="h-5 w-5 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 						</svg>
-						<div v-else class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+						<div v-else class="animate-spin rounded-full h-4 w-4 border-b-2 border-brand"></div>
 					</div>
 					<!-- Search Input -->
 					<input
@@ -44,7 +44,7 @@
 						v-model="searchQuery"
 						type="text"
 						:placeholder="__('اكتب للبحث عن الأصناف...')"
-						class="stock-search-input w-full ps-10 pe-10 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+						class="stock-search-input w-full ps-10 pe-10 py-3 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
 						@input="handleSearchInput"
 						@keydown.enter.prevent="selectFirstResult"
 						@keydown.down.prevent="navigateResults(1)"
@@ -60,14 +60,14 @@
 						class="absolute inset-y-0 end-0 pe-3 flex items-center"
 						:aria-label="__('مسح البحث')"
 					>
-						<svg class="h-5 w-5 text-gray-400 hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="h-5 w-5 text-pos-muted/70 hover:text-pos-muted transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 						</svg>
 					</button>
 				</div>
 
 				<!-- Search Hint -->
-				<div v-if="!searchQuery && !selectedItemCode" class="mt-2 flex items-center justify-start gap-2 text-xs text-gray-500">
+				<div v-if="!searchQuery && !selectedItemCode" class="mt-2 flex items-center justify-start gap-2 text-xs text-pos-muted">
 					<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 					</svg>
@@ -77,7 +77,7 @@
 				<!-- Search Results Dropdown -->
 				<div
 					v-if="showSearchResults && (searchResults.length > 0 || (searchQuery.length >= 1 && !searching))"
-					class="absolute start-4 end-4 z-20 mt-1 bg-white border border-gray-200 rounded-lg shadow-2xl max-h-72 overflow-y-auto"
+					class="absolute start-4 end-4 z-20 mt-1 bg-pos-card border border-pos-line rounded-lg shadow-2xl max-h-72 overflow-y-auto"
 				>
 					<!-- Results List -->
 					<div v-if="searchResults.length > 0">
@@ -88,38 +88,38 @@
 							@click="selectItem(item)"
 							@mouseenter="selectedResultIndex = index"
 							:class="[
-								'w-full text-start px-4 py-3 flex items-center gap-3 border-b border-gray-100 last:border-0 transition-colors',
-								selectedResultIndex === index ? 'bg-blue-50' : 'hover:bg-gray-50'
+								'w-full text-start px-4 py-3 flex items-center gap-3 border-b border-pos-line last:border-0 transition-colors',
+								selectedResultIndex === index ? 'bg-brand-soft' : 'hover:bg-pos-bg'
 							]"
 						>
 							<!-- Item Image -->
-							<div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0">
+							<div class="w-10 h-10 bg-pos-bg rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0">
 								<img
 									v-if="item.image"
 									:src="item.image"
 									:alt="item.item_name"
 									class="w-full h-full object-cover"
 								/>
-								<svg v-else class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg v-else class="w-5 h-5 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 								</svg>
 							</div>
 							<div class="flex-1 min-w-0 text-start">
 								<!-- Item Name with Highlighting -->
-								<p class="text-sm font-medium text-gray-900 truncate" v-html="highlightMatch(item.item_name, searchQuery)"></p>
+								<p class="text-sm font-medium text-pos-fg truncate" v-html="highlightMatch(item.item_name, searchQuery)"></p>
 								<!-- Item Code with Highlighting -->
-								<p class="text-xs text-gray-500 truncate" v-html="highlightMatch(item.item_code, searchQuery)"></p>
+								<p class="text-xs text-pos-muted truncate" v-html="highlightMatch(item.item_code, searchQuery)"></p>
 							</div>
 							<div class="text-end flex-shrink-0 flex flex-col items-end gap-1">
 								<!-- Stock Badge -->
 								<span :class="[
 									'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium',
-									(item.actual_qty || 0) > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+									(item.actual_qty || 0) > 0 ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger'
 								]">
 									{{ Math.floor(item.actual_qty || 0) }} {{ item.stock_uom || __('قطعة') }}
 								</span>
 								<!-- Price if available -->
-								<span v-if="item.rate" class="text-xs text-gray-500">
+								<span v-if="item.rate" class="text-xs text-pos-muted">
 									{{ formatPrice(item.rate) }}
 								</span>
 							</div>
@@ -128,39 +128,39 @@
 
 					<!-- No Results -->
 					<div v-else-if="searchQuery.length >= 1 && !searching" class="px-4 py-6 text-center">
-						<svg class="mx-auto h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-10 w-10 text-pos-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 						</svg>
-						<p class="mt-2 text-sm text-gray-500">{{ __('لا توجد أصناف مطابقة لـ "{0}"', [searchQuery]) }}</p>
-						<p class="mt-1 text-xs text-gray-400">{{ __('جرب كلمة بحث أخرى') }}</p>
+						<p class="mt-2 text-sm text-pos-muted">{{ __('لا توجد أصناف مطابقة لـ "{0}"', [searchQuery]) }}</p>
+						<p class="mt-1 text-xs text-pos-muted/70">{{ __('جرب كلمة بحث أخرى') }}</p>
 					</div>
 				</div>
 			</div>
 
 			<!-- Selected Item Header (Search Mode with item selected) -->
-			<div v-if="isSearchMode && selectedItemCode" class="py-2 px-3 bg-blue-50 border border-blue-200 rounded-lg mb-4">
+			<div v-if="isSearchMode && selectedItemCode" class="py-2 px-3 bg-brand-soft border border-brand/20 rounded-lg mb-4">
 				<div class="flex items-center gap-2">
 					<!-- Item Image -->
-					<div class="w-8 h-8 bg-white rounded flex items-center justify-center overflow-hidden border border-blue-200 flex-shrink-0">
+					<div class="w-8 h-8 bg-pos-card rounded flex items-center justify-center overflow-hidden border border-brand/20 flex-shrink-0">
 						<img
 							v-if="selectedItemImage"
 							:src="selectedItemImage"
 							:alt="displayItemName"
 							class="w-full h-full object-cover"
 						/>
-						<svg v-else class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg v-else class="w-4 h-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 						</svg>
 					</div>
 					<!-- Item Info -->
 					<div class="flex-1 min-w-0 text-start">
-						<p class="text-sm font-medium text-gray-900 truncate">{{ displayItemName }}</p>
-						<p class="text-xs text-gray-500 truncate">{{ selectedItemCode }}</p>
+						<p class="text-sm font-medium text-pos-fg truncate">{{ displayItemName }}</p>
+						<p class="text-xs text-pos-muted truncate">{{ selectedItemCode }}</p>
 					</div>
 					<!-- Clear Button -->
 					<button
 						@click="clearSelectedItem"
-						class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-blue-100 rounded transition-colors flex-shrink-0"
+						class="p-1.5 text-pos-muted/70 hover:text-pos-muted hover:bg-brand-soft rounded transition-colors flex-shrink-0"
 						:title="__('بحث مرة أخرى')"
 					>
 						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -171,20 +171,20 @@
 			</div>
 
 			<!-- Variant Selection Section -->
-			<div v-if="showVariantSelection" class="mb-4 border border-gray-200 rounded-lg bg-gray-50">
+			<div v-if="showVariantSelection" class="mb-4 border border-pos-line rounded-lg bg-pos-bg">
 				<div class="p-4">
 					<div class="flex items-center justify-between mb-3">
-						<h4 class="text-sm font-semibold text-gray-900">{{ __('اختر المتغيرات') }}</h4>
+						<h4 class="text-sm font-semibold text-pos-fg">{{ __('اختر المتغيرات') }}</h4>
 						<div class="flex gap-2">
 							<button
 								@click="selectAllVariants"
-								class="text-xs px-2 py-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded transition-colors"
+								class="text-xs px-2 py-1 text-brand-link hover:text-brand-link hover:bg-brand-soft rounded transition-colors"
 							>
 								{{ __('تحديد الكل') }}
 							</button>
 							<button
 								@click="deselectAllVariants"
-								class="text-xs px-2 py-1 text-gray-600 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+								class="text-xs px-2 py-1 text-pos-muted hover:text-pos-fg hover:bg-pos-bg rounded transition-colors"
 							>
 								{{ __('إلغاء تحديد الكل') }}
 							</button>
@@ -194,8 +194,8 @@
 					<!-- Loading Variants -->
 					<div v-if="loadingVariants" class="flex items-center justify-center py-8">
 						<div class="text-center">
-							<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-							<p class="mt-2 text-xs text-gray-500">{{ __('جاري تحميل المتغيرات...') }}</p>
+							<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto"></div>
+							<p class="mt-2 text-xs text-pos-muted">{{ __('جاري تحميل المتغيرات...') }}</p>
 						</div>
 					</div>
 
@@ -208,8 +208,8 @@
 							:class="[
 								'w-full text-start p-3 rounded-lg border transition-all',
 								isVariantSelected(variant)
-									? 'bg-blue-50 border-blue-300 shadow-sm'
-									: 'bg-white border-gray-200 hover:border-blue-200 hover:bg-gray-50'
+									? 'bg-brand-soft border-brand/40 shadow-sm'
+									: 'bg-pos-card border-pos-line hover:border-brand/20 hover:bg-pos-bg'
 							]"
 						>
 							<div class="flex items-center gap-3">
@@ -218,8 +218,8 @@
 									<div :class="[
 										'w-5 h-5 rounded border-2 flex items-center justify-center transition-colors',
 										isVariantSelected(variant)
-											? 'bg-blue-600 border-blue-600'
-											: 'bg-white border-gray-300'
+											? 'bg-brand border-brand'
+											: 'bg-pos-card border-pos-muted/30'
 									]">
 										<svg v-if="isVariantSelected(variant)" class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
@@ -228,28 +228,28 @@
 								</div>
 								
 								<!-- Variant Image -->
-								<div class="w-10 h-10 bg-gray-100 rounded flex items-center justify-center overflow-hidden flex-shrink-0">
+								<div class="w-10 h-10 bg-pos-bg rounded flex items-center justify-center overflow-hidden flex-shrink-0">
 									<img
 										v-if="variant.image"
 										:src="variant.image"
 										:alt="variant.item_name"
 										class="w-full h-full object-cover"
 									/>
-									<svg v-else class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<svg v-else class="w-5 h-5 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 									</svg>
 								</div>
 
 								<!-- Variant Info -->
 								<div class="flex-1 min-w-0">
-									<p class="text-sm font-medium text-gray-900 truncate">{{ variant.item_name }}</p>
-									<p class="text-xs text-gray-500 truncate">{{ variant.item_code }}</p>
+									<p class="text-sm font-medium text-pos-fg truncate">{{ variant.item_name }}</p>
+									<p class="text-xs text-pos-muted truncate">{{ variant.item_code }}</p>
 									<!-- Attributes -->
 									<div v-if="variant.attributes && Object.keys(variant.attributes).length > 0" class="mt-1 flex flex-wrap gap-1">
 										<span
 											v-for="(value, key) in variant.attributes"
 											:key="key"
-											class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-700"
+											class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-pos-bg text-pos-fg"
 										>
 											{{ key }}: {{ value }}
 										</span>
@@ -261,19 +261,19 @@
 
 					<!-- No Variants -->
 					<div v-else class="text-center py-6">
-						<p class="text-sm text-gray-500">{{ __('لا توجد متغيرات') }}</p>
+						<p class="text-sm text-pos-muted">{{ __('لا توجد متغيرات') }}</p>
 					</div>
 
 					<!-- Confirm Button -->
-					<div v-if="variants.length > 0" class="mt-4 pt-4 border-t border-gray-200">
+					<div v-if="variants.length > 0" class="mt-4 pt-4 border-t border-pos-line">
 						<button
 							@click="confirmVariantSelection"
 							:disabled="selectedVariants.length === 0"
 							:class="[
 								'w-full px-4 py-2 rounded-lg font-medium transition-colors',
 								selectedVariants.length > 0
-									? 'bg-blue-600 text-white hover:bg-blue-700'
-									: 'bg-gray-300 text-gray-500 cursor-not-allowed'
+									? 'bg-brand text-white hover:bg-brand-hover'
+									: 'bg-pos-line text-pos-muted cursor-not-allowed'
 							]"
 						>
 							{{ __('فحص التوفر في جميع المستودعات') }} ({{ selectedVariants.length }} {{ __('محدد') }})
@@ -287,21 +287,21 @@
 				<!-- Loading State (only show if not in variant selection) -->
 				<div v-if="loading && !showVariantSelection" class="flex items-center justify-center py-12">
 					<div class="text-center">
-						<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
-						<p class="mt-4 text-sm text-gray-500">{{ __('جاري فحص توفر المخزون...') }}</p>
+						<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand mx-auto"></div>
+						<p class="mt-4 text-sm text-pos-muted">{{ __('جاري فحص توفر المخزون...') }}</p>
 					</div>
 				</div>
 
 				<!-- Error State (only show if not in variant selection) -->
 				<div v-else-if="error && !showVariantSelection" class="flex items-center justify-center py-12">
 					<div class="text-center">
-						<svg class="mx-auto h-12 w-12 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-12 w-12 text-danger/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 						</svg>
-						<p class="mt-4 text-sm text-gray-700">{{ error }}</p>
+						<p class="mt-4 text-sm text-pos-fg">{{ error }}</p>
 						<button
 							@click="loadAvailability"
-							class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+							class="mt-4 px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand-hover transition-colors"
 						>
 							{{ __('إعادة المحاولة') }}
 						</button>
@@ -311,22 +311,22 @@
 				<!-- Prompt to Search (Search Mode, No Item Selected) -->
 				<div v-else-if="isSearchMode && !selectedItemCode && !showVariantSelection" class="flex items-center justify-center py-12">
 					<div class="text-center">
-						<svg class="mx-auto h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-16 w-16 text-pos-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 						</svg>
-						<p class="mt-4 text-base font-medium text-gray-700">{{ __('ابحث عن صنف') }}</p>
-						<p class="mt-2 text-sm text-gray-500">{{ __('ابدأ بالكتابة لرؤية الاقتراحات') }}</p>
-						<div class="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-gray-400">
+						<p class="mt-4 text-base font-medium text-pos-fg">{{ __('ابحث عن صنف') }}</p>
+						<p class="mt-2 text-sm text-pos-muted">{{ __('ابدأ بالكتابة لرؤية الاقتراحات') }}</p>
+						<div class="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-pos-muted/70">
 							<span class="flex items-center gap-1">
-								<kbd class="px-1.5 py-0.5 bg-gray-100 rounded text-gray-600 font-mono">↑↓</kbd>
+								<kbd class="px-1.5 py-0.5 bg-pos-bg rounded text-pos-muted font-mono">↑↓</kbd>
 								<span>{{ __('تنقل') }}</span>
 							</span>
 							<span class="flex items-center gap-1">
-								<kbd class="px-1.5 py-0.5 bg-gray-100 rounded text-gray-600 font-mono">Enter</kbd>
+								<kbd class="px-1.5 py-0.5 bg-pos-bg rounded text-pos-muted font-mono">Enter</kbd>
 								<span>{{ __('تحديد') }}</span>
 							</span>
 							<span class="flex items-center gap-1">
-								<kbd class="px-1.5 py-0.5 bg-gray-100 rounded text-gray-600 font-mono">Esc</kbd>
+								<kbd class="px-1.5 py-0.5 bg-pos-bg rounded text-pos-muted font-mono">Esc</kbd>
 								<span>{{ __('مسح') }}</span>
 							</span>
 						</div>
@@ -341,15 +341,15 @@
 						<div
 							v-for="(warehouseGroup, warehouseName) in groupedWarehouses"
 							:key="warehouseName"
-							class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-blue-300 transition-colors"
+							class="bg-pos-bg rounded-lg p-4 border border-pos-line hover:border-brand/40 transition-colors"
 						>
-							<div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-gray-200">
+							<div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-pos-line">
 								<div class="flex-1 min-w-0 text-start">
-									<h3 class="font-medium text-gray-900 truncate">{{ warehouseGroup[0].warehouse_name }}</h3>
-									<p class="text-sm text-gray-500 mt-0.5 truncate">{{ warehouseGroup[0].company }}</p>
+									<h3 class="font-medium text-pos-fg truncate">{{ warehouseGroup[0].warehouse_name }}</h3>
+									<p class="text-sm text-pos-muted mt-0.5 truncate">{{ warehouseGroup[0].company }}</p>
 								</div>
 								<div class="text-end flex-shrink-0">
-									<div class="text-xs text-gray-500">
+									<div class="text-xs text-pos-muted">
 										{{ warehouseGroup.length }} {{ warehouseGroup.length === 1 ? __('متغير') : __('متغيرات') }}
 									</div>
 								</div>
@@ -359,34 +359,34 @@
 								<div
 									v-for="warehouse in warehouseGroup"
 									:key="`${warehouse.warehouse}-${warehouse.item_code}`"
-									class="bg-white rounded p-3 border border-gray-100"
+									class="bg-pos-card rounded p-3 border border-pos-line"
 								>
 									<div class="flex items-center justify-between gap-4">
 										<div class="flex-1 min-w-0 text-start">
-											<p class="text-sm font-medium text-gray-900 truncate">
+											<p class="text-sm font-medium text-pos-fg truncate">
 												{{ getVariantName(warehouse.item_code) }}
 											</p>
-											<p class="text-xs text-gray-500 truncate">{{ warehouse.item_code }}</p>
+											<p class="text-xs text-pos-muted truncate">{{ warehouse.item_code }}</p>
 										</div>
 										<div class="text-end flex-shrink-0">
 											<div :class="[
 												'text-base font-bold',
-												warehouse.available_qty > 0 ? 'text-green-600' : 'text-red-500'
+												warehouse.available_qty > 0 ? 'text-success' : 'text-danger'
 											]">
 												{{ Math.floor(warehouse.available_qty) }} {{ getVariantUom(warehouse.item_code) }}
 											</div>
-											<div class="text-xs text-gray-500 mt-0.5">
-												<span v-if="warehouse.reserved_qty > 0" class="text-orange-600">
+											<div class="text-xs text-pos-muted mt-0.5">
+												<span v-if="warehouse.reserved_qty > 0" class="text-warning">
 													{{ __( '{0} محجوز', [Math.floor(warehouse.reserved_qty)]) }}
 												</span>
-												<span v-if="warehouse.rate" class="text-gray-500">{{ formatPrice(warehouse.rate) }}</span>
+												<span v-if="warehouse.rate" class="text-pos-muted">{{ formatPrice(warehouse.rate) }}</span>
 												<span v-else>{{ __('متوفر') }}</span>
 											</div>
 										</div>
 									</div>
 									<!-- Actual vs Available -->
-									<div v-if="warehouse.actual_qty !== warehouse.available_qty" class="mt-2 pt-2 border-t border-gray-100">
-										<div class="flex items-center justify-between text-xs text-gray-600">
+									<div v-if="warehouse.actual_qty !== warehouse.available_qty" class="mt-2 pt-2 border-t border-pos-line">
+										<div class="flex items-center justify-between text-xs text-pos-muted">
 											<span class="text-start">{{ __('المخزون الفعلي') }}</span>
 											<span class="font-medium text-end">{{ Math.floor(warehouse.actual_qty) }} {{ getVariantUom(warehouse.item_code) }}</span>
 										</div>
@@ -400,26 +400,26 @@
 						<div
 							v-for="warehouse in warehouses"
 							:key="warehouse.warehouse"
-							class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-blue-300 transition-colors"
+							class="bg-pos-bg rounded-lg p-4 border border-pos-line hover:border-brand/40 transition-colors"
 						>
 							<div class="flex items-center justify-between gap-4">
 								<div class="flex-1 min-w-0 text-start">
-									<h3 class="font-medium text-gray-900 truncate">{{ warehouse.warehouse_name }}</h3>
-									<p class="text-sm text-gray-500 mt-0.5 truncate">{{ warehouse.company }}</p>
+									<h3 class="font-medium text-pos-fg truncate">{{ warehouse.warehouse_name }}</h3>
+									<p class="text-sm text-pos-muted mt-0.5 truncate">{{ warehouse.company }}</p>
 									<!-- Show variant name if single variant selected -->
-									<p v-if="warehouse.item_code && selectedVariants.length === 1" class="text-xs text-blue-600 mt-1">
+									<p v-if="warehouse.item_code && selectedVariants.length === 1" class="text-xs text-brand-link mt-1">
 										{{ getVariantName(warehouse.item_code) }}
 									</p>
 								</div>
 								<div class="text-end flex-shrink-0">
 									<div :class="[
 										'text-lg font-bold',
-										warehouse.available_qty > 0 ? 'text-green-600' : 'text-red-500'
+										warehouse.available_qty > 0 ? 'text-success' : 'text-danger'
 									]">
 										{{ Math.floor(warehouse.available_qty) }} {{ warehouse.item_code ? getVariantUom(warehouse.item_code) : displayUom }}
 									</div>
-									<div class="text-xs text-gray-500 mt-0.5">
-										<span v-if="warehouse.reserved_qty > 0" class="text-orange-600">
+									<div class="text-xs text-pos-muted mt-0.5">
+										<span v-if="warehouse.reserved_qty > 0" class="text-warning">
 											{{ __( '{0} محجوز', [Math.floor(warehouse.reserved_qty)]) }}
 										</span>
 										<span v-else>{{ __('متوفر') }}</span>
@@ -427,8 +427,8 @@
 								</div>
 							</div>
 							<!-- Actual vs Available -->
-							<div v-if="warehouse.actual_qty !== warehouse.available_qty" class="mt-2 pt-2 border-t border-gray-200">
-								<div class="flex items-center justify-between text-xs text-gray-600">
+							<div v-if="warehouse.actual_qty !== warehouse.available_qty" class="mt-2 pt-2 border-t border-pos-line">
+								<div class="flex items-center justify-between text-xs text-pos-muted">
 									<span class="text-start">{{ __('المخزون الفعلي') }}</span>
 									<span class="font-medium text-end">{{ Math.floor(warehouse.actual_qty) }} {{ warehouse.item_code ? getVariantUom(warehouse.item_code) : displayUom }}</span>
 								</div>
@@ -440,24 +440,24 @@
 				<!-- No Stock State (only show if not in variant selection) -->
 				<div v-else-if="(selectedItemCode || itemCode) && !showVariantSelection" class="flex items-center justify-center py-12">
 					<div class="text-center">
-						<svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg class="mx-auto h-12 w-12 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 						</svg>
-						<p class="mt-4 text-sm text-gray-700 font-medium">{{ __('لا يوجد مخزون متوفر') }}</p>
-						<p class="mt-1 text-sm text-gray-500">{{ __('هذا الصنف غير متوفر في جميع المستودعات') }}</p>
+						<p class="mt-4 text-sm text-pos-fg font-medium">{{ __('لا يوجد مخزون متوفر') }}</p>
+						<p class="mt-1 text-sm text-pos-muted">{{ __('هذا الصنف غير متوفر في جميع المستودعات') }}</p>
 					</div>
 				</div>
 
 				<!-- Barcode Management -->
-				<div v-if="barcodeItem && isReady && !loading && !showVariantSelection" class="mt-6 pt-6 border-t border-gray-200">
+				<div v-if="barcodeItem && isReady && !loading && !showVariantSelection" class="mt-6 pt-6 border-t border-pos-line">
 					<div class="flex items-center justify-between mb-3">
-						<h4 class="text-sm font-semibold text-gray-900">{{ __('الباركودات') }}</h4>
-						<span class="text-xs text-gray-500 truncate max-w-[200px] text-end">{{ barcodeItem.item_name || barcodeItem.item_code }}</span>
+						<h4 class="text-sm font-semibold text-pos-fg">{{ __('الباركودات') }}</h4>
+						<span class="text-xs text-pos-muted truncate max-w-[200px] text-end">{{ barcodeItem.item_name || barcodeItem.item_code }}</span>
 					</div>
 
 					<div v-if="loadingBarcodes" class="py-4 text-center">
-						<div class="inline-block animate-spin h-4 w-4 border-b-2 border-blue-500 rounded-full"></div>
-						<p class="mt-2 text-xs text-gray-500">{{ __('جاري تحميل الباركودات...') }}</p>
+						<div class="inline-block animate-spin h-4 w-4 border-b-2 border-brand rounded-full"></div>
+						<p class="mt-2 text-xs text-pos-muted">{{ __('جاري تحميل الباركودات...') }}</p>
 					</div>
 
 					<div v-else-if="barcodeMessage" :class="['p-3 rounded-lg text-sm mb-3', barcodeMessageClass]">
@@ -469,41 +469,41 @@
 						<div
 							v-for="barcode in barcodes"
 							:key="barcode.barcode"
-							class="bg-white border border-gray-200 rounded-lg p-2.5 flex items-center gap-2"
+							class="bg-pos-card border border-pos-line rounded-lg p-2.5 flex items-center gap-2"
 						>
 							<template v-if="editingBarcode === barcode.barcode">
 								<input
 									v-model="editBarcodeValue"
 									type="text"
-									class="flex-1 min-w-0 px-2 py-1.5 text-sm font-mono border border-blue-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+									class="flex-1 min-w-0 px-2 py-1.5 text-sm font-mono border border-brand/40 rounded focus:ring-2 focus:ring-brand focus:border-transparent"
 								/>
 								<select
 									v-if="itemUoms.length > 0"
 									v-model="editBarcodeUom"
-									class="px-2 py-1.5 text-sm border border-blue-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+									class="px-2 py-1.5 text-sm border border-brand/40 rounded focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 								>
 									<option v-for="uom in itemUoms" :key="uom.uom" :value="uom.uom">{{ uom.uom }}</option>
 								</select>
 								<button
 									@click="saveEditBarcode(barcode.barcode)"
 									:disabled="!editBarcodeValue.trim() || savingBarcode"
-									class="px-2.5 py-1.5 text-xs font-medium bg-green-600 text-white rounded hover:bg-green-700 transition-colors whitespace-nowrap"
+									class="px-2.5 py-1.5 text-xs font-medium bg-success text-white rounded hover:bg-success/90 transition-colors whitespace-nowrap"
 								>
 									{{ savingBarcode ? '...' : __('حفظ') }}
 								</button>
 								<button
 									@click="cancelEditBarcode"
-									class="px-2.5 py-1.5 text-xs font-medium bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+									class="px-2.5 py-1.5 text-xs font-medium bg-pos-line text-pos-fg rounded hover:bg-pos-line transition-colors"
 								>
 									{{ __('إلغاء') }}
 								</button>
 							</template>
 							<template v-else>
-								<span class="flex-1 font-mono text-sm font-medium text-gray-900 truncate">{{ barcode.barcode }}</span>
-								<span v-if="barcode.uom" class="text-xs text-blue-600 whitespace-nowrap">({{ barcode.uom }})</span>
+								<span class="flex-1 font-mono text-sm font-medium text-pos-fg truncate">{{ barcode.barcode }}</span>
+								<span v-if="barcode.uom" class="text-xs text-brand-link whitespace-nowrap">({{ barcode.uom }})</span>
 								<button
 									@click="startEditBarcode(barcode)"
-									class="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+									class="p-1 text-pos-muted/70 hover:text-brand-link transition-colors"
 									:title="__('تعديل')"
 								>
 									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -513,7 +513,7 @@
 								<button
 									@click="deleteBarcode(barcode.barcode)"
 									:disabled="savingBarcode"
-									class="p-1 text-gray-400 hover:text-red-600 transition-colors"
+									class="p-1 text-pos-muted/70 hover:text-danger transition-colors"
 									:title="__('حذف')"
 								>
 									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -524,23 +524,23 @@
 						</div>
 					</div>
 
-					<div v-if="!loadingBarcodes && barcodes.length === 0 && !barcodeMessage" class="mb-3 text-sm text-gray-500">
+					<div v-if="!loadingBarcodes && barcodes.length === 0 && !barcodeMessage" class="mb-3 text-sm text-pos-muted">
 						{{ __('لا توجد باركودات لهذا الصنف') }}
 					</div>
 
-					<div v-if="barcodeItem && !barcodeItemHasVariants && !loadingBarcodes" class="bg-gray-50 rounded-lg p-3 border border-gray-200">
-						<label class="block text-xs font-medium text-gray-700 mb-1.5">{{ __('إضافة باركود') }}</label>
+					<div v-if="barcodeItem && !barcodeItemHasVariants && !loadingBarcodes" class="bg-pos-bg rounded-lg p-3 border border-pos-line">
+						<label class="block text-xs font-medium text-pos-fg mb-1.5">{{ __('إضافة باركود') }}</label>
 						<div class="flex flex-col sm:flex-row gap-2">
 							<input
 								v-model="newBarcode"
 								type="text"
 								:placeholder="__('أدخل أو امسح الباركود...')"
-								class="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+								class="flex-1 min-w-0 px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
 							/>
 							<select
 								v-if="itemUoms.length > 0"
 								v-model="newBarcodeUom"
-								class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+								class="px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 							>
 								<option v-for="uom in itemUoms" :key="uom.uom" :value="uom.uom">{{ uom.uom }}</option>
 							</select>
@@ -550,8 +550,8 @@
 								:class="[
 									'px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap',
 									newBarcode.trim() && !savingBarcode
-										? 'bg-blue-600 text-white hover:bg-blue-700'
-										: 'bg-gray-300 text-gray-500 cursor-not-allowed'
+										? 'bg-brand text-white hover:bg-brand-hover'
+										: 'bg-pos-line text-pos-muted cursor-not-allowed'
 								]"
 							>
 								{{ savingBarcode ? __('جاري الحفظ...') : __('إضافة') }}
@@ -561,15 +561,15 @@
 				</div>
 
 				<!-- Price Management -->
-				<div v-if="barcodeItem && isReady && !loading && !showVariantSelection" class="mt-6 pt-6 border-t border-gray-200">
+				<div v-if="barcodeItem && isReady && !loading && !showVariantSelection" class="mt-6 pt-6 border-t border-pos-line">
 					<div class="flex items-center justify-between mb-3">
-						<h4 class="text-sm font-semibold text-gray-900">{{ __('أسعار الصنف') }}</h4>
-						<span class="text-xs text-gray-500 truncate max-w-[200px] text-end">{{ barcodeItem.item_name || barcodeItem.item_code }}</span>
+						<h4 class="text-sm font-semibold text-pos-fg">{{ __('أسعار الصنف') }}</h4>
+						<span class="text-xs text-pos-muted truncate max-w-[200px] text-end">{{ barcodeItem.item_name || barcodeItem.item_code }}</span>
 					</div>
 
 					<div v-if="loadingPrices" class="py-4 text-center">
-						<div class="inline-block animate-spin h-4 w-4 border-b-2 border-blue-500 rounded-full"></div>
-						<p class="mt-2 text-xs text-gray-500">{{ __('جاري تحميل الأسعار...') }}</p>
+						<div class="inline-block animate-spin h-4 w-4 border-b-2 border-brand rounded-full"></div>
+						<p class="mt-2 text-xs text-pos-muted">{{ __('جاري تحميل الأسعار...') }}</p>
 					</div>
 
 					<div v-else-if="priceMessage" :class="['p-3 rounded-lg text-sm mb-3', priceMessageClass]">
@@ -580,45 +580,45 @@
 						<div
 							v-for="price in itemPrices"
 							:key="price.name"
-							class="bg-white border border-gray-200 rounded-lg p-2.5 flex items-center gap-2"
+							class="bg-pos-card border border-pos-line rounded-lg p-2.5 flex items-center gap-2"
 						>
 							<template v-if="editingPrice === price.name">
-								<span class="text-xs text-gray-500 whitespace-nowrap min-w-[80px] truncate" :title="price.price_list">{{ price.price_list }}</span>
-								<span v-if="price.uom" class="text-xs text-blue-600 whitespace-nowrap">({{ price.uom }})</span>
+								<span class="text-xs text-pos-muted whitespace-nowrap min-w-[80px] truncate" :title="price.price_list">{{ price.price_list }}</span>
+								<span v-if="price.uom" class="text-xs text-brand-link whitespace-nowrap">({{ price.uom }})</span>
 								<input
 									v-model.number="editPriceValue"
 									type="number"
 									step="0.01"
 									min="0"
-									class="w-24 px-2 py-1.5 text-sm border border-blue-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent text-end"
+									class="w-24 px-2 py-1.5 text-sm border border-brand/40 rounded focus:ring-2 focus:ring-brand focus:border-transparent text-end"
 								/>
-								<span v-if="price.currency" class="text-xs text-gray-500">{{ price.currency }}</span>
+								<span v-if="price.currency" class="text-xs text-pos-muted">{{ price.currency }}</span>
 								<button
 									@click="saveEditPrice(price)"
 									:disabled="editPriceValue === null || editPriceValue < 0 || savingPrice"
-									class="px-2.5 py-1.5 text-xs font-medium bg-green-600 text-white rounded hover:bg-green-700 transition-colors whitespace-nowrap"
+									class="px-2.5 py-1.5 text-xs font-medium bg-success text-white rounded hover:bg-success/90 transition-colors whitespace-nowrap"
 								>
 									{{ savingPrice ? '...' : __('حفظ') }}
 								</button>
 								<button
 									@click="cancelEditPrice"
-									class="px-2.5 py-1.5 text-xs font-medium bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+									class="px-2.5 py-1.5 text-xs font-medium bg-pos-line text-pos-fg rounded hover:bg-pos-line transition-colors"
 								>
 									{{ __('إلغاء') }}
 								</button>
 							</template>
 							<template v-else>
 								<div class="flex-1 min-w-0">
-									<span class="text-xs text-gray-600 truncate block" :title="price.price_list">{{ price.price_list }}</span>
-									<span v-if="price.uom" class="text-xs text-blue-600">({{ price.uom }})</span>
-									<span v-if="price.is_pos_price_list" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-green-100 text-green-700">{{ __('نقطة بيع') }}</span>
-									<span v-if="price.selling" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-blue-100 text-blue-700">{{ __('بيع') }}</span>
-									<span v-if="price.buying" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-orange-100 text-orange-700">{{ __('شراء') }}</span>
+									<span class="text-xs text-pos-muted truncate block" :title="price.price_list">{{ price.price_list }}</span>
+									<span v-if="price.uom" class="text-xs text-brand-link">({{ price.uom }})</span>
+									<span v-if="price.is_pos_price_list" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-success-soft text-success">{{ __('نقطة بيع') }}</span>
+									<span v-if="price.selling" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-brand-soft text-brand-link">{{ __('بيع') }}</span>
+									<span v-if="price.buying" class="ms-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-warning-soft text-warning">{{ __('شراء') }}</span>
 								</div>
-								<span class="text-sm font-semibold text-gray-900 whitespace-nowrap">{{ formatPrice(price.price_list_rate) }} {{ price.currency }}</span>
+								<span class="text-sm font-semibold text-pos-fg whitespace-nowrap">{{ formatPrice(price.price_list_rate) }} {{ price.currency }}</span>
 								<button
 									@click="startEditPrice(price)"
-									class="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+									class="p-1 text-pos-muted/70 hover:text-brand-link transition-colors"
 									:title="__('تعديل السعر')"
 								>
 									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -628,7 +628,7 @@
 								<button
 									@click="deletePrice(price)"
 									:disabled="savingPrice"
-									class="p-1 text-gray-400 hover:text-red-600 transition-colors"
+									class="p-1 text-pos-muted/70 hover:text-danger transition-colors"
 									:title="__('حذف السعر')"
 								>
 									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -639,17 +639,17 @@
 						</div>
 					</div>
 
-					<div v-if="!loadingPrices && itemPrices.length === 0 && !priceMessage" class="mb-3 text-sm text-gray-500">
+					<div v-if="!loadingPrices && itemPrices.length === 0 && !priceMessage" class="mb-3 text-sm text-pos-muted">
 						{{ __('لا توجد أسعار لهذا الصنف') }}
 					</div>
 
 					<!-- Add New Price -->
-					<div v-if="!loadingPrices && barcodeItem && !barcodeItemHasVariants" class="bg-gray-50 rounded-lg p-3 border border-gray-200">
-						<label class="block text-xs font-medium text-gray-700 mb-1.5">{{ __('إضافة سعر') }}</label>
+					<div v-if="!loadingPrices && barcodeItem && !barcodeItemHasVariants" class="bg-pos-bg rounded-lg p-3 border border-pos-line">
+						<label class="block text-xs font-medium text-pos-fg mb-1.5">{{ __('إضافة سعر') }}</label>
 						<div class="flex flex-col sm:flex-row gap-2">
 							<select
 								v-model="newPriceList"
-								class="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+								class="flex-1 min-w-0 px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 							>
 								<option value="">{{ __('اختر قائمة الأسعار...') }}</option>
 								<option v-for="pl in availablePriceLists" :key="pl.name" :value="pl.name">{{ pl.name }}</option>
@@ -657,7 +657,7 @@
 							<select
 								v-if="itemUoms.length > 0"
 								v-model="newPriceUom"
-								class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+								class="px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 							>
 								<option v-for="uom in itemUoms" :key="uom.uom" :value="uom.uom">{{ uom.uom }}</option>
 							</select>
@@ -667,7 +667,7 @@
 								step="0.01"
 								min="0"
 								:placeholder="__('السعر')"
-								class="w-24 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-end"
+								class="w-24 px-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent text-end"
 							/>
 							<button
 								@click="addPrice"
@@ -675,8 +675,8 @@
 								:class="[
 									'px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap',
 									newPriceList && newPriceRate !== null && newPriceRate >= 0 && !savingPrice
-										? 'bg-blue-600 text-white hover:bg-blue-700'
-										: 'bg-gray-300 text-gray-500 cursor-not-allowed'
+										? 'bg-brand text-white hover:bg-brand-hover'
+										: 'bg-pos-line text-pos-muted cursor-not-allowed'
 								]"
 							>
 								{{ savingPrice ? __('جاري الحفظ...') : __('إضافة') }}
@@ -689,14 +689,14 @@
 		</template>
 
 			<!-- Footer -->
-			<div v-if="isReady" class="pt-4 mt-4 border-t border-gray-200">
+			<div v-if="isReady" class="pt-4 mt-4 border-t border-pos-line">
 				<div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-					<div v-if="(selectedItemCode || itemCode) && warehouses.length > 0" class="text-sm text-gray-600 text-start">
+					<div v-if="(selectedItemCode || itemCode) && warehouses.length > 0" class="text-sm text-pos-muted text-start">
 						<span class="font-medium">{{ __('إجمالي المتوفر') }}:</span>
-						<span class="ms-2 text-gray-900 font-semibold text-lg">
+						<span class="ms-2 text-pos-fg font-semibold text-lg">
 							{{ totalAvailable }} {{ displayUom }}
 						</span>
-						<span v-if="warehouses.length > 0" class="ms-2 text-gray-500">
+						<span v-if="warehouses.length > 0" class="ms-2 text-pos-muted">
 							{{ warehouses.length === 1
 								? __('في مستودع واحد')
 								: __('في {0} مستودعات', [warehouses.length])
@@ -905,15 +905,15 @@ const barcodeItem = computed(() => {
 })
 
 const barcodeMessageClass = computed(() => {
-	if (barcodeMessage.value?.type === 'error') return 'bg-red-50 text-red-700'
-	if (barcodeMessage.value?.type === 'success') return 'bg-green-50 text-green-700'
-	return 'bg-yellow-50 text-yellow-700'
+	if (barcodeMessage.value?.type === 'error') return 'bg-danger-soft text-danger'
+	if (barcodeMessage.value?.type === 'success') return 'bg-success-soft text-success'
+	return 'bg-warning-soft text-warning'
 })
 
 const priceMessageClass = computed(() => {
-	if (priceMessage.value?.type === 'error') return 'bg-red-50 text-red-700'
-	if (priceMessage.value?.type === 'success') return 'bg-green-50 text-green-700'
-	return 'bg-yellow-50 text-yellow-700'
+	if (priceMessage.value?.type === 'error') return 'bg-danger-soft text-danger'
+	if (priceMessage.value?.type === 'success') return 'bg-success-soft text-success'
+	return 'bg-warning-soft text-warning'
 })
 
 // Helper functions for variant info
@@ -1254,7 +1254,7 @@ function highlightMatch(text, query) {
 
 	const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 	const regex = new RegExp(`(${escapedQuery})`, 'gi')
-	return text.replace(regex, '<mark class="bg-yellow-200 text-yellow-900 rounded px-0.5">$1</mark>')
+	return text.replace(regex, '<mark class="bg-warning/15 text-warning rounded px-0.5">$1</mark>')
 }
 
 /**

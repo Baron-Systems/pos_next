@@ -8,49 +8,49 @@
 			<div class="flex flex-col gap-5">
 				<!-- Loading State -->
 				<div v-if="loading" class="text-center py-10">
-					<div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-orange-200 border-t-orange-500"></div>
-					<p class="mt-3 text-sm text-gray-500">{{ __('جاري تحميل التقارير...') }}</p>
+					<div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-warning/20 border-t-warning"></div>
+					<p class="mt-3 text-sm text-pos-muted">{{ __('جاري تحميل التقارير...') }}</p>
 				</div>
 
 				<!-- Report Content -->
 				<div v-else class="flex flex-col gap-4">
 					<!-- Summary Cards -->
 					<div class="grid grid-cols-2 gap-3">
-						<div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+						<div class="bg-brand-soft border border-brand/20 rounded-xl p-4">
 							<div class="flex items-center gap-2 mb-2">
-								<div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-									<svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<div class="w-8 h-8 bg-brand-soft rounded-lg flex items-center justify-center">
+									<svg class="h-4 w-4 text-brand-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 									</svg>
 								</div>
-								<p class="text-xs text-gray-600">{{ __('عدد الفواتير') }}</p>
+								<p class="text-xs text-pos-muted">{{ __('عدد الفواتير') }}</p>
 							</div>
-							<p class="text-2xl font-bold text-gray-900">{{ reportData.invoice_count || 0 }}</p>
+							<p class="text-2xl font-bold text-pos-fg">{{ reportData.invoice_count || 0 }}</p>
 						</div>
 
-						<div class="bg-green-50 border border-green-100 rounded-xl p-4">
+						<div class="bg-success-soft border border-success/20 rounded-xl p-4">
 							<div class="flex items-center gap-2 mb-2">
-								<div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-									<svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<div class="w-8 h-8 bg-success-soft rounded-lg flex items-center justify-center">
+									<svg class="h-4 w-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 									</svg>
 								</div>
-								<p class="text-xs text-gray-600">{{ __('إجمالي المبيعات') }}</p>
+								<p class="text-xs text-pos-muted">{{ __('إجمالي المبيعات') }}</p>
 							</div>
-							<p class="text-2xl font-bold text-gray-900">{{ formatCurrency(reportData.total_sales || 0) }}</p>
+							<p class="text-2xl font-bold text-pos-fg">{{ formatCurrency(reportData.total_sales || 0) }}</p>
 						</div>
 					</div>
 
 					<!-- Out of Stock Items -->
-					<div class="bg-white border border-gray-200 rounded-xl p-4">
+					<div class="bg-pos-card border border-pos-line rounded-xl p-4">
 						<div class="flex items-center gap-2 mb-3">
-							<div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
-								<svg class="h-4 w-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<div class="w-8 h-8 bg-danger-soft rounded-lg flex items-center justify-center">
+								<svg class="h-4 w-4 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
 								</svg>
 							</div>
-							<h4 class="text-base font-semibold text-gray-900">{{ __('أصناف نفذ المخزون') }}</h4>
-							<span class="ms-auto text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">
+							<h4 class="text-base font-semibold text-pos-fg">{{ __('أصناف نفذ المخزون') }}</h4>
+							<span class="ms-auto text-xs bg-danger-soft text-danger px-2 py-0.5 rounded-full font-semibold">
 								{{ (reportData.out_of_stock_items || []).length }}
 							</span>
 						</div>
@@ -58,37 +58,37 @@
 							<div
 								v-for="item in reportData.out_of_stock_items"
 								:key="item.item_code + item.warehouse"
-								class="flex items-center justify-between py-1.5 px-2 bg-red-50 rounded-lg"
+								class="flex items-center justify-between py-1.5 px-2 bg-danger-soft rounded-lg"
 							>
 								<div class="flex-1 min-w-0">
-									<p class="text-sm font-medium text-gray-900 truncate">{{ item.item_name }}</p>
-									<p class="text-xs text-gray-500">{{ item.warehouse }}</p>
+									<p class="text-sm font-medium text-pos-fg truncate">{{ item.item_name }}</p>
+									<p class="text-xs text-pos-muted">{{ item.warehouse }}</p>
 								</div>
-								<span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded ms-2 flex-shrink-0">
+								<span class="text-xs font-bold text-danger bg-danger-soft px-2 py-0.5 rounded ms-2 flex-shrink-0">
 									{{ item.actual_qty }}
 								</span>
 							</div>
 						</div>
 						<div v-else class="text-center py-4">
-							<p class="text-sm text-gray-500">{{ __('لا توجد أصناف نفذ مخزونها') }}</p>
+							<p class="text-sm text-pos-muted">{{ __('لا توجد أصناف نفذ مخزونها') }}</p>
 						</div>
 					</div>
 
 					<!-- Top 20 Products Across All Shifts -->
-					<div v-if="reportData.top_products && reportData.top_products.length > 0" class="bg-white border border-gray-200 rounded-xl p-4">
+					<div v-if="reportData.top_products && reportData.top_products.length > 0" class="bg-pos-card border border-pos-line rounded-xl p-4">
 						<div class="flex items-center gap-2 mb-3">
-							<div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">
-								<svg class="h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<div class="w-8 h-8 bg-warning-soft rounded-lg flex items-center justify-center">
+								<svg class="h-4 w-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
 								</svg>
 							</div>
-							<h4 class="text-base font-semibold text-gray-900">{{ __('أفضل 20 منتج مبيعاً') }}</h4>
-							<span class="ms-auto text-xs text-gray-500">{{ __('جميع الورديات') }}</span>
+							<h4 class="text-base font-semibold text-pos-fg">{{ __('أفضل 20 منتج مبيعاً') }}</h4>
+							<span class="ms-auto text-xs text-pos-muted">{{ __('جميع الورديات') }}</span>
 						</div>
 						<div class="mb-3">
 							<select
 								v-model="periodMonths"
-								class="w-full h-9 border border-gray-200 rounded-lg bg-white px-3 text-sm cursor-pointer focus:outline-none focus:border-gray-400"
+								class="w-full h-9 border border-pos-line rounded-lg bg-pos-card px-3 text-sm cursor-pointer focus:outline-none focus:border-pos-muted/30"
 								@change="loadReportData"
 							>
 								<option
@@ -104,30 +104,30 @@
 							<div
 								v-for="(product, index) in reportData.top_products"
 								:key="product.item_code"
-								class="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded-lg"
+								class="flex items-center justify-between py-1.5 px-2 bg-pos-bg rounded-lg"
 							>
 								<div class="flex items-center gap-2 min-w-0">
-									<span class="w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+									<span class="w-5 h-5 rounded-full bg-warning-soft text-warning text-[10px] font-bold flex items-center justify-center flex-shrink-0">
 										{{ index + 1 }}
 									</span>
 									<div class="min-w-0">
-										<p class="text-sm font-medium text-gray-900 truncate">{{ product.item_name }}</p>
-										<p class="text-xs text-gray-500">{{ __('الكمية: {0}', [product.qty]) }}</p>
+										<p class="text-sm font-medium text-pos-fg truncate">{{ product.item_name }}</p>
+										<p class="text-xs text-pos-muted">{{ __('الكمية: {0}', [product.qty]) }}</p>
 									</div>
 								</div>
-								<p class="text-sm font-semibold text-gray-900 flex-shrink-0">{{ formatCurrency(product.total) }}</p>
+								<p class="text-sm font-semibold text-pos-fg flex-shrink-0">{{ formatCurrency(product.total) }}</p>
 							</div>
 						</div>
 					</div>
 
 					<!-- No Data Message -->
 					<div v-else-if="!reportData.out_of_stock_items || reportData.out_of_stock_items.length === 0" class="text-center py-8">
-						<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
-							<svg class="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<div class="w-16 h-16 bg-pos-bg rounded-full flex items-center justify-center mx-auto mb-3">
+							<svg class="h-8 w-8 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 							</svg>
 						</div>
-						<p class="text-sm text-gray-500">{{ __('لا توجد بيانات للعرض') }}</p>
+						<p class="text-sm text-pos-muted">{{ __('لا توجد بيانات للعرض') }}</p>
 					</div>
 				</div>
 			</div>

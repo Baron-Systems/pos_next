@@ -1,24 +1,24 @@
 <template>
-	<div class="px-2.5 py-2 border-b border-gray-200 bg-gray-50">
+	<div class="px-2.5 py-2 border-b border-pos-line bg-pos-bg">
 		<!-- Inline Supplier Search/Selection -->
 		<div ref="supplierSearchContainer" class="relative">
 			<div v-if="supplier">
 				<!-- Supplier Card with Action Buttons -->
 				<div class="flex items-stretch gap-2">
 					<!-- Supplier Card -->
-					<div class="flex-1 flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl p-1.5 shadow-sm min-w-0">
+					<div class="flex-1 flex items-center gap-1.5 bg-pos-card border border-pos-line rounded-xl p-1.5 shadow-sm min-w-0">
 						<!-- Supplier Avatar & Info -->
 						<div class="flex items-center gap-2 min-w-0 flex-1 px-1.5 py-1">
-							<div class="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
+							<div class="w-8 h-8 bg-gradient-to-br from-warning to-warning rounded-full flex items-center justify-center flex-shrink-0">
 								<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
 								</svg>
 							</div>
 							<div class="min-w-0 flex-1">
-								<p class="text-xs font-semibold text-gray-900 truncate leading-tight">
+								<p class="text-xs font-semibold text-pos-fg truncate leading-tight">
 									{{ supplier.supplier_name || supplier.name }}
 								</p>
-								<p v-if="supplier.mobile_no" class="text-[10px] text-gray-500 truncate leading-tight">
+								<p v-if="supplier.mobile_no" class="text-[10px] text-pos-muted truncate leading-tight">
 									{{ supplier.mobile_no }}
 								</p>
 							</div>
@@ -29,7 +29,7 @@
 							<button
 								type="button"
 								@click.stop="$emit('edit-supplier', supplier)"
-								class="w-7 h-7 flex items-center justify-center text-blue-500 hover:bg-blue-50 active:bg-blue-100 rounded-lg transition-colors touch-manipulation"
+								class="w-7 h-7 flex items-center justify-center text-brand-link hover:bg-brand-soft active:bg-brand-soft rounded-lg transition-colors touch-manipulation"
 								:title="__('Edit supplier details')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -37,9 +37,10 @@
 								</svg>
 							</button>
 							<button
+								v-if="settingsStore.allowCreateSupplier"
 								type="button"
 								@click.stop="$emit('create-supplier', '')"
-								class="w-7 h-7 flex items-center justify-center text-green-600 hover:bg-green-50 active:bg-green-100 rounded-lg transition-colors touch-manipulation"
+								class="w-7 h-7 flex items-center justify-center text-success hover:bg-success-soft active:bg-success-soft rounded-lg transition-colors touch-manipulation"
 								:title="__('Create new supplier')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -49,7 +50,7 @@
 							<button
 								type="button"
 								@click.stop="$emit('supplier-payment', supplier)"
-								class="w-7 h-7 flex items-center justify-center text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 rounded-lg transition-colors touch-manipulation"
+								class="w-7 h-7 flex items-center justify-center text-success hover:bg-success-soft active:bg-success-soft rounded-lg transition-colors touch-manipulation"
 								:title="__('Supplier payment')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -59,7 +60,7 @@
 							<button
 								type="button"
 								@click.stop="removeSupplier"
-								class="w-7 h-7 flex items-center justify-center text-red-500 hover:bg-red-50 active:bg-red-100 rounded-lg transition-colors touch-manipulation"
+								class="w-7 h-7 flex items-center justify-center text-danger hover:bg-danger-soft active:bg-danger-soft rounded-lg transition-colors touch-manipulation"
 								:title="__('Remove supplier')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -76,10 +77,10 @@
 					<div class="relative flex-1">
 						<!-- Search Icon Prefix -->
 						<div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
-							<svg v-if="suppliersLoaded" class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg v-if="suppliersLoaded" class="w-4 h-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
 							</svg>
-							<div v-else class="animate-spin rounded-full h-3.5 w-3.5 border-b-2 border-blue-500"></div>
+							<div v-else class="animate-spin rounded-full h-3.5 w-3.5 border-b-2 border-brand"></div>
 						</div>
 
 						<!-- Native Input for Instant Search -->
@@ -92,7 +93,7 @@
 							@blur="handleSearchBlur"
 							type="text"
 							:placeholder="__('Search or add supplier...')"
-							class="w-full h-10 ps-9 pe-3 text-xs border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm transition-shadow"
+							class="w-full h-10 ps-9 pe-3 text-xs border border-pos-line rounded-xl bg-pos-card focus:outline-none focus:ring-2 focus:ring-warning focus:border-transparent shadow-sm transition-shadow"
 							@keydown="handleKeydown"
 							autocomplete="off"
 							:aria-label="__('Search supplier in cart')"
@@ -101,9 +102,10 @@
 
 					<!-- Quick Create Supplier Button -->
 					<button
+						v-if="settingsStore.allowCreateSupplier"
 						type="button"
 						@click="createNewSupplier"
-						class="flex items-center justify-center w-10 h-10 bg-green-500 hover:bg-green-600 active:bg-green-700 rounded-xl text-white transition-colors shadow-sm hover:shadow touch-manipulation flex-shrink-0"
+						class="flex items-center justify-center w-10 h-10 bg-success hover:bg-success/90 active:bg-success/90 rounded-xl text-white transition-colors shadow-sm hover:shadow touch-manipulation flex-shrink-0"
 						:title="__('Create new supplier')"
 						:aria-label="__('Create new supplier')"
 					>
@@ -117,12 +119,12 @@
 			<!-- Supplier List (always visible when no supplier selected) -->
 			<div
 				v-if="!supplier"
-				class="relative w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-sm max-h-[420px] overflow-hidden"
+				class="relative w-full mt-2 bg-pos-card border border-pos-line rounded-xl shadow-sm max-h-[420px] overflow-hidden"
 			>
 				<!-- Supplier Results -->
 				<div v-if="supplierResults.length > 0" class="max-h-[380px] overflow-y-auto overscroll-contain">
-					<div class="px-2 py-1 bg-gray-50 border-b border-gray-200">
-						<span class="text-[10px] font-medium text-gray-500 uppercase tracking-wide">{{ __('Suppliers') }} ({{ supplierResults.length }})</span>
+					<div class="px-2 py-1 bg-pos-bg border-b border-pos-line">
+						<span class="text-[10px] font-medium text-pos-muted uppercase tracking-wide">{{ __('Suppliers') }} ({{ supplierResults.length }})</span>
 					</div>
 					<button
 						type="button"
@@ -130,47 +132,47 @@
 						:key="sup.name"
 						@mousedown.prevent="selectSupplier(sup)"
 						:class="[
-							'w-full text-start px-3 py-2 flex items-center gap-2 border-b border-gray-100 last:border-0 touch-manipulation select-none cursor-pointer active:bg-orange-200',
-							index === selectedIndex ? 'bg-orange-100' : 'hover:bg-orange-50 active:bg-orange-100',
+							'w-full text-start px-3 py-2 flex items-center gap-2 border-b border-pos-line last:border-0 touch-manipulation select-none cursor-pointer active:bg-warning/15',
+							index === selectedIndex ? 'bg-warning-soft' : 'hover:bg-warning-soft active:bg-warning-soft',
 						]"
 					>
-						<div class="w-7 h-7 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none">
-							<span class="text-[11px] font-bold text-orange-600">{{ getInitials(sup.supplier_name || sup.name) }}</span>
+						<div class="w-7 h-7 bg-warning-soft rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none">
+							<span class="text-[11px] font-bold text-warning">{{ getInitials(sup.supplier_name || sup.name) }}</span>
 						</div>
 						<div class="flex-1 min-w-0 pointer-events-none">
-							<p class="text-xs font-semibold text-gray-900 truncate">{{ sup.supplier_name || sup.name }}</p>
-							<p v-if="sup.mobile_no" class="text-[10px] text-gray-600">{{ sup.mobile_no }}</p>
+							<p class="text-xs font-semibold text-pos-fg truncate">{{ sup.supplier_name || sup.name }}<span v-if="Number(sup.is_frozen)" class="ms-1 inline-block px-1.5 py-0.5 rounded bg-brand-soft text-brand-link text-[9px] font-bold align-middle">{{ __('مجمّد') }}</span></p>
+							<p v-if="sup.mobile_no" class="text-[10px] text-pos-muted">{{ sup.mobile_no }}</p>
 						</div>
 					</button>
 				</div>
 
 				<!-- No Results -->
 				<div v-else-if="supplierSearch.trim().length >= 1">
-					<div class="px-3 py-3 text-center text-xs font-medium text-gray-700 border-b border-gray-100">
+					<div class="px-3 py-3 text-center text-xs font-medium text-pos-fg border-b border-pos-line">
 						{{ __('No results for "{0}"', [supplierSearch]) }}
 					</div>
 				</div>
 
 				<!-- Empty state -->
-				<div v-else class="px-3 py-6 text-center text-xs text-gray-400">
+				<div v-else class="px-3 py-6 text-center text-xs text-pos-muted/70">
 					{{ __('Type to search suppliers...') }}
 				</div>
 
 				<!-- Create New Supplier Option -->
 				<button
 					type="button"
-					v-if="supplierSearch.trim().length >= 1"
+					v-if="settingsStore.allowCreateSupplier && supplierSearch.trim().length >= 1"
 					@mousedown.prevent="createNewSupplier"
-					class="w-full text-start px-3 py-2 hover:bg-green-50 active:bg-green-100 flex items-center gap-2 border-t border-gray-200 touch-manipulation select-none cursor-pointer"
+					class="w-full text-start px-3 py-2 hover:bg-success-soft active:bg-success-soft flex items-center gap-2 border-t border-pos-line touch-manipulation select-none cursor-pointer"
 				>
-					<div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none">
-						<svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<div class="w-6 h-6 bg-success-soft rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none">
+						<svg class="w-3.5 h-3.5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
 						</svg>
 					</div>
 					<div class="flex-1 pointer-events-none">
-						<p class="text-xs font-medium text-green-700">{{ __('Create New Supplier') }}</p>
-						<p class="text-[10px] text-green-600">"{{ supplierSearch }}"</p>
+						<p class="text-xs font-medium text-success">{{ __('Create New Supplier') }}</p>
+						<p class="text-[10px] text-success">"{{ supplierSearch }}"</p>
 					</div>
 				</button>
 			</div>
@@ -181,6 +183,11 @@
 <script setup>
 import { createResource } from "frappe-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useToast } from "@/composables/useToast";
+import { usePOSSettingsStore } from "@/stores/posSettings";
+
+const { showError } = useToast();
+const settingsStore = usePOSSettingsStore();
 
 const props = defineProps({
 	supplier: Object,
@@ -208,7 +215,8 @@ const suppliersResource = createResource({
 	makeParams() {
 		return {
 			doctype: "Supplier",
-			fields: ["name", "supplier_name", "mobile_no"],
+			fields: ["name", "supplier_name", "mobile_no", "is_frozen"],
+			filters: { disabled: 0 },
 			limit_page_length: 2000,
 			order_by: "supplier_name asc",
 		};
@@ -285,6 +293,11 @@ function handleKeydown(event) {
 }
 
 function selectSupplier(sup) {
+	// Frozen suppliers stay visible but cannot be transacted
+	if (sup && Number(sup.is_frozen)) {
+		showError(__("{0} is frozen. Please contact the manager.", [sup.supplier_name || sup.name]));
+		return;
+	}
 	emit("select-supplier", sup);
 	supplierSearch.value = "";
 	selectedIndex.value = -1;

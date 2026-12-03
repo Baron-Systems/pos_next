@@ -1,3 +1,4 @@
+@import "./assets/IBMPlexSansArabic/ibm-plex-sans-arabic.css";
 @import "./assets/Inter/inter.css";
 @import "frappe-ui/style.css";
 @import "@abdulrysr/saudi-riyal-new-symbol-font/style.css";
@@ -9,9 +10,142 @@
 	--z-dropdown: 10000;
 }
 
-/* Apply Saudi Riyal symbol font to body for currency support */
+/* ==========================================================================
+   Baron design tokens
+   Values are space-separated RGB channels so Tailwind opacity modifiers work
+   (e.g. bg-brand/10). Use them through the Tailwind names defined in
+   tailwind.config.js (brand, gold, pos-*, success, danger, warning, login),
+   never as hard-coded hex in components.
+   ========================================================================== */
+
+/* Light theme (default) */
+:root {
+	/* Brand: navy #1E2A5A — buttons, sidebar, links */
+	--brand: 30 42 90;
+	--brand-hover: 22 31 68; /* #161F44 */
+	--brand-soft: 232 235 245; /* #E8EBF5 tinted backgrounds */
+	--brand-fg: 255 255 255;
+	--brand-link: 30 42 90; /* links & small brand text */
+
+	/* Accent: gold #C9A227 — selected item, "unsaved" badge, logo rule.
+	   White on gold fails contrast, so text on gold uses navy. */
+	--gold: 201 162 39;
+	--gold-soft: 250 243 220; /* #FAF3DC */
+	--gold-fg: 30 42 90;
+
+	/* Neutral surfaces */
+	--pos-bg: 246 247 251; /* #F6F7FB page background */
+	--pos-card: 255 255 255; /* cards, dialogs */
+	--pos-line: 226 229 239; /* #E2E5EF borders */
+	--pos-fg: 20 26 51; /* #141A33 main text */
+	--pos-muted: 91 98 128; /* #5B6280 secondary text */
+	--pos-sidebar: 30 42 90; /* navy sidebar */
+	--pos-sidebar-fg: 255 255 255;
+
+	/* Status */
+	--success: 21 128 61; /* #15803D paid / done */
+	--success-soft: 220 252 231;
+	--danger: 200 30 30; /* #C81E1E return / delete / debit */
+	--danger-soft: 254 226 226;
+	--warning: 194 65 12; /* #C2410C credit / partial / low stock (orange, kept distinct from gold) */
+	--warning-soft: 255 237 213;
+
+	/* Shape */
+	--pos-radius-card: 0.75rem;
+	--pos-radius-control: 0.5rem;
+
+	/* Login page only — taken from the approved reference design.
+	   Gold is never used here. Font: Inter. */
+	--login-dark: 0 1 16; /* #000110 dark panel */
+	--login-glow: 11 42 94; /* #0B2A5E centre glow */
+	--login-edge: 1 4 12; /* #01040C glow fades to this at the edges */
+	--login-wave-from: 110 184 240; /* #6EB8F0 */
+	--login-wave-to: 168 220 255; /* #A8DCFF */
+	--login-dot: 124 196 255; /* #7CC4FF */
+	--login-title: 255 255 255;
+	--login-text: 166 223 239; /* #A6DFEF */
+	--login-btn: 7 25 62; /* #07193E */
+	--login-btn-hover: 13 36 83; /* #0D2453 */
+	--login-btn-active: 5 19 47; /* #05132F */
+	--login-field-border: 226 226 226; /* #E2E2E2 */
+	--login-field-border-hover: 0 1 16; /* #000110 */
+	--login-field-text: 7 25 62; /* #07193E */
+	--login-placeholder: 133 133 133; /* #858585 */
+	--login-error: 197 27 63; /* #C51B3F */
+	--login-link: 39 129 176; /* #2781B0 */
+	--login-divider: 242 242 242; /* #F2F2F2 */
+	--login-company: 0 0 0;
+	--login-radius: 3px;
+	--login-field-height: 40px;
+}
+
+/* Baron Night — same brand, lifted to read on dark backgrounds.
+   Uses frappe-ui's dark selector so its components switch too. */
+[data-theme="dark"] {
+	--brand: 82 104 200; /* #5268C8 */
+	--brand-hover: 104 125 214; /* #687DD6 */
+	--brand-soft: 30 38 74; /* #1E264A */
+	--brand-fg: 255 255 255;
+	--brand-link: 142 160 240; /* #8EA0F0 — #5268C8 is too dim for text on dark */
+
+	--gold: 217 180 63; /* #D9B43F */
+	--gold-soft: 58 48 18; /* #3A3012 */
+	--gold-fg: 15 21 48; /* #0F1530 */
+
+	--pos-bg: 12 16 32; /* #0C1020 */
+	--pos-card: 20 26 48; /* #141A30 */
+	--pos-line: 42 50 85; /* #2A3255 */
+	--pos-fg: 230 232 242; /* #E6E8F2 */
+	--pos-muted: 154 161 191; /* #9AA1BF */
+	--pos-sidebar: 15 20 40; /* #0F1428 */
+	--pos-sidebar-fg: 230 232 242;
+
+	/* Mid tones: readable as text on dark cards AND under white button labels
+	   (≈3.8–4.5:1 both ways), since components use them for both. */
+	--success: 30 150 85; /* #1E9655 */
+	--success-soft: 20 54 36;
+	--danger: 225 75 85; /* #E14B55 */
+	--danger-soft: 69 22 26;
+	--warning: 195 105 25; /* #C36919 */
+	--warning-soft: 67 36 14;
+}
+
+/* frappe-ui alignment.
+   frappe-ui reads hex values from these variables. surface-gray-5/6/7 are its
+   "strong" fills (solid buttons, switch on-state, selected dates, tooltips,
+   toasts), so they carry the brand navy. Values must stay plain colors. */
+:root {
+	--surface-gray-7: #1e2a5a; /* solid button / switch on */
+	--surface-gray-6: #161f44; /* hover */
+	--surface-gray-5: #0f1630; /* active */
+}
+[data-theme="dark"] {
+	--surface-gray-7: #5268c8;
+	--surface-gray-6: #687dd6;
+	--surface-gray-5: #4458b0;
+	/* Baron Night surfaces instead of frappe-ui's neutral grays */
+	--surface-white: #0c1020;
+	--surface-menu-bar: #0c1020;
+	--surface-cards: #141a30;
+	--surface-modal: #141a30;
+}
+
+/* Baron Night: @tailwindcss/forms paints every text field white. Fields that
+   set no background class of their own get the dark card instead (fields with
+   their own bg-* class, e.g. the barcode box, keep it). Border colors are left
+   alone so error/focus borders still show. */
+[data-theme="dark"] :where(input:not([type="checkbox"]):not([type="radio"]):not([class*="bg-"]), textarea:not([class*="bg-"]), select:not([class*="bg-"])) {
+	background-color: rgb(var(--pos-card));
+	color: rgb(var(--pos-fg));
+}
+[data-theme="dark"] :where(input, textarea)::placeholder {
+	color: rgb(var(--pos-muted));
+}
+
+/* Font: IBM Plex Sans Arabic (covers Arabic + Latin). Saudi Riyal symbol font
+   stays first — it only defines the riyal glyph. */
 body {
-	font-family: "SaudiRiyalSymbol", "Inter", sans-serif;
+	font-family: "SaudiRiyalSymbol", "IBM Plex Sans Arabic", "Inter", sans-serif;
 }
 
 /* Ensure all text elements inherit the font stack with Saudi Riyal support */

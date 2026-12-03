@@ -4,7 +4,7 @@
 		<button
 			type="button"
 			@click="toggleDropdown"
-			class="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-l-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors h-full"
+			class="flex items-center gap-1.5 px-3 py-2 border border-pos-muted/30 rounded-l-lg bg-pos-card hover:bg-pos-bg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-colors h-full"
 			:class="{ 'opacity-50 cursor-not-allowed': disabled }"
 			:disabled="disabled"
 		>
@@ -20,7 +20,7 @@
 				<span v-else-if="selectedCountry" class="text-base leading-none">
 					{{ selectedCountry.flagEmoji }}
 				</span>
-				<svg v-else class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+				<svg v-else class="w-4 h-4 text-pos-muted/70" fill="currentColor" viewBox="0 0 20 20">
 					<path
 						fill-rule="evenodd"
 						d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z"
@@ -30,13 +30,13 @@
 			</div>
 
 			<!-- ISD Code -->
-			<span class="text-sm font-medium text-gray-700 min-w-[3rem] text-start">
+			<span class="text-sm font-medium text-pos-fg min-w-[3rem] text-start">
 				{{ selectedCountry?.isd || "+1" }}
 			</span>
 
 			<!-- Dropdown Arrow -->
 			<svg
-				class="w-4 h-4 text-gray-500 transition-transform"
+				class="w-4 h-4 text-pos-muted transition-transform"
 				:class="{ 'rotate-180': isOpen }"
 				fill="none"
 				stroke="currentColor"
@@ -57,23 +57,23 @@
 		>
 			<div
 				v-if="isOpen"
-				class="absolute start-0 z-50 mt-1 w-80 max-h-80 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden"
+				class="absolute start-0 z-50 mt-1 w-80 max-h-80 bg-pos-card rounded-lg shadow-lg border border-pos-line overflow-hidden"
 				:style="{ top: dropdownPosition }"
 			>
 				<!-- Search Input -->
-				<div class="sticky top-0 bg-white border-b border-gray-200 p-3">
+				<div class="sticky top-0 bg-pos-card border-b border-pos-line p-3">
 					<div class="relative">
 						<input
 							ref="searchInputRef"
 							v-model="searchQuery"
 							type="text"
 							:placeholder="__('Search countries...')"
-							class="w-full ps-9 pe-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+							class="w-full ps-9 pe-3 py-2 text-sm border border-pos-muted/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
 							@keydown.escape="closeDropdown"
 							@keydown.enter.prevent="selectFirstFiltered"
 						/>
 						<svg
-							class="absolute start-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"
+							class="absolute start-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-pos-muted/70"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -91,10 +91,10 @@
 				<!-- Countries List -->
 				<div class="overflow-y-auto max-h-64">
 					<div v-if="loading" class="flex items-center justify-center py-8">
-						<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+						<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
 					</div>
 
-					<div v-else-if="filteredCountries.length === 0" class="px-4 py-8 text-center text-sm text-gray-500">
+					<div v-else-if="filteredCountries.length === 0" class="px-4 py-8 text-center text-sm text-pos-muted">
 						{{ __('No countries found') }}
 					</div>
 
@@ -103,9 +103,9 @@
 						:key="country.code"
 						type="button"
 						@click="selectCountry(country)"
-						class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-start"
+						class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-pos-bg transition-colors text-start"
 						:class="{
-							'bg-blue-50 hover:bg-blue-100': selectedCountry?.code === country.code,
+							'bg-brand-soft hover:bg-brand-soft': selectedCountry?.code === country.code,
 						}"
 					>
 						<!-- Flag -->
@@ -119,12 +119,12 @@
 						</div>
 
 						<!-- Country Name -->
-						<span class="flex-1 text-sm font-medium text-gray-700">
+						<span class="flex-1 text-sm font-medium text-pos-fg">
 							{{ country.name }}
 						</span>
 
 						<!-- ISD Code -->
-						<span class="text-sm text-gray-500 font-mono">
+						<span class="text-sm text-pos-muted font-mono">
 							{{ country.isd }}
 						</span>
 					</button>
@@ -281,15 +281,15 @@ onBeforeUnmount(() => {
 }
 
 .overflow-y-auto::-webkit-scrollbar-track {
-	background: #f1f1f1;
+	background: rgb(var(--pos-bg));
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb {
-	background: #cbd5e0;
+	background: rgb(var(--pos-line));
 	border-radius: 3px;
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-	background: #a0aec0;
+	background: rgb(var(--pos-muted));
 }
 </style>

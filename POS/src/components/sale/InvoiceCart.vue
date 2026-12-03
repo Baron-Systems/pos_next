@@ -62,28 +62,28 @@
   ============================================================================
 -->
 <template>
-	<div class="flex flex-col h-full bg-white">
+	<div class="flex flex-col h-full bg-pos-card">
 		<!-- Header with Customer -->
-		<div class="px-2.5 py-2 border-b border-gray-200 bg-gray-50">
+		<div class="px-2.5 py-2 border-b border-pos-line bg-pos-bg">
 			<!-- Inline Customer Search/Selection -->
 			<div ref="customerSearchContainer" class="relative">
 				<div v-if="customer">
 					<!-- Two Cards Layout: Customer Card + Document Type Card -->
 					<div class="flex items-stretch gap-2">
 						<!-- Customer Card -->
-						<div class="flex-1 flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl p-1.5 shadow-sm min-w-0">
+						<div class="flex-1 flex items-center gap-1.5 bg-pos-card border border-pos-line rounded-xl p-1.5 shadow-sm min-w-0">
 							<!-- Customer Avatar & Info -->
 							<div class="flex items-center gap-2 min-w-0 flex-1 px-1.5 py-1">
-								<div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+								<div class="w-8 h-8 bg-gradient-to-br from-brand to-brand rounded-full flex items-center justify-center flex-shrink-0">
 									<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
 									</svg>
 								</div>
 								<div class="min-w-0 flex-1">
-									<p class="text-xs font-semibold text-gray-900 truncate leading-tight">
+									<p class="text-xs font-semibold text-pos-fg truncate leading-tight">
 										{{ customer.customer_name || customer.name }}
 									</p>
-									<p v-if="customer.mobile_no" class="text-[10px] text-gray-500 truncate leading-tight">
+									<p v-if="customer.mobile_no" class="text-[10px] text-pos-muted truncate leading-tight">
 										{{ customer.mobile_no }}
 									</p>
 								</div>
@@ -94,7 +94,7 @@
 								<button
 									type="button"
 									@click.stop="$emit('edit-customer', customer)"
-									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-blue-500 hover:bg-blue-50 active:bg-blue-100 focus:ring-2 focus:ring-blue-400 focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
+									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-brand-link hover:bg-brand-soft active:bg-brand-soft focus:ring-2 focus:ring-brand focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
 									:title="__('Edit customer details')"
 								>
 									<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -102,9 +102,10 @@
 									</svg>
 								</button>
 								<button
+									v-if="settingsStore.allowCreateCustomer"
 									type="button"
 									@click.stop="$emit('create-customer', '')"
-									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-green-600 hover:bg-green-50 active:bg-green-100 focus:ring-2 focus:ring-green-400 focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
+									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-success hover:bg-success-soft active:bg-success-soft focus:ring-2 focus:ring-success focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
 									:title="__('Create new customer')"
 								>
 									<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -116,7 +117,7 @@
 											v-if="settingsStore.allowCustomerPayment"
 											type="button"
 											@click.stop="$emit('customer-payment', customer)"
-											class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
+											class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-success hover:bg-success-soft active:bg-success-soft focus:ring-2 focus:ring-success focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
 											:title="__('Customer payment')"
 										>
 											<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -128,7 +129,7 @@
 								<button
 									type="button"
 									@click.stop="removeCustomer"
-									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-red-500 hover:bg-red-50 active:bg-red-100 focus:ring-2 focus:ring-red-400 focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
+									class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-danger hover:bg-danger-soft active:bg-danger-soft focus:ring-2 focus:ring-danger focus:ring-offset-1 rounded-xl transition-colors touch-manipulation"
 									:title="__('Remove customer')"
 								>
 									<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -141,16 +142,16 @@
 						<!-- Document Type Card -->
 						<div
 							v-if="settingsStore.allowSalesOrder"
-							class="flex items-center bg-white border border-gray-200 rounded-xl p-1.5 shadow-sm flex-shrink-0"
+							class="flex items-center bg-pos-card border border-pos-line rounded-xl p-1.5 shadow-sm flex-shrink-0"
 						>
-							<div class="flex items-center bg-gray-100 rounded-lg p-0.5">
+							<div class="flex items-center bg-pos-bg rounded-lg p-0.5">
 								<button
 									type="button"
 									@click="selectDocType('Sales Invoice')"
 									class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md transition-all duration-200 flex items-center gap-1"
 									:class="cartStore.targetDoctype === 'Sales Invoice'
-										? 'bg-white text-blue-600 shadow-sm'
-										: 'text-gray-500 hover:text-gray-700'"
+										? 'bg-pos-card text-brand-link shadow-sm'
+										: 'text-pos-muted hover:text-pos-fg'"
 									:title="__('Sales Invoice')"
 								>
 									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,8 +164,8 @@
 									@click="selectDocType('Sales Order')"
 									class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md transition-all duration-200 flex items-center gap-1"
 									:class="cartStore.targetDoctype === 'Sales Order'
-										? 'bg-white text-orange-600 shadow-sm'
-										: 'text-gray-500 hover:text-gray-700'"
+										? 'bg-pos-card text-warning shadow-sm'
+										: 'text-pos-muted hover:text-pos-fg'"
 									:title="__('Sales Order')"
 								>
 									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -186,7 +187,7 @@
 							>
 								<svg
 									v-if="customersLoaded"
-									class="w-4 h-4 text-gray-400"
+									class="w-4 h-4 text-pos-muted/70"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24"
@@ -200,7 +201,7 @@
 								</svg>
 								<div
 									v-else
-									class="animate-spin rounded-full h-3.5 w-3.5 border-b-2 border-blue-500"
+									class="animate-spin rounded-full h-3.5 w-3.5 border-b-2 border-brand"
 								></div>
 							</div>
 
@@ -214,7 +215,7 @@
 								@blur="handleSearchBlur($event)"
 								type="text"
 								:placeholder="__('Search or add customer...')"
-								class="w-full h-10 ps-9 pe-3 text-xs border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm transition-shadow"
+								class="w-full h-10 ps-9 pe-3 text-xs border border-pos-line rounded-xl bg-pos-card focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent shadow-sm transition-shadow"
 								:disabled="!customersLoaded"
 								@keydown="handleKeydown"
 								autocomplete="off"
@@ -224,9 +225,10 @@
 
 						<!-- Quick Create Customer Button -->
 						<button
+							v-if="settingsStore.allowCreateCustomer"
 							type="button"
 							@click="createNewCustomer"
-							class="flex items-center justify-center w-10 h-10 bg-green-500 hover:bg-green-600 active:bg-green-700 rounded-xl text-white transition-colors shadow-sm hover:shadow touch-manipulation flex-shrink-0"
+							class="flex items-center justify-center w-10 h-10 bg-success hover:bg-success/90 active:bg-success/90 rounded-xl text-white transition-colors shadow-sm hover:shadow touch-manipulation flex-shrink-0"
 							:title="__('Create new customer')"
 							:aria-label="__('Create new customer')"
 						>
@@ -248,15 +250,15 @@
 						<!-- Document Type Toggle (Sales Invoice / Sales Order) -->
 						<div
 							v-if="settingsStore.allowSalesOrder"
-							class="flex items-center bg-gray-100 rounded-xl p-0.5 h-10"
+							class="flex items-center bg-pos-bg rounded-xl p-0.5 h-10"
 						>
 							<button
 								type="button"
 								@click="selectDocType('Sales Invoice')"
 								class="h-full px-2.5 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center gap-1.5"
 								:class="cartStore.targetDoctype === 'Sales Invoice'
-									? 'bg-white text-blue-600 shadow-sm'
-									: 'text-gray-500 hover:text-gray-700'"
+									? 'bg-pos-card text-brand-link shadow-sm'
+									: 'text-pos-muted hover:text-pos-fg'"
 								:title="__('Sales Invoice')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -269,8 +271,8 @@
 								@click="selectDocType('Sales Order')"
 								class="h-full px-2.5 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center gap-1.5"
 								:class="cartStore.targetDoctype === 'Sales Order'
-									? 'bg-white text-orange-600 shadow-sm'
-									: 'text-gray-500 hover:text-gray-700'"
+									? 'bg-pos-card text-warning shadow-sm'
+									: 'text-pos-muted hover:text-pos-fg'"
 								:title="__('Sales Order')"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -285,14 +287,14 @@
 				<!-- Customer Dropdown -->
 				<div
 					v-if="customerSearchFocused || customerSearch.trim().length >= 2"
-					class="absolute z-50 mt-0.5 w-full bg-white border border-gray-200 rounded-md shadow-lg max-h-[300px] overflow-hidden will-change-transform"
+					class="absolute z-50 mt-0.5 w-full bg-pos-card border border-pos-line rounded-md shadow-lg max-h-[300px] overflow-hidden will-change-transform"
 				>
 					<!-- All Customers Header -->
 					<div
 						v-if="customerSearchFocused && customerSearch.trim().length < 2 && customerResults.length > 0"
-						class="px-2 py-1 bg-gray-50 border-b border-gray-200"
+						class="px-2 py-1 bg-pos-bg border-b border-pos-line"
 					>
-						<span class="text-[10px] font-medium text-gray-500 uppercase tracking-wide">
+						<span class="text-[10px] font-medium text-pos-muted uppercase tracking-wide">
 							{{ __('All Customers') }}
 						</span>
 					</div>
@@ -305,22 +307,22 @@
 							:key="cust.name" :ref="(el) => setCustomerItemRef(el, cust.name)"
 							@mousedown.prevent="selectCustomer(cust)"
 							:class="[
-								'w-full text-start px-2 py-1.5 flex items-center gap-1.5 border-b border-gray-100 last:border-0 touch-manipulation select-none cursor-pointer active:bg-blue-200',
-								index === selectedIndex ? 'bg-blue-200 ring-1 ring-blue-400 shadow-sm font-semibold' : 'hover:bg-blue-50 active:bg-blue-100',
+								'w-full text-start px-2 py-1.5 flex items-center gap-1.5 border-b border-pos-line last:border-0 touch-manipulation select-none cursor-pointer active:bg-brand/15',
+								index === selectedIndex ? 'bg-gold-soft ring-1 ring-gold shadow-sm font-semibold' : 'hover:bg-brand-soft active:bg-brand-soft',
 							]"
 						>
 							<div
-								class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none"
+								class="w-6 h-6 bg-brand-soft rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none"
 							>
-								<span class="text-[10px] font-bold text-blue-600">{{
+								<span class="text-[10px] font-bold text-brand-link">{{
 									getInitials(cust.customer_name)
 								}}</span>
 							</div>
 							<div class="flex-1 min-w-0 pointer-events-none">
-								<p class="text-[11px] font-semibold text-gray-900 truncate">
-									{{ cust.customer_name }}
+								<p class="text-[11px] font-semibold text-pos-fg truncate">
+									{{ cust.customer_name }}<span v-if="Number(cust.is_frozen)" class="ms-1 inline-block px-1.5 py-0.5 rounded bg-brand-soft text-brand-link text-[9px] font-bold align-middle">{{ __('مجمّد') }}</span>
 								</p>
-								<p v-if="cust.mobile_no" class="text-[9px] text-gray-600">
+								<p v-if="cust.mobile_no" class="text-[9px] text-pos-muted">
 									{{ cust.mobile_no }}
 								</p>
 							</div>
@@ -331,8 +333,8 @@
 								:class="[
 									'w-6 h-6 rounded-full flex items-center justify-center transition-all duration-150 flex-shrink-0',
 									isFavoriteCustomer(cust.name)
-										? 'bg-red-50 text-red-500 hover:bg-red-100'
-										: 'bg-gray-100 text-gray-400 hover:bg-gray-200 hover:text-gray-500'
+										? 'bg-danger-soft text-danger hover:bg-danger-soft'
+										: 'bg-pos-bg text-pos-muted/70 hover:bg-pos-line hover:text-pos-muted'
 								]"
 								:title="isFavoriteCustomer(cust.name) ? __('Remove from favorites') : __('Set as favorite customer')"
 							>
@@ -356,7 +358,7 @@
 					<!-- No Results + Create New Option -->
 					<div v-else-if="customerSearch.trim().length >= 2">
 						<div
-							class="px-2 py-1.5 text-center text-[11px] font-medium text-gray-700 border-b border-gray-100"
+							class="px-2 py-1.5 text-center text-[11px] font-medium text-pos-fg border-b border-pos-line"
 						>
 							{{ __('No results for "{0}"', [customerSearch]) }}
 						</div>
@@ -365,15 +367,15 @@
 					<!-- Create New Customer Option -->
 					<button
 						type="button"
-						v-if="customerSearch.trim().length >= 2"
+						v-if="settingsStore.allowCreateCustomer && customerSearch.trim().length >= 2"
 						@mousedown.prevent="createNewCustomer"
-						class="w-full text-start px-2 py-1.5 hover:bg-green-50 active:bg-green-100 flex items-center gap-1.5 border-t border-gray-200 touch-manipulation select-none cursor-pointer"
+						class="w-full text-start px-2 py-1.5 hover:bg-success-soft active:bg-success-soft flex items-center gap-1.5 border-t border-pos-line touch-manipulation select-none cursor-pointer"
 					>
 						<div
-							class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none"
+							class="w-5 h-5 bg-success-soft rounded-full flex items-center justify-center flex-shrink-0 pointer-events-none"
 						>
 							<svg
-								class="w-3 h-3 text-green-600"
+								class="w-3 h-3 text-success"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -387,10 +389,10 @@
 							</svg>
 						</div>
 						<div class="flex-1 pointer-events-none">
-							<p class="text-[11px] font-medium text-green-700">
+							<p class="text-[11px] font-medium text-success">
 								{{ __("Create New Customer") }}
 							</p>
-							<p class="text-[9px] text-green-600">"{{ customerSearch }}"</p>
+							<p class="text-[9px] text-success">"{{ customerSearch }}"</p>
 						</div>
 					</button>
 				</div>
@@ -398,12 +400,12 @@
 		</div>
 
 		<!-- Action Buttons Section -->
-		<div v-if="items.length > 0" class="px-2 py-2 border-b border-gray-200 bg-white">
+		<div v-if="items.length > 0" class="px-2 py-2 border-b border-pos-line bg-pos-card">
 			<div class="flex items-center justify-between mb-1.5">
-				<h2 class="text-xs font-bold text-gray-900">{{ __("Cart Items") }}</h2>
+				<h2 class="text-xs font-bold text-pos-fg">{{ __("Cart Items") }}</h2>
 				<button
 					@click="$emit('clear-cart')"
-					class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors touch-manipulation"
+					class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition-colors touch-manipulation"
 					type="button"
 					:title="__('Clear all items')"
 				>
@@ -430,11 +432,11 @@
 				<button
 					type="button"
 					@click="$emit('show-offers')"
-					class="relative flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 hover:border-green-400 hover:from-green-100 hover:to-emerald-100 hover:shadow-sm transition-all min-w-0 touch-manipulation active:scale-[0.98]"
+					class="relative flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-brand-soft border border-brand/20 hover:border-brand hover:shadow-sm transition-all min-w-0 touch-manipulation active:scale-[0.98]"
 					:aria-label="__('View all available offers')"
 				>
 					<svg
-						class="w-3.5 h-3.5 text-green-600 flex-shrink-0"
+						class="w-3.5 h-3.5 text-brand-link flex-shrink-0"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -446,12 +448,12 @@
 							d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
 						/>
 					</svg>
-					<span class="text-[11px] font-bold text-green-700">{{ __("Offers") }}</span>
+					<span class="text-[11px] font-bold text-brand-link">{{ __("Offers") }}</span>
 					<!-- Badge shows ONLY applied offers count - NOT eligible/pending offers -->
 					<!-- This prevents confusion where offers show as "applied" before backend validation -->
 					<span
 						v-if="appliedOfferCount > 0"
-						class="bg-green-600 text-white text-[9px] font-bold rounded-full px-1.5 py-0.5 flex-shrink-0 min-w-[16px] text-center"
+						class="bg-gold text-gold-fg text-[9px] font-bold rounded-full px-1.5 py-0.5 flex-shrink-0 min-w-[16px] text-center"
 					>
 						{{ appliedOfferCount }}
 					</span>
@@ -461,11 +463,11 @@
 				<button
 					type="button"
 					@click="$emit('apply-coupon')"
-					class="relative flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-purple-50 to-violet-50 border border-purple-200 hover:border-purple-400 hover:from-purple-100 hover:to-violet-100 hover:shadow-sm transition-all min-w-0 touch-manipulation active:scale-[0.98]"
+					class="relative flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-brand-soft border border-brand/20 hover:border-brand hover:shadow-sm transition-all min-w-0 touch-manipulation active:scale-[0.98]"
 					:aria-label="__('Apply coupon code')"
 				>
 					<svg
-						class="w-3.5 h-3.5 text-purple-600 flex-shrink-0"
+						class="w-3.5 h-3.5 text-brand-link flex-shrink-0"
 						fill="currentColor"
 						viewBox="0 0 20 20"
 					>
@@ -474,10 +476,10 @@
 							d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4a2 2 0 00-2 2v2M4 7h16"
 						/>
 					</svg>
-					<span class="text-[11px] font-bold text-purple-700">{{ __("Coupon") }}</span>
+					<span class="text-[11px] font-bold text-brand-link">{{ __("Coupon") }}</span>
 					<span
 						v-if="availableGiftCards.length > 0"
-						class="bg-purple-600 text-white text-[9px] font-bold rounded-full px-1.5 py-0.5 flex-shrink-0 min-w-[16px] text-center"
+						class="bg-brand text-white text-[9px] font-bold rounded-full px-1.5 py-0.5 flex-shrink-0 min-w-[16px] text-center"
 					>
 						{{ availableGiftCards.length }}
 					</span>
@@ -486,17 +488,17 @@
 		</div>
 
 		<!-- Cart Items -->
-		<div class="flex-1 overflow-y-auto p-0.5 sm:p-1.5 bg-gray-50">
+		<div class="flex-1 overflow-y-auto p-0.5 sm:p-1.5 bg-pos-bg">
 			<div
 				v-if="items.length === 0"
 				class="flex flex-col items-center justify-center h-full px-3 sm:px-4 py-6"
 			>
 				<!-- Empty Cart Icon & Message -->
 				<div
-					class="w-14 h-14 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center mb-3"
+					class="w-14 h-14 sm:w-16 sm:h-16 bg-pos-bg rounded-full flex items-center justify-center mb-3"
 				>
 					<svg
-						class="h-7 w-7 sm:h-8 sm:w-8 text-gray-400"
+						class="h-7 w-7 sm:h-8 sm:w-8 text-pos-muted/70"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -509,10 +511,10 @@
 						/>
 					</svg>
 				</div>
-				<p class="text-xs sm:text-sm font-semibold text-gray-900 mb-1">
+				<p class="text-xs sm:text-sm font-semibold text-pos-fg mb-1">
 					{{ __("Your cart is empty") }}
 				</p>
-				<p class="text-[10px] sm:text-xs text-gray-500 mb-5 sm:mb-6">
+				<p class="text-[10px] sm:text-xs text-pos-muted mb-5 sm:mb-6">
 					{{ __("Select items to start or choose a quick action") }}
 				</p>
 
@@ -522,14 +524,14 @@
 					<button
 						type="button"
 						@click="$emit('view-shift')"
-						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 active:bg-blue-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-brand/40 hover:bg-brand-soft active:bg-brand-soft transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('View current shift details')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-blue-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-blue-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand-soft transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-blue-600"
+								class="w-5 h-5 text-brand-link"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -548,7 +550,7 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("View Shift")
 						}}</span>
 					</button>
@@ -557,20 +559,20 @@
 					<button
 						type="button"
 						@click="$emit('show-drafts')"
-						class="relative flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 active:bg-purple-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="relative flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-brand/40 hover:bg-brand-soft active:bg-brand-soft transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('View draft invoices')"
 					>
 						<span
 							v-if="draftsStore.draftsCount > 0"
-							class="absolute top-1 end-1 min-w-[18px] h-[18px] flex items-center justify-center bg-purple-600 text-white text-[10px] font-bold rounded-full px-1"
+							class="absolute top-1 end-1 min-w-[18px] h-[18px] flex items-center justify-center bg-brand text-white text-[10px] font-bold rounded-full px-1"
 						>
 							{{ draftsStore.draftsCount }}
 						</span>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-purple-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-purple-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-brand-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-brand-soft transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-purple-600"
+								class="w-5 h-5 text-brand-link"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -583,7 +585,7 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("Draft Invoices")
 						}}</span>
 					</button>
@@ -592,14 +594,14 @@
 					<button
 						type="button"
 						@click="$emit('show-history')"
-						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-pos-muted/30 hover:bg-pos-bg active:bg-pos-bg transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('View invoice history')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-gray-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-gray-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-pos-bg rounded-full flex items-center justify-center mb-2 group-hover:bg-pos-bg transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-gray-600"
+								class="w-5 h-5 text-pos-muted"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -612,7 +614,7 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("Invoice History")
 						}}</span>
 					</button>
@@ -621,14 +623,14 @@
 					<button
 						type="button"
 						@click="$emit('show-return')"
-						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 active:bg-red-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-danger/40 hover:bg-danger-soft active:bg-danger-soft transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('Process return invoice')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-red-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-red-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-danger-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-danger-soft transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-red-600"
+								class="w-5 h-5 text-danger"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -641,7 +643,7 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("Return Invoice")
 						}}</span>
 					</button>
@@ -650,14 +652,14 @@
 					<button
 						type="button"
 						@click="$emit('close-shift')"
-						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 active:bg-orange-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-warning/40 hover:bg-warning-soft active:bg-warning-soft transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('Close current shift')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-orange-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-orange-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-warning-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-warning-soft transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-orange-600"
+								class="w-5 h-5 text-warning"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -670,23 +672,24 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("Close Shift")
 						}}</span>
 					</button>
 
 					<!-- Create Customer -->
 					<button
+						v-if="settingsStore.allowCreateCustomer"
 						type="button"
 						@click="$emit('create-customer', '')"
-						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-white border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 active:bg-green-100 transition-colors shadow-sm hover:shadow touch-manipulation group"
+						class="flex flex-col items-center justify-center p-3 sm:p-4 bg-pos-card border border-pos-line rounded-lg hover:border-success/40 hover:bg-success-soft active:bg-success-soft transition-colors shadow-sm hover:shadow touch-manipulation group"
 						:title="__('Create new customer')"
 					>
 						<div
-							class="w-9 h-9 sm:w-10 sm:h-10 bg-green-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-green-100 transition-colors"
+							class="w-9 h-9 sm:w-10 sm:h-10 bg-success-soft rounded-full flex items-center justify-center mb-2 group-hover:bg-success-soft transition-colors"
 						>
 							<svg
-								class="w-5 h-5 text-green-600"
+								class="w-5 h-5 text-success"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -699,7 +702,7 @@
 								/>
 							</svg>
 						</div>
-						<span class="text-[11px] sm:text-xs font-semibold text-gray-700">{{
+						<span class="text-[11px] sm:text-xs font-semibold text-pos-fg">{{
 							__("Create Customer")
 						}}</span>
 					</button>
@@ -711,12 +714,12 @@
 					v-for="(item, index) in items"
 					:key="`${item.item_code}-${item.uom}`"
 					@click="openEditDialog(item)"
-					class="bg-white border border-gray-200 rounded-md hover:border-blue-300 hover:shadow-md transition-all duration-200 active:scale-[0.99] cursor-pointer group flex overflow-hidden"
+					class="bg-pos-card border border-pos-line rounded-md hover:border-brand/40 hover:shadow-md transition-all duration-200 active:scale-[0.99] cursor-pointer group flex overflow-hidden"
 				>
 					<div class="flex-1 min-w-0 flex gap-1.5 sm:gap-2 p-1.5 sm:p-2">
 						<!-- Item Image Thumbnail -->
 						<div
-							class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden border border-gray-200"
+							class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-pos-bg to-pos-bg rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden border border-pos-line"
 						>
 							<img
 								v-if="item.image"
@@ -730,7 +733,7 @@
 							/>
 							<svg
 								v-else
-								class="h-5 w-5 sm:h-6 sm:w-6 text-gray-400"
+								class="h-5 w-5 sm:h-6 sm:w-6 text-pos-muted/70"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -750,14 +753,14 @@
 							<div class="flex items-start justify-between gap-0.5 mb-0.5">
 								<div class="flex items-center gap-1.5 flex-1 min-w-0">
 									<h4
-										class="text-xs sm:text-sm font-extrabold text-gray-900 truncate leading-tight"
+										class="text-xs sm:text-sm font-extrabold text-pos-fg truncate leading-tight"
 									>
 										{{ item.item_name }}
 									</h4>
 									<!-- Free Item Badge -->
 									<span
 										v-if="item.free_qty && item.free_qty > 0"
-										class="inline-flex items-center px-1.5 py-0.5 bg-green-600 text-white rounded-full text-[9px] font-bold flex-shrink-0"
+										class="inline-flex items-center px-1.5 py-0.5 bg-success text-white rounded-full text-[9px] font-bold flex-shrink-0"
 										:title="__('{0} free item(s) included', [item.free_qty])"
 									>
 										<svg
@@ -775,7 +778,7 @@
 									<!-- Discount Badge -->
 									<div
 										v-if="item.discount_amount && item.discount_amount > 0"
-										class="inline-flex items-center px-1.5 py-0.5 bg-gradient-to-r from-red-50 to-orange-50 text-red-700 rounded-full text-[9px] font-bold border border-red-200 flex-shrink-0"
+										class="inline-flex items-center px-1.5 py-0.5 bg-gradient-to-r from-danger-soft to-warning-soft text-danger rounded-full text-[9px] font-bold border border-danger/20 flex-shrink-0"
 									>
 										<svg
 											class="w-2.5 h-2.5 me-0.5"
@@ -797,7 +800,7 @@
 									<!-- Return Badge -->
 									<span
 										v-if="item.quantity < 0"
-										class="inline-flex items-center px-1.5 py-0.5 bg-red-600 text-white rounded-full text-[9px] font-bold flex-shrink-0"
+										class="inline-flex items-center px-1.5 py-0.5 bg-danger text-white rounded-full text-[9px] font-bold flex-shrink-0"
 									>
 										{{ __("Return") }}
 									</span>
@@ -816,14 +819,14 @@
 									>
 										<!-- Serial count badge -->
 										<div
-											class="flex items-center bg-blue-50 border border-blue-200 rounded-lg px-2 h-10 sm:h-11"
+											class="flex items-center bg-brand-soft border border-brand/20 rounded-lg px-2 h-10 sm:h-11"
 										>
 											<FeatherIcon
 												name="hash"
-												class="w-4 h-4 text-blue-500 me-1"
+												class="w-4 h-4 text-brand-link me-1"
 											/>
 											<span
-												class="text-sm sm:text-base font-bold text-blue-700"
+												class="text-sm sm:text-base font-bold text-brand-link"
 												>{{ item.quantity }}</span
 											>
 										</div>
@@ -831,7 +834,7 @@
 										<button
 											type="button"
 											@click="openEditDialog(item)"
-											class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 focus:ring-2 focus:ring-blue-400 focus:ring-offset-1 text-white rounded-lg transition-colors shadow-sm touch-manipulation"
+											class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-brand hover:bg-brand-hover active:bg-brand-hover focus:ring-2 focus:ring-brand focus:ring-offset-1 text-white rounded-lg transition-colors shadow-sm touch-manipulation"
 											:title="__('Edit serials')"
 										>
 											<FeatherIcon name="edit-2" class="w-5 h-5" />
@@ -840,13 +843,13 @@
 									<!-- For non-serial items, show normal quantity controls -->
 									<div
 										v-else
-										class="flex items-center bg-gray-50 border border-gray-200 rounded-lg overflow-hidden"
+										class="flex items-center bg-pos-bg border border-pos-line rounded-lg overflow-hidden"
 										@click.stop
 									>
 										<button
 											type="button"
 											@click="decrementQuantity(item)"
-											class="w-11 h-10 sm:w-12 sm:h-11 bg-white hover:bg-gray-100 active:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:ring-inset flex items-center justify-center font-bold text-gray-700 transition-colors touch-manipulation border-e border-gray-200"
+											class="w-11 h-10 sm:w-12 sm:h-11 bg-pos-card hover:bg-pos-bg active:bg-pos-line focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-pos-fg transition-colors touch-manipulation border-e border-pos-line"
 											:aria-label="__('Decrease quantity')"
 											:title="__('Decrease quantity')"
 										>
@@ -872,14 +875,14 @@
 											@keydown.enter="$event.target.blur()"
 											type="text"
 											inputmode="decimal"
-											class="w-10 sm:w-16 h-10 sm:h-11 text-center bg-white border-0 text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
-											:class="item.quantity < 0 ? 'text-red-600' : 'text-gray-900'"
+											class="w-10 sm:w-16 h-10 sm:h-11 text-center bg-pos-card border-0 text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-brand"
+											:class="item.quantity < 0 ? 'text-danger' : 'text-pos-fg'"
 											:aria-label="__('Quantity')"
 										/>
 										<button
 											type="button"
 											@click="incrementQuantity(item)"
-											class="w-11 h-10 sm:w-12 sm:h-11 bg-white hover:bg-gray-100 active:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:ring-inset flex items-center justify-center font-bold text-gray-700 transition-colors touch-manipulation border-s border-gray-200"
+											class="w-11 h-10 sm:w-12 sm:h-11 bg-pos-card hover:bg-pos-bg active:bg-pos-line focus:ring-2 focus:ring-brand focus:ring-inset flex items-center justify-center font-bold text-pos-fg transition-colors touch-manipulation border-s border-pos-line"
 											:aria-label="__('Increase quantity')"
 											:title="__('Increase quantity')"
 										>
@@ -910,8 +913,8 @@
 											:class="[
 												'h-10 sm:h-11 text-xs sm:text-sm font-bold rounded-lg ps-2.5 pe-6 transition-all touch-manipulation flex items-center justify-center min-w-[52px]',
 												item.item_uoms && item.item_uoms.length > 0
-													? 'bg-blue-500 text-white border border-blue-400 hover:bg-blue-600 active:scale-95 cursor-pointer'
-													: 'bg-gray-100 text-gray-500 border border-gray-200 cursor-not-allowed opacity-60',
+													? 'bg-brand text-white border border-brand hover:bg-brand active:scale-95 cursor-pointer'
+													: 'bg-pos-bg text-pos-muted border border-pos-line cursor-not-allowed opacity-60',
 											]"
 											:title="
 												item.item_uoms && item.item_uoms.length > 0
@@ -933,7 +936,7 @@
 													: '',
 												item.item_uoms && item.item_uoms.length > 0
 													? 'text-white'
-													: 'text-gray-400',
+													: 'text-pos-muted/70',
 											]"
 											fill="none"
 											stroke="currentColor"
@@ -949,7 +952,7 @@
 									</div>
 
 									<!-- Price -->
-									<span class="text-[10px] sm:text-xs font-bold text-gray-700">
+									<span class="text-[10px] sm:text-xs font-bold text-pos-fg">
 										{{ formatCurrency(item.rate) }}
 									</span>
 								</div>
@@ -959,7 +962,7 @@
 									<div class="text-end flex-shrink-0">
 										<div
 											class="text-xs sm:text-sm font-bold leading-none"
-											:class="(item.amount || item.rate * item.quantity) < 0 ? 'text-red-600' : 'text-blue-600'"
+											:class="(item.amount || item.rate * item.quantity) < 0 ? 'text-danger' : 'text-brand-link'"
 										>
 											{{
 												formatCurrency(
@@ -976,7 +979,7 @@
 					<button
 						type="button"
 						@click.stop="$emit('remove-item', item.item_code, item.uom)"
-						class="flex items-center justify-center w-9 sm:w-10 bg-gray-400 hover:bg-gray-500 active:bg-gray-600 text-white transition-colors flex-shrink-0 touch-manipulation active:scale-95"
+						class="flex items-center justify-center w-9 sm:w-10 bg-pos-bg text-pos-muted border-s border-pos-line hover:bg-danger hover:text-white active:bg-danger/90 active:text-white transition-colors flex-shrink-0 touch-manipulation active:scale-95"
 						:aria-label="__('Remove {0}', [item.item_name])"
 						:title="__('Remove item')"
 					>
@@ -999,23 +1002,23 @@
 		</div>
 
 		<!-- Totals Summary -->
-		<div class="p-1.5 sm:p-2 bg-white border-t border-gray-200">
+		<div class="p-1.5 sm:p-2 bg-pos-card border-t border-pos-line">
 			<!-- Summary Details -->
 			<div v-if="items.length > 0" class="mb-1.5">
-				<div class="flex items-center justify-between text-xs text-gray-600 gap-2">
+				<div class="flex items-center justify-between text-xs text-pos-muted gap-2">
 					<div class="flex flex-col items-center flex-1">
 						<span class="font-medium">{{ __("عدد الأصناف") }}</span>
-						<span class="font-bold text-gray-900">{{ items.length }}</span>
+						<span class="font-bold text-pos-fg">{{ items.length }}</span>
 					</div>
-					<div class="w-px h-8 bg-gray-200"></div>
+					<div class="w-px h-8 bg-pos-line"></div>
 					<div class="flex flex-col items-center flex-1">
 						<span class="font-medium">{{ __("Total Quantity") }}</span>
-						<span class="font-bold text-gray-900">{{ formatQuantity(totalQuantity) }}</span>
+						<span class="font-bold text-pos-fg">{{ formatQuantity(totalQuantity) }}</span>
 					</div>
-					<div class="w-px h-8 bg-gray-200"></div>
+					<div class="w-px h-8 bg-pos-line"></div>
 					<div class="flex flex-col items-center flex-1">
 						<span class="font-medium">{{ __("Subtotal") }}</span>
-						<span class="font-bold text-gray-900">{{ formatCurrency(displaySubtotal) }}</span>
+						<span class="font-bold text-pos-fg">{{ formatCurrency(displaySubtotal) }}</span>
 					</div>
 				</div>
 			</div>
@@ -1025,11 +1028,11 @@
 				<!-- Offer Discount Display - Highlighted -->
 				<div
 					v-if="offerDiscount > 0"
-					class="flex items-center justify-between mb-0.5 bg-red-50 rounded px-1.5 py-1 -mx-0.5"
+					class="flex items-center justify-between mb-0.5 bg-danger-soft rounded px-1.5 py-1 -mx-0.5"
 				>
 					<div class="flex items-center gap-1">
 						<svg
-							class="w-3.5 h-3.5 text-red-600"
+							class="w-3.5 h-3.5 text-danger"
 							fill="currentColor"
 							viewBox="0 0 20 20"
 						>
@@ -1039,9 +1042,9 @@
 								clip-rule="evenodd"
 							/>
 						</svg>
-						<span class="text-xs font-bold text-red-700">{{ __("Offer Discount") }}</span>
+						<span class="text-xs font-bold text-danger">{{ __("Offer Discount") }}</span>
 					</div>
-					<span class="text-sm font-extrabold text-red-600 text-center min-w-[60px]">{{
+					<span class="text-sm font-extrabold text-danger text-center min-w-[60px]">{{
 						formatCurrency(offerDiscount)
 					}}</span>
 				</div>
@@ -1049,11 +1052,11 @@
 				<!-- Discount Display - Highlighted -->
 				<div
 					v-if="discountAmount > 0"
-					class="flex items-center justify-between mb-0.5 bg-red-50 rounded px-1.5 py-1 -mx-0.5"
+					class="flex items-center justify-between mb-0.5 bg-danger-soft rounded px-1.5 py-1 -mx-0.5"
 				>
 					<div class="flex items-center gap-1">
 						<svg
-							class="w-3.5 h-3.5 text-red-600"
+							class="w-3.5 h-3.5 text-danger"
 							fill="currentColor"
 							viewBox="0 0 20 20"
 						>
@@ -1063,30 +1066,40 @@
 								clip-rule="evenodd"
 							/>
 						</svg>
-						<span class="text-xs font-bold text-red-700">{{ __("Discount") }}</span>
+						<span class="text-xs font-bold text-danger">{{ __("Discount") }}</span>
 					</div>
-					<span class="text-sm font-extrabold text-red-600 text-center min-w-[60px]">{{
+					<span class="text-sm font-extrabold text-danger text-center min-w-[60px]">{{
 						formatCurrency(discountAmount)
 					}}</span>
 				</div>
 			</div>
 
 			<!-- Grand Total -->
-			<div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-2.5 mb-1.5">
+			<div class="bg-gradient-to-r from-brand-soft to-brand-soft rounded-lg p-2.5 mb-1.5">
 				<div class="flex items-center justify-between">
-					<span class="text-sm font-extrabold text-gray-900">{{
-						__("Grand Total")
-					}}</span>
+					<span class="flex items-center gap-2 min-w-0">
+						<span class="text-sm font-extrabold text-pos-fg">{{
+							__("Grand Total")
+						}}</span>
+						<!-- Unsaved badge (as in Frappe desk): light gold, navy text, rounded -->
+						<span
+							v-if="cartStore.hasUnsavedChanges"
+							class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-soft text-gold-fg border border-gold/40 dark:bg-gold dark:border-gold text-[10px] font-semibold whitespace-nowrap"
+							:title="__('Not Saved')"
+						>
+							{{ __("Not Saved") }}
+						</span>
+					</span>
 					<div class="flex items-center gap-2">
 						<span
-							class="text-xl sm:text-2xl font-black text-blue-600 text-center min-w-[60px]"
+							class="text-xl sm:text-2xl font-black text-brand-link text-center min-w-[60px]"
 						>
 							{{ formatCurrency(displayGrandTotal) }}
 						</span>
 						<button
 							type="button"
 							@click="$emit('print-last-invoice')"
-							class="w-8 h-8 flex items-center justify-center bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white rounded-lg transition-colors touch-manipulation flex-shrink-0"
+							class="w-8 h-8 flex items-center justify-center bg-brand hover:bg-brand-hover active:bg-brand-hover text-white rounded-lg transition-colors touch-manipulation flex-shrink-0"
 							:title="__('Print last invoice')"
 						>
 							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -1106,12 +1119,12 @@
 						v-if="items.length > 0 && settingsStore.allowAdditionalDiscount"
 						class="flex items-center gap-1 flex-shrink-0"
 					>
-						<div class="flex items-center border border-orange-300 rounded-lg bg-white overflow-hidden h-8">
+						<div class="flex items-center border border-warning/40 rounded-lg bg-pos-card overflow-hidden h-8">
 							<button
 								type="button"
 								@click="decrementAdditionalDiscount"
 								:disabled="localAdditionalDiscount <= 0"
-								class="h-8 w-7 flex items-center justify-center text-orange-600 hover:bg-orange-50 disabled:text-gray-300 disabled:hover:bg-transparent transition-colors flex-shrink-0 touch-manipulation"
+								class="h-8 w-7 flex items-center justify-center text-warning hover:bg-warning-soft disabled:text-pos-muted/50 disabled:hover:bg-transparent transition-colors flex-shrink-0 touch-manipulation"
 								:aria-label="__('Decrease discount')"
 							>
 								<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1133,7 +1146,7 @@
 							<button
 								type="button"
 								@click="incrementAdditionalDiscount"
-								class="h-8 w-7 flex items-center justify-center text-orange-600 hover:bg-orange-50 transition-colors flex-shrink-0 touch-manipulation"
+								class="h-8 w-7 flex items-center justify-center text-warning hover:bg-warning-soft transition-colors flex-shrink-0 touch-manipulation"
 								:aria-label="__('Increase discount')"
 							>
 								<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1147,8 +1160,8 @@
 							:class="[
 								'h-8 w-8 rounded-lg text-xs font-bold transition-colors touch-manipulation',
 								additionalDiscountType === 'percentage'
-									? 'bg-orange-500 text-white'
-									: 'bg-white text-orange-600 border border-orange-300 hover:bg-orange-50',
+									? 'bg-warning text-white'
+									: 'bg-pos-card text-warning border border-warning/40 hover:bg-warning-soft',
 							]"
 						>
 							%
@@ -1159,8 +1172,8 @@
 							:class="[
 								'h-8 w-8 rounded-lg text-xs font-bold transition-colors touch-manipulation',
 								additionalDiscountType === 'amount'
-									? 'bg-orange-500 text-white'
-									: 'bg-white text-orange-600 border border-orange-300 hover:bg-orange-50',
+									? 'bg-warning text-white'
+									: 'bg-pos-card text-warning border border-warning/40 hover:bg-warning-soft',
 							]"
 						>
 							{{ currencySymbol }}
@@ -1174,8 +1187,8 @@
 						:class="[
 							'flex-1 min-w-[6.5rem] py-2.5 px-2 rounded-lg font-semibold text-xs transition-all inline-flex items-center justify-center gap-1.5 touch-manipulation overflow-visible',
 							items.length === 0 || customerIsFavorite
-								? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-								: 'bg-amber-600 text-white hover:bg-amber-700 active:bg-amber-800 shadow-md hover:shadow-lg',
+								? 'bg-pos-line text-pos-muted cursor-not-allowed'
+								: 'bg-warning text-white hover:bg-warning/90 active:bg-warning/90 shadow-md hover:shadow-lg',
 						]"
 						:title="__('Pay later with all debt')"
 						:aria-label="__('Pay Later (All Debt)')"
@@ -1196,8 +1209,8 @@
 						:class="[
 							'flex-1 min-w-[5rem] py-4 min-h-[3.5rem] px-2 rounded-lg font-bold text-xs transition-all inline-flex items-center justify-center gap-1.5 touch-manipulation overflow-visible',
 							items.length === 0 || !customerIsFavorite
-								? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-								: 'bg-green-600 hover:bg-green-700 active:bg-green-800 text-white shadow active:scale-[0.98]',
+								? 'bg-pos-line text-pos-muted cursor-not-allowed'
+								: 'bg-success hover:bg-success/90 active:bg-success/90 text-white shadow active:scale-[0.98]',
 						]"
 						:title="__('Pay with selected method and complete order')"
 						:aria-label="quickPayButtonText"
@@ -1213,7 +1226,7 @@
 						@click.stop="$emit('switch-payment-method')"
 						:class="[
 							'w-14 flex-shrink-0 rounded-lg font-bold text-xs transition-all inline-flex items-center justify-center touch-manipulation overflow-visible',
-							'bg-green-700 hover:bg-green-800 active:bg-green-900 text-white shadow active:scale-[0.98]',
+							'bg-success/90 hover:bg-success/90 active:bg-success/90 text-white shadow active:scale-[0.98]',
 						]"
 						:title="__('Switch payment method')"
 						:aria-label="__('Switch payment method')"
@@ -1235,7 +1248,7 @@
 								:min="0.01"
 								:max="grandTotal"
 								step="0.01"
-								class="w-full h-10 px-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+								class="w-full h-10 px-2 text-xs border border-pos-muted/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-pos-card"
 								:disabled="items.length === 0 || props.customerIsFavorite"
 								:title="props.customerIsFavorite ? __('Partial payment is not allowed for favorite customers.') : ''"
 							/>
@@ -1251,8 +1264,8 @@
 							:class="[
 								'px-3 py-2.5 rounded-lg font-bold text-xs transition-all inline-flex items-center justify-center gap-1.5 touch-manipulation overflow-visible',
 								isPartialPaymentDisabled
-									? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-									: 'bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-lg hover:shadow-xl active:scale-[0.98]',
+									? 'bg-pos-line text-pos-muted cursor-not-allowed'
+									: 'bg-brand hover:bg-brand-hover active:bg-brand-hover text-white shadow-lg hover:shadow-xl active:scale-[0.98]',
 							]"
 							:aria-label="__('Partial Payment')"
 							:title="props.customerIsFavorite ? __('Partial payment is not allowed for favorite customers.') : ''"
@@ -1271,7 +1284,7 @@
 							<textarea
 								v-model="cartStore.draftNote"
 								rows="1"
-								class="w-full h-10 px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent bg-white resize-none"
+								class="w-full h-10 px-2.5 py-1.5 text-xs border border-pos-muted/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-pos-muted/30 focus:border-transparent bg-pos-card resize-none"
 								:placeholder="__('اكتب ملاحظة للفاتورة قبل التعليق...')"
 							></textarea>
 						</div>
@@ -1281,7 +1294,7 @@
 							type="button"
 							v-if="items.length > 0"
 							@click="$emit('save-draft')"
-							class="w-1/3 min-w-0 py-2.5 px-2 rounded-lg font-semibold text-xs text-gray-700 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 border border-gray-300 transition-all touch-manipulation active:scale-[0.98] inline-flex items-center justify-center gap-1.5 overflow-visible"
+							class="w-1/3 min-w-0 py-2.5 px-2 rounded-lg font-semibold text-xs text-pos-fg bg-pos-bg hover:bg-pos-line active:bg-pos-line border border-pos-muted/30 transition-all touch-manipulation active:scale-[0.98] inline-flex items-center justify-center gap-1.5 overflow-visible"
 							:aria-label="__('Hold order as draft')"
 						>
 							<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -1311,7 +1324,7 @@
 		<div
 			v-if="activeUomItem && activeUomItem.item_uoms && activeUomItem.item_uoms.length > 0"
 			data-uom-dropdown
-			class="fixed bg-white border border-blue-300 rounded-lg shadow-xl z-[9999] overflow-hidden"
+			class="fixed bg-pos-card border border-brand/40 rounded-lg shadow-xl z-[9999] overflow-hidden"
 			:style="{
 				top: uomDropdownPos.top + 'px',
 				left: uomDropdownPos.left + 'px',
@@ -1322,10 +1335,10 @@
 				type="button"
 				@click="selectUom(activeUomItem, activeUomItem.stock_uom)"
 				:class="[
-					'w-full text-start px-2.5 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm font-semibold transition-colors border-b border-gray-100 touch-manipulation active:bg-blue-100',
+					'w-full text-start px-2.5 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm font-semibold transition-colors border-b border-pos-line touch-manipulation active:bg-brand-soft',
 					(activeUomItem.uom || activeUomItem.stock_uom) === activeUomItem.stock_uom
-						? 'bg-blue-50 text-blue-700'
-						: 'text-gray-700 hover:bg-blue-50',
+						? 'bg-brand-soft text-brand-link'
+						: 'text-pos-fg hover:bg-brand-soft',
 				]"
 			>
 				{{ activeUomItem.stock_uom || __("Nos", null, "UOM") }}
@@ -1336,10 +1349,10 @@
 				type="button"
 				@click="selectUom(activeUomItem, uomData.uom)"
 				:class="[
-					'w-full text-start px-2.5 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm font-semibold transition-colors border-b border-gray-100 last:border-0 touch-manipulation active:bg-blue-100',
+					'w-full text-start px-2.5 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm font-semibold transition-colors border-b border-pos-line last:border-0 touch-manipulation active:bg-brand-soft',
 					(activeUomItem.uom || activeUomItem.stock_uom) === uomData.uom
-						? 'bg-blue-50 text-blue-700'
-						: 'text-gray-700 hover:bg-blue-50',
+						? 'bg-brand-soft text-brand-link'
+						: 'text-pos-fg hover:bg-brand-soft',
 				]"
 			>
 				{{ uomData.uom }}
@@ -1358,6 +1371,7 @@ import { usePOSCartStore } from "@/stores/posCart";
 import { usePOSSettingsStore } from "@/stores/posSettings";
 import { usePOSOffersStore } from "@/stores/posOffers";
 import { useCustomerSearchStore } from "@/stores/customerSearch";
+import { useToast } from "@/composables/useToast";
 import { useBootstrapStore } from "@/stores/bootstrap";
 import { usePOSDraftsStore } from "@/stores/posDrafts";
 import { formatCurrency as formatCurrencyUtil, getCurrencySymbol } from "@/utils/currency";
@@ -1903,6 +1917,11 @@ function handleKeydown(event) {
  * @param {Object} cust - Customer object to select
  */
 function selectCustomer(cust) {
+	// Frozen customers stay visible but cannot be transacted
+	if (cust && Number(cust.is_frozen)) {
+		useToast().showError(__("{0} is frozen. Please contact the manager.", [cust.customer_name || cust.name]));
+		return;
+	}
 	// Track selection for frequent customers feature
 	customerSearchStore.trackCustomerSelection(cust.name);
 	emit("select-customer", cust);

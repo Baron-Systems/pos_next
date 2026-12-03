@@ -5,20 +5,20 @@
 	>
 		<template #body-content>
 			<div v-if="loading" class="text-center py-12">
-				<div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
-				<p class="mt-3 text-sm text-gray-500">{{ __('Loading invoice details...') }}</p>
+				<div class="animate-spin rounded-full h-10 w-10 border-b-2 border-brand mx-auto"></div>
+				<p class="mt-3 text-sm text-pos-muted">{{ __('Loading invoice details...') }}</p>
 			</div>
 
 			<div v-else-if="invoiceData" class="flex flex-col gap-6">
 				<!-- Invoice Header -->
-				<div class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4 md:p-5 border border-indigo-100">
+				<div class="bg-gradient-to-r from-brand-soft to-brand-soft rounded-lg p-4 md:p-5 border border-brand/20">
 					<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
 						<div class="flex-1">
 							<div class="flex items-center gap-3 mb-2 flex-wrap">
-								<h3 class="text-lg md:text-xl font-bold text-gray-900">{{ invoiceData.name }}</h3>
+								<h3 class="text-lg md:text-xl font-bold text-pos-fg">{{ invoiceData.name }}</h3>
 								<span
 									v-if="invoiceData.is_return"
-									class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
+									class="px-3 py-1 text-xs font-semibold rounded-full bg-danger-soft text-danger"
 								>
 									{{ __('Return Invoice') }}
 								</span>
@@ -34,22 +34,22 @@
 							</div>
 							<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
 								<div class="text-start">
-									<span class="text-gray-600">{{ __('Customer:') }}</span>
-									<span class="ms-2 font-semibold text-gray-900">{{ invoiceData.customer_name || invoiceData.customer }}</span>
+									<span class="text-pos-muted">{{ __('Customer:') }}</span>
+									<span class="ms-2 font-semibold text-pos-fg">{{ invoiceData.customer_name || invoiceData.customer }}</span>
 								</div>
 								<div class="text-start">
-									<span class="text-gray-600">{{ __('Date:') }}</span>
-									<span class="ms-2 font-medium text-gray-900">{{ formatDate(invoiceData.posting_date) }} {{ formatTime(invoiceData.posting_time) }}</span>
+									<span class="text-pos-muted">{{ __('Date:') }}</span>
+									<span class="ms-2 font-medium text-pos-fg">{{ formatDate(invoiceData.posting_date) }} {{ formatTime(invoiceData.posting_time) }}</span>
 								</div>
 								<div v-if="invoiceData.return_against" class="text-start">
-									<span class="text-gray-600">{{ __('Return Against:') }}</span>
-									<span class="ms-2 font-medium text-gray-900">{{ invoiceData.return_against }}</span>
+									<span class="text-pos-muted">{{ __('Return Against:') }}</span>
+									<span class="ms-2 font-medium text-pos-fg">{{ invoiceData.return_against }}</span>
 								</div>
 							</div>
 						</div>
 						<div class="text-start sm:text-end">
-							<div class="text-xs text-gray-500 mb-1">{{ __('Grand Total') }}</div>
-							<div class="text-xl md:text-2xl font-bold text-indigo-600">
+							<div class="text-xs text-pos-muted mb-1">{{ __('Grand Total') }}</div>
+							<div class="text-xl md:text-2xl font-bold text-brand-link">
 								{{ formatCurrency(invoiceData.grand_total) }}
 							</div>
 						</div>
@@ -57,16 +57,16 @@
 				</div>
 
 				<!-- Credit Sale Return Notice -->
-				<div v-if="invoiceData.is_return && isCreditSaleReturn" class="bg-gradient-to-r rtl:bg-gradient-to-l from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200">
+				<div v-if="invoiceData.is_return && isCreditSaleReturn" class="bg-gradient-to-r rtl:bg-gradient-to-l from-brand-soft to-brand-soft rounded-lg p-4 border border-brand/20">
 					<div class="flex flex-row-reverse items-start gap-3">
-						<div class="w-8 h-8 rounded-full bg-blue-200 flex items-center justify-center flex-shrink-0">
-							<svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<div class="w-8 h-8 rounded-full bg-brand/15 flex items-center justify-center flex-shrink-0">
+							<svg class="w-4 h-4 text-brand-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 							</svg>
 						</div>
 						<div class="text-end flex-1">
-							<h4 class="text-sm font-semibold text-blue-900">{{ __('Credit Sale Return') }}</h4>
-							<p class="text-xs text-blue-700 mt-1">
+							<h4 class="text-sm font-semibold text-brand-link">{{ __('Credit Sale Return') }}</h4>
+							<p class="text-xs text-brand-link mt-1">
 								{{ __('This return was against a Pay on Account invoice. The accounts receivable balance has been reversed. No cash refund was processed.') }}
 							</p>
 						</div>
@@ -74,16 +74,16 @@
 				</div>
 
 				<!-- Pay on Account Notice (for original credit sales) -->
-				<div v-else-if="!invoiceData.is_return && isCreditSale" class="bg-gradient-to-r rtl:bg-gradient-to-l from-amber-50 to-orange-50 rounded-lg p-4 border border-amber-200">
+				<div v-else-if="!invoiceData.is_return && isCreditSale" class="bg-gradient-to-r rtl:bg-gradient-to-l from-warning-soft to-warning-soft rounded-lg p-4 border border-warning/20">
 					<div class="flex flex-row-reverse items-start gap-3">
-						<div class="w-8 h-8 rounded-full bg-amber-200 flex items-center justify-center flex-shrink-0">
-							<svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<div class="w-8 h-8 rounded-full bg-warning/15 flex items-center justify-center flex-shrink-0">
+							<svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 							</svg>
 						</div>
 						<div class="text-end flex-1">
-							<h4 class="text-sm font-semibold text-amber-900">{{ __('Pay on Account') }}</h4>
-							<p class="text-xs text-amber-700 mt-1">
+							<h4 class="text-sm font-semibold text-warning">{{ __('Pay on Account') }}</h4>
+							<p class="text-xs text-warning mt-1">
 								{{ __('This invoice was sold on credit. The customer owes the full amount.') }}
 							</p>
 						</div>
@@ -92,7 +92,7 @@
 
 				<!-- Items Section -->
 				<div>
-					<h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+					<h4 class="text-sm font-semibold text-pos-fg mb-3 flex items-center">
 						<svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
 						</svg>
@@ -103,60 +103,60 @@
 						<div
 							v-for="(item, idx) in invoiceData.items"
 							:key="idx"
-							class="bg-white border border-gray-200 rounded-lg p-3"
+							class="bg-pos-card border border-pos-line rounded-lg p-3"
 						>
 							<!-- Item Name & Amount Row -->
 							<div class="flex items-center justify-between gap-3 mb-2">
 								<div class="flex-1 min-w-0 text-center">
-									<div class="text-sm font-semibold text-gray-900">{{ item.item_name }}</div>
-									<div class="text-xs text-gray-500">{{ item.item_code }}</div>
+									<div class="text-sm font-semibold text-pos-fg">{{ item.item_name }}</div>
+									<div class="text-xs text-pos-muted">{{ item.item_code }}</div>
 								</div>
 							</div>
 							<!-- Details Grid -->
-							<div class="grid grid-cols-3 gap-2 text-center border-t border-gray-100 pt-2">
+							<div class="grid grid-cols-3 gap-2 text-center border-t border-pos-line pt-2">
 								<div>
-									<div class="text-xs text-gray-500">{{ __('Qty') }}</div>
-									<div class="text-sm font-medium text-gray-900">{{ item.quantity }}</div>
+									<div class="text-xs text-pos-muted">{{ __('Qty') }}</div>
+									<div class="text-sm font-medium text-pos-fg">{{ item.quantity }}</div>
 								</div>
 								<div>
-									<div class="text-xs text-gray-500">{{ __('Rate') }}</div>
-									<div class="text-sm font-medium text-gray-900">{{ formatCurrency(item.rate) }}</div>
+									<div class="text-xs text-pos-muted">{{ __('Rate') }}</div>
+									<div class="text-sm font-medium text-pos-fg">{{ formatCurrency(item.rate) }}</div>
 								</div>
 								<div>
-									<div class="text-xs text-gray-500">{{ __('Amount') }}</div>
-									<div class="text-sm font-semibold text-gray-900">{{ formatCurrency(item.amount) }}</div>
+									<div class="text-xs text-pos-muted">{{ __('Amount') }}</div>
+									<div class="text-sm font-semibold text-pos-fg">{{ formatCurrency(item.amount) }}</div>
 								</div>
 							</div>
 							<!-- Discount Row (if applicable) -->
-							<div v-if="item.discount_percentage" class="text-center text-xs text-orange-600 mt-2 pt-2 border-t border-gray-100">
+							<div v-if="item.discount_percentage" class="text-center text-xs text-warning mt-2 pt-2 border-t border-pos-line">
 								{{ __('Discount:') }} {{ item.discount_percentage }}%
 							</div>
 						</div>
 					</div>
 					<!-- Desktop Table View -->
-					<div class="hidden md:block border border-gray-200 rounded-lg overflow-hidden">
-						<table class="min-w-full divide-y divide-gray-200">
-							<thead class="bg-gray-50">
+					<div class="hidden md:block border border-pos-line rounded-lg overflow-hidden">
+						<table class="min-w-full divide-y divide-pos-line">
+							<thead class="bg-pos-bg">
 								<tr>
-									<th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ __('Item') }}</th>
-									<th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ __('Qty') }}</th>
-									<th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ __('Rate') }}</th>
-									<th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ __('Discount') }}</th>
-									<th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ __('Amount') }}</th>
+									<th class="px-4 py-3 text-center text-xs font-semibold text-pos-muted uppercase tracking-wider">{{ __('Item') }}</th>
+									<th class="px-4 py-3 text-center text-xs font-semibold text-pos-muted uppercase tracking-wider">{{ __('Qty') }}</th>
+									<th class="px-4 py-3 text-center text-xs font-semibold text-pos-muted uppercase tracking-wider">{{ __('Rate') }}</th>
+									<th class="px-4 py-3 text-center text-xs font-semibold text-pos-muted uppercase tracking-wider">{{ __('Discount') }}</th>
+									<th class="px-4 py-3 text-center text-xs font-semibold text-pos-muted uppercase tracking-wider">{{ __('Amount') }}</th>
 								</tr>
 							</thead>
-							<tbody class="bg-white divide-y divide-gray-200">
-								<tr v-for="(item, idx) in invoiceData.items" :key="idx" class="hover:bg-gray-50">
+							<tbody class="bg-pos-card divide-y divide-pos-line">
+								<tr v-for="(item, idx) in invoiceData.items" :key="idx" class="hover:bg-pos-bg">
 									<td class="px-4 py-3 text-center">
-										<div class="text-sm font-medium text-gray-900">{{ item.item_name }}</div>
-										<div class="text-xs text-gray-500">{{ item.item_code }}</div>
+										<div class="text-sm font-medium text-pos-fg">{{ item.item_name }}</div>
+										<div class="text-xs text-pos-muted">{{ item.item_code }}</div>
 									</td>
-									<td class="px-4 py-3 text-center text-sm text-gray-900">{{ item.quantity }}</td>
-									<td class="px-4 py-3 text-center text-sm text-gray-900">{{ formatCurrency(item.rate) }}</td>
-									<td class="px-4 py-3 text-center text-sm text-gray-600">
+									<td class="px-4 py-3 text-center text-sm text-pos-fg">{{ item.quantity }}</td>
+									<td class="px-4 py-3 text-center text-sm text-pos-fg">{{ formatCurrency(item.rate) }}</td>
+									<td class="px-4 py-3 text-center text-sm text-pos-muted">
 										{{ item.discount_percentage ? `${item.discount_percentage}%` : '-' }}
 									</td>
-									<td class="px-4 py-3 text-center text-sm font-semibold text-gray-900">{{ formatCurrency(item.amount) }}</td>
+									<td class="px-4 py-3 text-center text-sm font-semibold text-pos-fg">{{ formatCurrency(item.amount) }}</td>
 								</tr>
 							</tbody>
 						</table>
@@ -167,7 +167,7 @@
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
 					<!-- Payment Info -->
 					<div v-if="invoiceData.payments && invoiceData.payments.length > 0">
-						<h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+						<h4 class="text-sm font-semibold text-pos-fg mb-3 flex items-center">
 							<svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
 							</svg>
@@ -177,67 +177,67 @@
 							<div
 								v-for="(payment, idx) in invoiceData.payments"
 								:key="idx"
-								class="flex justify-between items-center p-3 bg-green-50 border border-green-200 rounded-lg"
+								class="flex justify-between items-center p-3 bg-success-soft border border-success/20 rounded-lg"
 							>
 								<div class="text-start">
-									<div class="text-sm font-medium text-gray-900">{{ payment.mode_of_payment }}</div>
-									<div v-if="payment.account" class="text-xs text-gray-500">{{ payment.account }}</div>
+									<div class="text-sm font-medium text-pos-fg">{{ payment.mode_of_payment }}</div>
+									<div v-if="payment.account" class="text-xs text-pos-muted">{{ payment.account }}</div>
 								</div>
-								<div class="text-sm font-semibold text-green-700">{{ formatCurrency(payment.amount) }}</div>
+								<div class="text-sm font-semibold text-success">{{ formatCurrency(payment.amount) }}</div>
 							</div>
 						</div>
 					</div>
 
 					<!-- Summary -->
 					<div>
-						<h4 class="text-sm font-semibold text-gray-700 mb-3 text-start">{{ __('Summary') }}</h4>
-						<div class="flex flex-col gap-2 bg-gray-50 p-4 rounded-lg border border-gray-200">
+						<h4 class="text-sm font-semibold text-pos-fg mb-3 text-start">{{ __('Summary') }}</h4>
+						<div class="flex flex-col gap-2 bg-pos-bg p-4 rounded-lg border border-pos-line">
 							<div class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Net Total:') }}</span>
-								<span class="font-medium text-gray-900">{{ formatCurrency(invoiceData.net_total || invoiceData.total) }}</span>
+								<span class="text-pos-muted">{{ __('Net Total:') }}</span>
+								<span class="font-medium text-pos-fg">{{ formatCurrency(invoiceData.net_total || invoiceData.total) }}</span>
 							</div>
 							<div v-if="invoiceData.total_taxes_and_charges" class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Taxes:') }}</span>
-								<span class="font-medium text-gray-900">{{ formatCurrency(invoiceData.total_taxes_and_charges) }}</span>
+								<span class="text-pos-muted">{{ __('Taxes:') }}</span>
+								<span class="font-medium text-pos-fg">{{ formatCurrency(invoiceData.total_taxes_and_charges) }}</span>
 							</div>
 							<div v-if="invoiceData.discount_amount" class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Discount:') }}</span>
-								<span class="font-medium text-red-600">-{{ formatCurrency(invoiceData.discount_amount) }}</span>
+								<span class="text-pos-muted">{{ __('Discount:') }}</span>
+								<span class="font-medium text-danger">-{{ formatCurrency(invoiceData.discount_amount) }}</span>
 							</div>
-							<div class="pt-2 border-t border-gray-300 flex justify-between">
-								<span class="font-semibold text-gray-900">{{ __('Grand Total:') }}</span>
-								<span class="font-bold text-lg text-indigo-600">{{ formatCurrency(invoiceData.grand_total) }}</span>
+							<div class="pt-2 border-t border-pos-muted/30 flex justify-between">
+								<span class="font-semibold text-pos-fg">{{ __('Grand Total:') }}</span>
+								<span class="font-bold text-lg text-brand-link">{{ formatCurrency(invoiceData.grand_total) }}</span>
 							</div>
 							<div v-if="invoiceData.paid_amount" class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Paid Amount:') }}</span>
-								<span class="font-semibold text-green-600">{{ formatCurrency(invoiceData.paid_amount) }}</span>
+								<span class="text-pos-muted">{{ __('Paid Amount:') }}</span>
+								<span class="font-semibold text-success">{{ formatCurrency(invoiceData.paid_amount) }}</span>
 							</div>
 							<!-- For return invoices with negative outstanding (credit to customer) -->
 							<div v-if="invoiceData.is_return && invoiceData.outstanding_amount < 0" class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Customer Credit:') }}</span>
-								<span class="font-semibold text-blue-600">{{ formatCurrency(Math.abs(invoiceData.outstanding_amount)) }}</span>
+								<span class="text-pos-muted">{{ __('Customer Credit:') }}</span>
+								<span class="font-semibold text-brand-link">{{ formatCurrency(Math.abs(invoiceData.outstanding_amount)) }}</span>
 							</div>
 							<!-- For regular invoices with outstanding (customer owes) -->
 							<div v-else-if="invoiceData.outstanding_amount && invoiceData.outstanding_amount > 0" class="flex justify-between text-sm">
-								<span class="text-gray-600">{{ __('Outstanding:') }}</span>
-								<span class="font-semibold text-orange-600">{{ formatCurrency(invoiceData.outstanding_amount) }}</span>
+								<span class="text-pos-muted">{{ __('Outstanding:') }}</span>
+								<span class="font-semibold text-warning">{{ formatCurrency(invoiceData.outstanding_amount) }}</span>
 							</div>
 						</div>
 					</div>
 				</div>
 
 				<!-- Additional Info -->
-				<div v-if="invoiceData.remarks" class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-					<h4 class="text-sm font-semibold text-gray-700 mb-2 text-start">{{ __('Remarks') }}</h4>
-					<p class="text-sm text-gray-600 text-start">{{ invoiceData.remarks }}</p>
+				<div v-if="invoiceData.remarks" class="bg-pos-bg p-4 rounded-lg border border-pos-line">
+					<h4 class="text-sm font-semibold text-pos-fg mb-2 text-start">{{ __('Remarks') }}</h4>
+					<p class="text-sm text-pos-muted text-start">{{ invoiceData.remarks }}</p>
 				</div>
 			</div>
 
 			<div v-else class="text-center py-12">
-				<svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<svg class="mx-auto h-12 w-12 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
 				</svg>
-				<p class="mt-2 text-sm text-gray-500">{{ __('Failed to load invoice details') }}</p>
+				<p class="mt-2 text-sm text-pos-muted">{{ __('Failed to load invoice details') }}</p>
 			</div>
 		</template>
 		<template #actions>
@@ -249,8 +249,8 @@
 					<Button
 						variant="outline"
 						:class="[
-							'text-green-600 border-green-600',
-							customerWhatsApp ? 'hover:bg-green-50' : 'opacity-50 cursor-not-allowed',
+							'text-success border-success',
+							customerWhatsApp ? 'hover:bg-success-soft' : 'opacity-50 cursor-not-allowed',
 						]"
 						@click="handleWhatsApp"
 					>

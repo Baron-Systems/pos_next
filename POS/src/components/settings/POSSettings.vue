@@ -11,19 +11,19 @@
 				class="fixed inset-0 flex items-center justify-center p-4 md:p-6"
 				@click.self="handleClose"
 			>
-				<div class="w-full max-w-5xl max-h-[90vh] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col">
+				<div class="w-full max-w-5xl max-h-[90vh] bg-pos-card rounded-xl shadow-2xl overflow-hidden flex flex-col">
 					<!-- Header -->
-					<div class="flex items-center justify-between px-6 py-5 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
+					<div class="flex items-center justify-between px-6 py-5 border-b bg-gradient-to-r from-brand-soft to-brand-soft">
 						<div class="flex items-center gap-3">
-							<div class="p-2 bg-blue-100 rounded-lg">
-								<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<div class="p-2 bg-brand-soft rounded-lg">
+								<svg class="w-6 h-6 text-brand-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
 								</svg>
 							</div>
 							<div>
-								<h2 class="text-xl font-bold text-gray-900">{{ __('POS Settings') }}</h2>
-								<p class="text-sm text-gray-600 flex items-center mt-0.5">
+								<h2 class="text-xl font-bold text-pos-fg">{{ __('POS Settings') }}</h2>
+								<p class="text-sm text-pos-muted flex items-center mt-0.5">
 									<svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
 									</svg>
@@ -62,7 +62,7 @@
 								@click="handleClose"
 								class="p-2 hover:bg-white/50 rounded-lg transition-colors"
 							>
-								<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="w-5 h-5 text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 								</svg>
 							</button>
@@ -70,33 +70,33 @@
 					</div>
 
 					<!-- Main Content -->
-					<div class="flex-1 overflow-y-auto bg-gray-50">
+					<div class="flex-1 overflow-y-auto bg-pos-bg">
 						<!-- Loading State -->
 						<div v-if="loading" class="flex flex-col items-center justify-center py-16">
-							<div class="animate-spin rounded-full h-12 w-12 border-b-3 border-blue-500 mb-4"></div>
-							<p class="text-sm font-medium text-gray-600">{{ __('Loading settings...') }}</p>
+							<div class="animate-spin rounded-full h-12 w-12 border-b-3 border-brand mb-4"></div>
+							<p class="text-sm font-medium text-pos-muted">{{ __('Loading settings...') }}</p>
 						</div>
 
 						<!-- Settings Form -->
 						<div v-else-if="settings.pos_profile || posProfile" class="p-6 flex flex-col gap-6">
 							<!-- Tabs Navigation -->
-							<div class="flex p-1 bg-gray-200 rounded-lg self-start">
+							<div class="flex p-1 bg-pos-line rounded-lg self-start">
 								<button
 									@click="activeTab = 'stock'"
-									:class="['px-4 py-2 text-sm font-medium rounded-md transition-all duration-200', activeTab === 'stock' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50']"
+									:class="['px-4 py-2 text-sm font-medium rounded-md transition-all duration-200', activeTab === 'stock' ? 'bg-pos-card text-pos-fg shadow-sm' : 'text-pos-muted hover:text-pos-fg hover:bg-pos-line/50']"
 								>
 									{{ __('Stock Management') }}
 								</button>
 								<button
 									@click="activeTab = 'sales'"
-									:class="['px-4 py-2 text-sm font-medium rounded-md transition-all duration-200', activeTab === 'sales' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50']"
+									:class="['px-4 py-2 text-sm font-medium rounded-md transition-all duration-200', activeTab === 'sales' ? 'bg-pos-card text-pos-fg shadow-sm' : 'text-pos-muted hover:text-pos-fg hover:bg-pos-line/50']"
 								>
 									{{ __('Sales Management') }}
 								</button>
 							</div>
 
 							<!-- Stock Settings Section - Prominent -->
-							<div v-if="activeTab === 'stock'" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+							<div v-if="activeTab === 'stock'" class="bg-pos-card rounded-xl shadow-sm border border-pos-line overflow-hidden">
 								<div :class="stockSectionClasses.header">
 									<div class="flex items-center justify-between">
 										<div class="flex items-center gap-3">
@@ -106,8 +106,8 @@
 												</svg>
 											</div>
 											<div>
-												<h3 class="text-lg font-bold text-gray-900">{{ __('Stock Management') }}</h3>
-												<p class="text-xs text-gray-600 mt-0.5">{{ __('Configure warehouse and inventory settings') }}</p>
+												<h3 class="text-lg font-bold text-pos-fg">{{ __('Stock Management') }}</h3>
+												<p class="text-xs text-pos-muted mt-0.5">{{ __('Configure warehouse and inventory settings') }}</p>
 											</div>
 										</div>
 										<div :class="stockSectionClasses.badge">
@@ -125,13 +125,13 @@
 											<svg :class="warehouseSubsectionClasses.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.location"/>
 											</svg>
-											<h4 class="text-sm font-semibold text-gray-900">{{ __('Warehouse Selection') }}</h4>
+											<h4 class="text-sm font-semibold text-pos-fg">{{ __('Warehouse Selection') }}</h4>
 										</div>
-										<div v-if="warehouseOptions.length === 0" class="flex items-center p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-											<svg class="w-5 h-5 text-yellow-600 me-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<div v-if="warehouseOptions.length === 0" class="flex items-center p-4 bg-warning-soft border border-warning/20 rounded-lg">
+											<svg class="w-5 h-5 text-warning me-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.warning"/>
 											</svg>
-											<p class="text-sm text-yellow-800 font-medium">{{ __('Loading warehouses...') }}</p>
+											<p class="text-sm text-warning font-medium">{{ __('Loading warehouses...') }}</p>
 										</div>
 										<SelectField
 											v-else
@@ -148,7 +148,7 @@
 											<svg :class="stockPolicySubsectionClasses.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.clipboard"/>
 											</svg>
-											<h4 class="text-sm font-semibold text-gray-900">{{ __('Stock Validation Policy') }}</h4>
+											<h4 class="text-sm font-semibold text-pos-fg">{{ __('Stock Validation Policy') }}</h4>
 										</div>
 										<div class="flex flex-col gap-3">
 											<CheckboxField
@@ -156,14 +156,14 @@
 												:label="__('Allow Negative Stock')"
 												:description="__('Enable selling items even when stock reaches zero or below. Integrates with Back Office stock settings.')"
 											/>
-											<div class="mt-3 p-3 bg-blue-100 rounded-md">
+											<div class="mt-3 p-3 bg-brand-soft rounded-md">
 												<div class="flex items-start gap-2">
-													<svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+													<svg class="w-4 h-4 text-brand-link mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.info"/>
 													</svg>
 													<TranslatedHTML 
 														:tag="'p'"
-														class="text-xs text-blue-800 leading-relaxed" 
+														class="text-xs text-brand-link leading-relaxed" 
 														:inner="__('&lt;strong&gt;Note:&lt;strong&gt; When enabled, the system will allow sales even when stock quantity is zero or negative. This is useful for handling stock sync delays or backorders. All transactions are tracked in the stock ledger.')"
 													/>
 												</div>
@@ -177,14 +177,14 @@
 											<svg :class="stockSyncSubsectionClasses.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
 											</svg>
-											<h4 class="text-sm font-semibold text-gray-900">{{ __('Background Stock Sync') }}</h4>
-											<div v-if="stockSyncStatus.enabled" class="ms-auto flex items-center px-2.5 py-1 bg-green-100 border border-green-300 rounded-full">
-												<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse me-2"></div>
-												<span class="text-xs font-medium text-green-800">{{ __('Active') }}</span>
+											<h4 class="text-sm font-semibold text-pos-fg">{{ __('Background Stock Sync') }}</h4>
+											<div v-if="stockSyncStatus.enabled" class="ms-auto flex items-center px-2.5 py-1 bg-success-soft border border-success/40 rounded-full">
+												<div class="w-2 h-2 bg-success rounded-full animate-pulse me-2"></div>
+												<span class="text-xs font-medium text-success">{{ __('Active') }}</span>
 											</div>
-											<div v-else class="ms-auto flex items-center px-2.5 py-1 bg-gray-100 border border-gray-300 rounded-full">
-												<div class="w-2 h-2 bg-gray-400 rounded-full me-2"></div>
-												<span class="text-xs font-medium text-gray-600">{{ __('Inactive') }}</span>
+											<div v-else class="ms-auto flex items-center px-2.5 py-1 bg-pos-bg border border-pos-muted/30 rounded-full">
+												<div class="w-2 h-2 bg-pos-muted rounded-full me-2"></div>
+												<span class="text-xs font-medium text-pos-muted">{{ __('Inactive') }}</span>
 											</div>
 										</div>
 
@@ -197,7 +197,7 @@
 											/>
 
 											<!-- Sync Interval -->
-											<div v-if="stockSyncEnabled" class="ps-6 flex flex-col gap-3 border-s-2 border-blue-200">
+											<div v-if="stockSyncEnabled" class="ps-6 flex flex-col gap-3 border-s-2 border-brand/20">
 												<NumberField
 													v-model="stockSyncIntervalSeconds"
 													:label="__('Sync Interval (seconds)')"
@@ -208,12 +208,12 @@
 												/>
 
 												<!-- Sync Status Info -->
-												<div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+												<div class="p-3 bg-brand-soft border border-brand/20 rounded-lg">
 													<div class="flex items-start gap-2">
-														<svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<svg class="w-4 h-4 text-brand-link mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.info"/>
 														</svg>
-														<div class="text-xs text-blue-800 flex flex-col gap-1">
+														<div class="text-xs text-brand-link flex flex-col gap-1">
 															<TranslatedHTML 
 																:tag="'p'"
 																:inner="stockSyncStatus.enabled 
@@ -241,12 +241,12 @@
 												</div>
 
 												<!-- Network Usage Info -->
-												<div class="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+												<div class="p-3 bg-pos-bg border border-pos-line rounded-lg">
 													<div class="flex items-start gap-2">
-														<svg class="w-4 h-4 text-gray-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<svg class="w-4 h-4 text-pos-muted mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
 														</svg>
-														<div class="text-xs text-gray-700">
+														<div class="text-xs text-pos-fg">
 															<p class="font-medium mb-1">{{ __('Network Usage:') }}</p>
 															<p>{{ __('~15 KB per sync cycle') }}</p>
 															<p>{{ __('~{0} MB per hour', [Math.round((3600 / stockSyncIntervalSeconds) * 15 / 1024)]) }}</p>
@@ -260,7 +260,7 @@
 							</div>
 
 							<!-- Sales Management Section - Prominent -->
-							<div v-if="activeTab === 'sales'" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+							<div v-if="activeTab === 'sales'" class="bg-pos-card rounded-xl shadow-sm border border-pos-line overflow-hidden">
 								<div :class="salesSectionClasses.header">
 									<div class="flex items-center justify-between">
 										<div class="flex items-center gap-3">
@@ -270,8 +270,8 @@
 												</svg>
 											</div>
 											<div>
-												<h3 class="text-lg font-bold text-gray-900">{{ __('Sales Management') }}</h3>
-												<p class="text-xs text-gray-600 mt-0.5">{{ __('Configure pricing, discounts, and sales operations') }}</p>
+												<h3 class="text-lg font-bold text-pos-fg">{{ __('Sales Management') }}</h3>
+												<p class="text-xs text-pos-muted mt-0.5">{{ __('Configure pricing, discounts, and sales operations') }}</p>
 											</div>
 										</div>
 										<div :class="salesSectionClasses.badge">
@@ -289,7 +289,7 @@
 											<svg :class="pricingSubsectionClasses.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.tag"/>
 											</svg>
-											<h4 class="text-sm font-semibold text-gray-900">{{ __('Pricing & Discounts') }}</h4>
+											<h4 class="text-sm font-semibold text-pos-fg">{{ __('Pricing & Discounts') }}</h4>
 										</div>
 										<div class="flex flex-col gap-3">
 											<CheckboxField
@@ -333,7 +333,7 @@
 											<svg :class="operationsSubsectionClasses.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons.checkCircle"/>
 											</svg>
-											<h4 class="text-sm font-semibold text-gray-900">{{ __('Sales Operations') }}</h4>
+											<h4 class="text-sm font-semibold text-pos-fg">{{ __('Sales Operations') }}</h4>
 										</div>
 										<div class="flex flex-col gap-3">
 											<CheckboxField
@@ -361,22 +361,22 @@
 												:label="__('Enable Currency Exchange')"
 												:description="__('Enable currency exchange between cash accounts in POS')"
 											/>
-											<div v-if="settings.enable_currency_exchange" class="ps-6 border-s-2 border-blue-200">
-												<p class="text-xs text-blue-700 mb-2">
+											<div v-if="settings.enable_currency_exchange" class="ps-6 border-s-2 border-brand/20">
+												<p class="text-xs text-brand-link mb-2">
 													{{ __('Configure currencies and cash accounts in POS Settings via Desk.') }}
 												</p>
 												<div v-if="settings.currency_setup && settings.currency_setup.length > 0" class="space-y-1">
 													<div
 														v-for="row in settings.currency_setup"
 														:key="row.currency"
-														class="flex items-center gap-2 text-xs text-gray-600 bg-gray-50 px-2 py-1 rounded"
+														class="flex items-center gap-2 text-xs text-pos-muted bg-pos-bg px-2 py-1 rounded"
 													>
 														<span class="font-medium">{{ row.currency }}</span>
-														<span class="text-gray-400">→</span>
+														<span class="text-pos-muted/70">→</span>
 														<span>{{ row.cash_account }}</span>
 													</div>
 												</div>
-												<p v-else class="text-xs text-orange-600">
+												<p v-else class="text-xs text-warning">
 													{{ __('No currencies configured yet. Please configure in Desk.') }}
 												</p>
 											</div>
@@ -394,12 +394,12 @@
 
 						<!-- Empty State -->
 						<div v-else class="flex flex-col items-center justify-center py-16 text-center">
-							<svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-16 h-16 text-pos-muted/70 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
 							</svg>
-							<p class="text-gray-600 font-medium">{{ __('No POS Profile Selected') }}</p>
-							<p class="text-gray-500 text-sm mt-1">{{ __('Please select a POS Profile to configure settings') }}</p>
+							<p class="text-pos-muted font-medium">{{ __('No POS Profile Selected') }}</p>
+							<p class="text-pos-muted text-sm mt-1">{{ __('Please select a POS Profile to configure settings') }}</p>
 						</div>
 					</div>
 				</div>

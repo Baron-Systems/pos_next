@@ -34,31 +34,31 @@ export function getInvoiceStatusColor(invoice) {
 
 	// Red for overdue, cancelled
 	if (status === 'overdue' || invoice.docstatus === 2) {
-		return 'bg-red-100 text-red-800'
+		return 'bg-danger-soft text-danger'
 	}
 
 	// Orange for partly paid (partial payment received)
 	if (status === 'partly paid' || status === 'partially paid') {
-		return 'bg-orange-100 text-orange-800'
+		return 'bg-warning-soft text-warning'
 	}
 
 	// Yellow for unpaid
 	if (status === 'unpaid') {
-		return 'bg-yellow-100 text-yellow-800'
+		return 'bg-warning-soft text-warning'
 	}
 
 	// Blue for credit note issued
 	if (status === 'credit note issued') {
-		return 'bg-blue-100 text-blue-800'
+		return 'bg-brand-soft text-brand-link'
 	}
 
 	// Green for paid, submitted
 	if (status === 'paid' || invoice.docstatus === 1) {
-		return 'bg-green-100 text-green-800'
+		return 'bg-success-soft text-success'
 	}
 
 	// Gray for draft and others
-	return 'bg-gray-100 text-gray-800'
+	return 'bg-pos-bg text-pos-fg'
 }
 
 /**

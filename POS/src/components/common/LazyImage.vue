@@ -4,14 +4,14 @@
 		<div
 			v-if="!isLoaded"
 			:class="[
-				'absolute inset-0 bg-gray-100 flex items-center justify-center',
+				'absolute inset-0 bg-pos-bg flex items-center justify-center',
 				placeholderClass,
 			]"
 		>
 			<slot name="placeholder">
 				<!-- Default placeholder: animated gradient -->
 				<div
-					class="absolute inset-0 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse"
+					class="absolute inset-0 bg-gradient-to-r from-pos-bg via-pos-line to-pos-bg animate-pulse"
 				></div>
 			</slot>
 		</div>
@@ -34,12 +34,12 @@
 		<!-- Error state -->
 		<div
 			v-if="error"
-			:class="['absolute inset-0 bg-gray-100 flex items-center justify-center', errorClass]"
+			:class="['absolute inset-0 bg-pos-bg flex items-center justify-center', errorClass]"
 		>
 			<slot name="error">
 				<!-- Default error icon -->
 				<svg
-					class="w-8 h-8 text-gray-400"
+					class="w-8 h-8 text-pos-muted/70"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"

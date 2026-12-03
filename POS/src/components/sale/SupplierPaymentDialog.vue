@@ -13,16 +13,16 @@
 />
 
 <!-- Payment Area (only when supplier selected) -->
-<div v-if="localSupplier" class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+<div v-if="localSupplier" class="bg-pos-bg border border-pos-line rounded-xl p-4">
 <div class="flex items-center justify-between mb-4">
 <div>
-<p class="text-sm font-semibold text-gray-800">{{ localSupplier.supplier_name || localSupplier.name }}</p>
-<p v-if="localSupplier.mobile_no" class="text-xs text-gray-500">{{ localSupplier.mobile_no }}</p>
+<p class="text-sm font-semibold text-pos-fg">{{ localSupplier.supplier_name || localSupplier.name }}</p>
+<p v-if="localSupplier.mobile_no" class="text-xs text-pos-muted">{{ localSupplier.mobile_no }}</p>
 </div>
 <div class="text-end">
-<p class="text-xs text-gray-600">{{ __('رصيد الحساب') }}</p>
-<p v-if="loading" class="text-xs text-gray-400">{{ __('جاري التحميل...') }}</p>
-<p v-else class="text-lg font-bold" :class="accountBalance > 0 ? 'text-red-600' : accountBalance < 0 ? 'text-green-600' : 'text-gray-600'">
+<p class="text-xs text-pos-muted">{{ __('رصيد الحساب') }}</p>
+<p v-if="loading" class="text-xs text-pos-muted/70">{{ __('جاري التحميل...') }}</p>
+<p v-else class="text-lg font-bold" :class="accountBalance > 0 ? 'text-danger' : accountBalance < 0 ? 'text-success' : 'text-pos-muted'">
 {{ formatCurrency(accountBalance) }}
 </p>
 </div>
@@ -30,7 +30,7 @@
 
 <div class="flex items-end gap-3">
 <div class="flex-1">
-<label class="block text-xs font-medium text-gray-600 mb-1">{{ __('المبلغ') }}</label>
+<label class="block text-xs font-medium text-pos-muted mb-1">{{ __('المبلغ') }}</label>
 <Input
 v-model.number="paymentAmount"
 type="number"
@@ -42,7 +42,7 @@ step="0.01"
 />
 </div>
 <div v-if="settingsStore.enableSupplierPaymentDiscount && !(paymentAmount < 0)" class="w-32">
-<label class="block text-xs font-medium text-gray-600 mb-1">{{ __('خصم نقدي') }}</label>
+<label class="block text-xs font-medium text-pos-muted mb-1">{{ __('خصم نقدي') }}</label>
 <Input
 v-model.number="discountAmount"
 type="number"
@@ -64,7 +64,7 @@ variant="solid"
 </Button>
 </div>
 <div class="mt-3">
-<label class="block text-xs font-medium text-gray-600 mb-1">{{ __('ملاحظة') }}</label>
+<label class="block text-xs font-medium text-pos-muted mb-1">{{ __('ملاحظة') }}</label>
 <Input
 v-model="paymentNote"
 type="text"
@@ -73,9 +73,9 @@ type="text"
 />
 </div>
 </div>
-<div v-if='localSupplier' class='bg-white border border-gray-200 rounded-xl p-4'>
+<div v-if='localSupplier' class='bg-pos-card border border-pos-line rounded-xl p-4'>
 <div class='flex items-center justify-between mb-3'>
-<h4 class='text-sm font-semibold text-gray-800'>{{ __('تقرير المورد') }}</h4>
+<h4 class='text-sm font-semibold text-pos-fg'>{{ __('تقرير المورد') }}</h4>
 <div class='flex items-center gap-2'>
 <Button v-if='!showLastMonth' @click='showLastMonth = true' variant='outline'>{{ __('آخر شهر') }}</Button>
 <Button v-else @click='showLastMonth = false' variant='solid' theme='blue'>{{ __('إظهار الكل') }}</Button>
@@ -84,42 +84,42 @@ type="text"
 </div>
 <div class='overflow-auto max-h-[300px]'>
 <table v-if='filteredStatement.length' class='min-w-full text-xs'>
-<thead class='bg-gray-50 sticky top-0'>
+<thead class='bg-pos-bg sticky top-0'>
 <tr>
-<th class='px-3 py-2 text-start font-medium text-gray-600'>{{ __('التاريخ') }}</th>
-<th class='px-3 py-2 text-start font-medium text-gray-600'>{{ __('الرقم') }}</th>
-<th class='px-3 py-2 text-start font-medium text-gray-600'>{{ __('النوع') }}</th>
-<th class='px-3 py-2 text-end font-medium text-gray-600'>{{ __('المبلغ') }}</th>
-<th class='px-3 py-2 text-start font-medium text-gray-600'>{{ __('التفاصيل') }}</th>
+<th class='px-3 py-2 text-start font-medium text-pos-muted'>{{ __('التاريخ') }}</th>
+<th class='px-3 py-2 text-start font-medium text-pos-muted'>{{ __('الرقم') }}</th>
+<th class='px-3 py-2 text-start font-medium text-pos-muted'>{{ __('النوع') }}</th>
+<th class='px-3 py-2 text-end font-medium text-pos-muted'>{{ __('المبلغ') }}</th>
+<th class='px-3 py-2 text-start font-medium text-pos-muted'>{{ __('التفاصيل') }}</th>
 </tr>
 </thead>
-<tbody class='divide-y divide-gray-100'>
+<tbody class='divide-y divide-pos-line'>
 <template v-for='t in filteredStatement' :key='`${t.type}-${t.name}`'>
-<tr class='hover:bg-gray-50'>
-<td class='px-3 py-2 text-gray-600' dir='ltr'>{{ formatDateTime(t) }}</td>
-<td class='px-3 py-2 font-medium text-gray-900'>{{ t.name }}</td>
-<td class='px-3 py-2 text-gray-600'>{{ formatRecordType(t) }}</td>
+<tr class='hover:bg-pos-bg'>
+<td class='px-3 py-2 text-pos-muted' dir='ltr'>{{ formatDateTime(t) }}</td>
+<td class='px-3 py-2 font-medium text-pos-fg'>{{ t.name }}</td>
+<td class='px-3 py-2 text-pos-muted'>{{ formatRecordType(t) }}</td>
 <td class='px-3 py-2 text-end font-semibold'>{{ formatCurrency(t.type === 'invoice' ? t.grand_total : t.paid_amount) }}</td>
-<td class='px-3 py-2 text-start text-gray-600'>{{ t.type === 'invoice' ? formatCurrency(t.outstanding_amount) : paymentDetail(t) }}</td>
+<td class='px-3 py-2 text-start text-pos-muted'>{{ t.type === 'invoice' ? formatCurrency(t.outstanding_amount) : paymentDetail(t) }}</td>
 </tr>
 <tr v-if='t.items && t.items.length'>
 <td colspan='5' class='px-3 pb-3'>
-<div class='bg-gray-50 border border-gray-100 rounded p-2'>
+<div class='bg-pos-bg border border-pos-line rounded p-2'>
 <table class='min-w-full text-[10px]'>
 <thead>
-<tr class='text-gray-500'>
+<tr class='text-pos-muted'>
 <th class='px-2 py-1 text-start'>{{ __('الصنف') }}</th>
 <th class='px-2 py-1 text-end'>{{ __('الكمية') }}</th>
 <th class='px-2 py-1 text-end'>{{ __('السعر') }}</th>
 <th class='px-2 py-1 text-end'>{{ __('المبلغ') }}</th>
 </tr>
 </thead>
-<tbody class='divide-y divide-gray-100'>
+<tbody class='divide-y divide-pos-line'>
 <tr v-for='item in t.items' :key='item.name'>
-<td class='px-2 py-1 text-start text-gray-700'>{{ item.item_name || item.item_code }}</td>
-<td class='px-2 py-1 text-end text-gray-700'>{{ item.qty }}</td>
-<td class='px-2 py-1 text-end text-gray-700'>{{ formatCurrency(item.rate) }}</td>
-<td class='px-2 py-1 text-end font-medium text-gray-900'>{{ formatCurrency(item.amount) }}</td>
+<td class='px-2 py-1 text-start text-pos-fg'>{{ item.item_name || item.item_code }}</td>
+<td class='px-2 py-1 text-end text-pos-fg'>{{ item.qty }}</td>
+<td class='px-2 py-1 text-end text-pos-fg'>{{ formatCurrency(item.rate) }}</td>
+<td class='px-2 py-1 text-end font-medium text-pos-fg'>{{ formatCurrency(item.amount) }}</td>
 </tr>
 </tbody>
 </table>
@@ -129,12 +129,12 @@ type="text"
 </template>
 </tbody>
 </table>
-<div v-else class='text-center py-4 text-sm text-gray-500'>
+<div v-else class='text-center py-4 text-sm text-pos-muted'>
 {{ __('لا توجد حركات') }}
 </div>
 </div>
 </div>
-<div v-if='!localSupplier' class='text-center py-6 text-sm text-gray-400'>
+<div v-if='!localSupplier' class='text-center py-6 text-sm text-pos-muted/70'>
 {{ __('اختر موردًا لعرض تفاصيل الدفع') }}
 </div>
 </div>
@@ -268,6 +268,8 @@ loading.value = false
 }
 
 async function executePayment() {
+// Ignore repeated Enter / clicks while a payment is still being submitted
+if (paying.value) return
 const sup = props.supplier?.name || props.supplier
 if (!sup || !props.company || !paymentAmount.value || paymentAmount.value === 0) return
 paying.value = true
@@ -347,13 +349,13 @@ const html = `<!DOCTYPE html>
 <style>
   * { box-sizing: border-box; }
   body { font-family: 'Tahoma', 'Arial', sans-serif; margin: 0; padding: 24px; background: #fff; color: #333; }
-  .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2563eb; padding-bottom: 12px; }
-  .header h2 { margin: 0 0 6px; color: #1e40af; font-size: 22px; }
+  .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #1E2A5A; padding-bottom: 12px; }
+  .header h2 { margin: 0 0 6px; color: #1E2A5A; font-size: 22px; }
   .header .meta { margin: 0; color: #666; font-size: 13px; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; }
   th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: right; font-size: 13px; }
   th { background: #f3f4f6; color: #374151; font-weight: 600; }
-  tr.inv td.amount { color: #1e40af; font-weight: 600; }
+  tr.inv td.amount { color: #1E2A5A; font-weight: 600; }
   tr.pay td.amount { color: #047857; font-weight: 600; }
   tr.items-row td { background: #f9fafb; padding: 0 10px 12px; }
   table.items { margin-top: 6px; border: none; }

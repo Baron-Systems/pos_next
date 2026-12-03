@@ -1,19 +1,19 @@
 <template>
-	<div class="flex items-start gap-2.5 p-2 rounded hover:bg-gray-50 transition-colors">
+	<div class="flex items-start gap-2.5 p-2 rounded hover:bg-pos-bg transition-colors">
 		<div class="flex items-center h-5">
 			<input
 				:id="fieldId"
 				type="checkbox"
 				:checked="modelValue"
 				@change="$emit('update:modelValue', $event.target.checked ? 1 : 0)"
-				class="w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-500 focus:ring-1 cursor-pointer"
+				class="w-4 h-4 text-brand-link bg-pos-card border-pos-muted/30 rounded focus:ring-brand focus:ring-1 cursor-pointer"
 			/>
 		</div>
 		<div class="flex-1 min-w-0">
-			<label :for="fieldId" class="block text-sm font-medium text-gray-900 cursor-pointer">
+			<label :for="fieldId" class="block text-sm font-medium text-pos-fg cursor-pointer">
 				{{ label }}
 			</label>
-			<p v-if="description" class="text-xs text-gray-500 mt-0.5 leading-tight">
+			<p v-if="description" class="text-xs text-pos-muted mt-0.5 leading-tight">
 				{{ description }}
 			</p>
 		</div>

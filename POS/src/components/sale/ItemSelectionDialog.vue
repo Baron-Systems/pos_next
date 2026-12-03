@@ -4,24 +4,24 @@
 			<div class="py-4">
 				<div v-if="item" class="mb-4">
 					<div class="flex items-center gap-3 mb-3">
-						<div class="w-12 h-12 bg-gray-100 rounded flex items-center justify-center overflow-hidden flex-shrink-0">
+						<div class="w-12 h-12 bg-pos-bg rounded flex items-center justify-center overflow-hidden flex-shrink-0">
 							<img v-if="item.image" :src="item.image" loading="lazy" :alt="item.item_name" class="w-full h-full object-cover" />
-							<svg v-else class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg v-else class="h-6 w-6 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
 							</svg>
 						</div>
 						<div class="flex-1">
-							<h3 class="text-sm font-semibold text-gray-900">{{ item.item_name }}</h3>
-							<p class="text-xs text-gray-500">{{ item.item_code }}</p>
+							<h3 class="text-sm font-semibold text-pos-fg">{{ item.item_name }}</h3>
+							<p class="text-xs text-pos-muted">{{ item.item_code }}</p>
 						</div>
 					</div>
-					<p class="text-xs text-gray-600 mb-3 text-start">{{ dialogDescription }}</p>
+					<p class="text-xs text-pos-muted mb-3 text-start">{{ dialogDescription }}</p>
 				</div>
 
 				<!-- Loading State -->
 				<div v-if="loading" class="flex items-center justify-center py-8">
-					<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
-					<p class="ms-3 text-sm text-gray-500">{{ __('Loading options...') }}</p>
+					<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
+					<p class="ms-3 text-sm text-pos-muted">{{ __('Loading options...') }}</p>
 				</div>
 
 				<!-- Variant Options with Attribute Selection -->
@@ -39,7 +39,7 @@
 
 					<!-- Group variants by attributes -->
 					<div v-for="(values, attrName) in variantAttributesMap" :key="attrName" class="flex flex-col gap-2">
-						<label class="text-sm font-semibold text-gray-900 text-start block">{{ attrName }}</label>
+						<label class="text-sm font-semibold text-pos-fg text-start block">{{ attrName }}</label>
 						<div class="flex flex-wrap gap-2">
 							<button
 								v-for="value in values"
@@ -48,8 +48,8 @@
 								:class="[
 									'px-4 py-2 rounded-lg border-2 text-sm font-medium transition-all',
 									selectedAttributes[attrName] === value
-										? 'border-blue-500 bg-blue-500 text-white'
-										: 'border-gray-300 bg-white text-gray-700 hover:border-blue-300'
+										? 'border-brand bg-brand text-white'
+										: 'border-pos-muted/30 bg-pos-card text-pos-fg hover:border-brand/40'
 								]"
 							>
 								{{ value }}
@@ -58,15 +58,15 @@
 					</div>
 
 					<!-- Show selected variant info -->
-					<div v-if="matchedVariant" class="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+					<div v-if="matchedVariant" class="mt-4 p-3 bg-success-soft border border-success/20 rounded-lg">
 						<div class="flex items-center justify-between">
 							<div>
-								<p class="text-sm font-semibold text-gray-900">{{ matchedVariant.label }}</p>
-								<p class="text-xs text-gray-500">{{ matchedVariant.description }}</p>
+								<p class="text-sm font-semibold text-pos-fg">{{ matchedVariant.label }}</p>
+								<p class="text-xs text-pos-muted">{{ matchedVariant.description }}</p>
 							</div>
 							<div class="text-end">
-								<p class="text-sm font-bold text-blue-600">{{ formatCurrency(matchedVariant.rate || 0) }}</p>
-								<p class="text-xs" :class="(matchedVariant.stock ?? matchedVariant.data?.actual_qty ?? 0) > 0 ? 'text-green-600' : 'text-red-600'">
+								<p class="text-sm font-bold text-brand-link">{{ formatCurrency(matchedVariant.rate || 0) }}</p>
+								<p class="text-xs" :class="(matchedVariant.stock ?? matchedVariant.data?.actual_qty ?? 0) > 0 ? 'text-success' : 'text-danger'">
 									 {{ __('Stock: {0}', [(matchedVariant.stock ?? matchedVariant.data?.actual_qty ?? 0)]) }}
 								</p>
 							</div>
@@ -74,8 +74,8 @@
 					</div>
 
 					<!-- Warning if combination not found -->
-					<div v-else-if="allAttributesSelected" class="mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg">
-						<p class="text-xs text-orange-700">{{ __('This combination is not available') }}</p>
+					<div v-else-if="allAttributesSelected" class="mt-4 p-3 bg-warning-soft border border-warning/20 rounded-lg">
+						<p class="text-xs text-warning">{{ __('This combination is not available') }}</p>
 					</div>
 				</div>
 
@@ -83,7 +83,7 @@
 				<div v-else-if="mode === 'uom' && options.length > 0" class="flex flex-col gap-4">
 					<!-- UOM Selection Buttons -->
 					<div>
-						<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Unit of Measure') }}</label>
+						<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Unit of Measure') }}</label>
 						<div class="grid gap-2" :class="options.length <= 2 ? 'grid-cols-2' : 'grid-cols-3'">
 							<button
 								v-for="(option, index) in options"
@@ -92,12 +92,12 @@
 								:class="[
 									'px-4 py-3 rounded-xl font-bold text-base transition-all touch-manipulation flex flex-col items-center justify-center min-h-[60px]',
 									selectedOption === option
-										? 'bg-blue-600 text-white shadow-lg ring-2 ring-blue-300'
-										: 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
+										? 'bg-brand text-white shadow-lg ring-2 ring-brand'
+										: 'bg-pos-bg text-pos-fg hover:bg-pos-line active:bg-pos-line'
 								]"
 							>
 								<span>{{ option.label }}</span>
-								<span :class="['text-xs mt-0.5', selectedOption === option ? 'text-blue-100' : 'text-gray-500']">
+								<span :class="['text-xs mt-0.5', selectedOption === option ? 'text-white/80' : 'text-pos-muted']">
 									{{ formatCurrency(option.rate || 0) }}
 								</span>
 							</button>
@@ -106,12 +106,12 @@
 
 					<!-- Quantity Control -->
 					<div>
-						<label class="block text-sm font-medium text-gray-700 mb-2 text-start">{{ __('Quantity') }}</label>
-						<div class="w-full h-10 border border-gray-300 rounded-lg bg-white flex items-center overflow-hidden">
+						<label class="block text-sm font-medium text-pos-fg mb-2 text-start">{{ __('Quantity') }}</label>
+						<div class="w-full h-10 border border-pos-muted/30 rounded-lg bg-pos-card flex items-center overflow-hidden">
 							<button
 								type="button"
 								@click="decrementQuantity"
-								class="w-[40px] h-[40px] min-w-[40px] bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-lg transition-colors flex items-center justify-center border-e border-gray-300 touch-manipulation"
+								class="w-[40px] h-[40px] min-w-[40px] bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-lg transition-colors flex items-center justify-center border-e border-pos-muted/30 touch-manipulation"
 								style="flex: 0 0 40px;"
 							>
 								−
@@ -131,7 +131,7 @@
 							<button
 								type="button"
 								@click="incrementQuantity"
-								class="w-[40px] h-[40px] min-w-[40px] bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 font-bold text-lg transition-colors flex items-center justify-center border-s border-gray-300 touch-manipulation"
+								class="w-[40px] h-[40px] min-w-[40px] bg-pos-bg hover:bg-pos-line active:bg-pos-line text-pos-fg font-bold text-lg transition-colors flex items-center justify-center border-s border-pos-muted/30 touch-manipulation"
 								style="flex: 0 0 40px;"
 							>
 								+
@@ -147,8 +147,8 @@
 								:class="[
 									'flex-1 py-3 rounded-xl text-sm font-bold transition-all touch-manipulation',
 									quantity === qty
-										? 'bg-blue-600 text-white shadow-md'
-										: 'bg-gray-100 text-gray-600 hover:bg-gray-200 active:bg-gray-300'
+										? 'bg-brand text-white shadow-md'
+										: 'bg-pos-bg text-pos-muted hover:bg-pos-line active:bg-pos-line'
 								]"
 							>
 								{{ qty }}
@@ -157,18 +157,18 @@
 					</div>
 
 					<!-- Price Summary -->
-					<div class="bg-blue-50 rounded-xl p-4 flex items-center justify-between">
+					<div class="bg-brand-soft rounded-xl p-4 flex items-center justify-between">
 						<div>
-							<p class="text-sm text-gray-600">{{ __('Total') }}</p>
-							<p class="text-xs text-gray-500">{{ quantity }} × {{ formatCurrency(selectedOption?.rate || options[0]?.rate || 0) }}</p>
+							<p class="text-sm text-pos-muted">{{ __('Total') }}</p>
+							<p class="text-xs text-pos-muted">{{ quantity }} × {{ formatCurrency(selectedOption?.rate || options[0]?.rate || 0) }}</p>
 						</div>
-						<p class="text-2xl font-bold text-blue-600">
+						<p class="text-2xl font-bold text-brand-link">
 							{{ formatCurrency((selectedOption?.rate || options[0]?.rate || 0) * quantity) }}
 						</p>
 					</div>
 
 					<!-- Stock Warning -->
-					<p v-if="stockWarning" class="text-xs text-orange-600 flex items-center justify-center gap-1 bg-orange-50 rounded-lg p-2">
+					<p v-if="stockWarning" class="text-xs text-warning flex items-center justify-center gap-1 bg-warning-soft rounded-lg p-2">
 						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
 						</svg>
@@ -178,28 +178,28 @@
 
 				<!-- No Options -->
 				<div v-else class="text-center py-8">
-					<div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-orange-100 mb-3">
-						<svg class="h-6 w-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-warning-soft mb-3">
+						<svg class="h-6 w-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
 						</svg>
 					</div>
-					<p class="text-sm font-medium text-gray-900">
+					<p class="text-sm font-medium text-pos-fg">
 						{{ mode === 'variant'
 							? __('No Variants Available')
 							: __('No Options Available')
 						}}
 					</p>
-					<p v-if="mode === 'variant'" class="text-xs text-gray-500 mt-2">
+					<p v-if="mode === 'variant'" class="text-xs text-pos-muted mt-2">
 						<TranslatedHTML 
 							:inner="__('This item template &lt;strong&gt;{0}&lt;strong&gt; has no variants created yet.', [item?.item_name])"
 						/>
 					</p>
-					<p v-else class="text-xs text-gray-500 mt-2">
+					<p v-else class="text-xs text-pos-muted mt-2">
 						{{ __('No additional units of measurement configured for this item.') }}
 					</p>
 					<div v-if="mode === 'variant'" class="mt-4">
-						<p class="text-xs text-gray-600 mb-2">{{ __('To create variants:') }}</p>
-						<ol class="text-xs text-gray-600 text-start max-w-xs mx-auto flex flex-col gap-1">
+						<p class="text-xs text-pos-muted mb-2">{{ __('To create variants:') }}</p>
+						<ol class="text-xs text-pos-muted text-start max-w-xs mx-auto flex flex-col gap-1">
 							<TranslatedHTML 
 								:tag="'li'"
 								:inner="__('1. Go to &lt;strong&gt;Item Master&lt;strong&gt; → &lt;strong&gt;{0}&lt;strong&gt;', [item?.item_code])"

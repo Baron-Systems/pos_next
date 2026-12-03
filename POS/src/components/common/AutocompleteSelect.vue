@@ -347,7 +347,7 @@ onUnmounted(() => {
 	inset-inline-start: 0.75rem;
 	width: 1rem;
 	height: 1rem;
-	color: #6b7280;
+	color: rgb(var(--pos-muted));
 	pointer-events: none;
 }
 
@@ -356,10 +356,10 @@ onUnmounted(() => {
 	padding: 0.625rem;
 	padding-inline-start: 0.75rem;
 	padding-inline-end: 5rem;
-	border: 1px solid #d1d5db;
+	border: 1px solid rgb(var(--pos-line));
 	border-radius: 8px;
 	font-size: 0.875rem;
-	color: #111827;
+	color: rgb(var(--pos-fg));
 	background: white;
 	transition: all 0.15s;
 }
@@ -370,13 +370,13 @@ onUnmounted(() => {
 
 .select-input:focus {
 	outline: none;
-	border-color: #6366f1;
+	border-color: rgb(var(--brand));
 	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .select-input.has-value {
 	font-weight: 500;
-	color: #6366f1;
+	color: rgb(var(--brand-link));
 }
 
 .input-actions {
@@ -392,7 +392,7 @@ onUnmounted(() => {
 	padding: 0.25rem;
 	background: transparent;
 	border: none;
-	color: #6b7280;
+	color: rgb(var(--pos-muted));
 	cursor: pointer;
 	border-radius: 4px;
 	transition: all 0.15s;
@@ -400,8 +400,8 @@ onUnmounted(() => {
 
 .clear-btn:hover,
 .dropdown-toggle:hover {
-	background: #f3f4f6;
-	color: #374151;
+	background: rgb(var(--pos-bg));
+	color: rgb(var(--pos-fg));
 }
 
 .dropdown-toggle svg {
@@ -420,7 +420,7 @@ onUnmounted(() => {
 	inset-inline-end: 0;
 	max-height: 320px;
 	background: white;
-	border: 1px solid #e5e7eb;
+	border: 1px solid rgb(var(--pos-line));
 	border-radius: 10px;
 	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 	overflow: hidden;
@@ -435,14 +435,14 @@ onUnmounted(() => {
 	justify-content: center;
 	padding: 2rem;
 	gap: 0.75rem;
-	color: #6b7280;
+	color: rgb(var(--pos-muted));
 }
 
 .loading-spinner {
 	width: 1.5rem;
 	height: 1.5rem;
-	border: 2px solid #e5e7eb;
-	border-top-color: #6366f1;
+	border: 2px solid rgb(var(--pos-line));
+	border-top-color: rgb(var(--brand));
 	border-radius: 50%;
 	animation: spin 0.6s linear infinite;
 }
@@ -454,7 +454,7 @@ onUnmounted(() => {
 .empty-icon {
 	width: 2rem;
 	height: 2rem;
-	color: #d1d5db;
+	color: rgb(var(--pos-line));
 }
 
 .dropdown-list {
@@ -469,16 +469,16 @@ onUnmounted(() => {
 }
 
 .dropdown-list::-webkit-scrollbar-track {
-	background: #f3f4f6;
+	background: rgb(var(--pos-bg));
 }
 
 .dropdown-list::-webkit-scrollbar-thumb {
-	background: #d1d5db;
+	background: rgb(var(--pos-line));
 	border-radius: 3px;
 }
 
 .dropdown-list::-webkit-scrollbar-thumb:hover {
-	background: #9ca3af;
+	background: rgb(var(--pos-muted));
 }
 
 .dropdown-item {
@@ -492,7 +492,7 @@ onUnmounted(() => {
 	text-align: start;
 	cursor: pointer;
 	transition: all 0.15s;
-	border-bottom: 1px solid #f3f4f6;
+	border-bottom: 1px solid rgb(var(--pos-bg));
 }
 
 .dropdown-item:last-child {
@@ -501,43 +501,43 @@ onUnmounted(() => {
 
 .dropdown-item:hover,
 .dropdown-item.highlighted {
-	background: #f9fafb;
+	background: rgb(var(--pos-bg));
 }
 
 .dropdown-item.active {
-	background: #eef2ff;
-	color: #6366f1;
+	background: rgb(var(--brand-soft));
+	color: rgb(var(--brand-link));
 }
 
 .dropdown-item.clear-item {
-	color: #dc2626;
-	border-bottom: 2px solid #fecaca;
+	color: rgb(var(--danger));
+	border-bottom: 2px solid rgb(var(--danger) / 0.3);
 }
 
 .dropdown-item.clear-item:hover {
-	background: #fef2f2;
+	background: rgb(var(--danger-soft));
 }
 
 .dropdown-item.load-more {
-	color: #6366f1;
+	color: rgb(var(--brand-link));
 	font-weight: 500;
 	justify-content: center;
-	border-top: 2px solid #e0e7ff;
+	border-top: 2px solid rgb(var(--brand-soft));
 }
 
 .dropdown-item.load-more:hover {
-	background: #eef2ff;
+	background: rgb(var(--brand-soft));
 }
 
 .item-icon {
 	width: 1rem;
 	height: 1rem;
 	flex-shrink: 0;
-	color: #9ca3af;
+	color: rgb(var(--pos-muted));
 }
 
 .item-icon.check-icon {
-	color: #10b981;
+	color: rgb(var(--success));
 }
 
 .item-content {
@@ -550,15 +550,15 @@ onUnmounted(() => {
 
 .item-label {
 	font-size: 0.875rem;
-	color: #111827;
+	color: rgb(var(--pos-fg));
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 .item-label :deep(mark) {
-	background: #fef3c7;
-	color: #92400e;
+	background: rgb(var(--warning-soft));
+	color: rgb(var(--warning));
 	font-weight: 600;
 	padding: 0 0.125rem;
 	border-radius: 2px;
@@ -566,7 +566,7 @@ onUnmounted(() => {
 
 .item-subtitle {
 	font-size: 0.75rem;
-	color: #6b7280;
+	color: rgb(var(--pos-muted));
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;

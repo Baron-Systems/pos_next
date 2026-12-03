@@ -1,15 +1,15 @@
 <template>
 	<div
-		class="bg-white shadow-sm sticky top-0 z-[200]"
+		class="bg-pos-card border-b border-pos-line sticky top-0 z-[200]"
 	>
-		<div class="flex py-2 sm:py-3">
-			<!-- POS Icon - Aligned with Management Sidebar (64px) -->
-			<div class="w-16 flex-shrink-0 flex items-center justify-center">
+		<div class="flex">
+			<!-- POS Icon - Aligned with Management Sidebar (64px): navy cell + gold logo rule -->
+			<div class="relative w-16 flex-shrink-0 flex items-center justify-center py-2 sm:py-3 bg-pos-sidebar after:absolute after:bottom-0 after:inset-x-3 after:h-[2px] after:rounded-full after:bg-gold">
 				<!-- Mobile: toggles the management sidebar drawer -->
 				<button
 					v-if="hasOpenShift"
 					type="button"
-					class="lg:hidden w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-md flex-shrink-0 hover:bg-gray-50 active:scale-95 transition-all text-gray-700"
+					class="lg:hidden w-10 h-10 bg-white/10 rounded-control flex items-center justify-center flex-shrink-0 hover:bg-white/20 active:scale-95 transition-all text-pos-sidebar-fg"
 					:aria-label="__('القائمة')"
 					:title="__('القائمة')"
 					@click="emit('toggle-sidebar')"
@@ -17,27 +17,27 @@
 					<FeatherIcon name="menu" class="w-5 h-5" />
 				</button>
 				<button
-					:class="[hasOpenShift ? 'hidden lg:flex' : 'flex', 'w-10 h-10 bg-white rounded-lg items-center justify-center shadow-md flex-shrink-0 hover:bg-gray-50 active:scale-95 transition-all']"
+					:class="[hasOpenShift ? 'hidden lg:flex' : 'flex', 'w-10 h-10 items-center justify-center flex-shrink-0 active:scale-95 transition-all']"
 					:aria-label="'POS-ABS'"
 					:title="__('POS-ABS')"
 				>
-					<img src="/icon.svg" class="w-6 h-6" alt="POS-ABS" />
+					<!-- Baron mark: draws in once on load, then stays -->
+					<BaronLogo mode="once" class="w-9 h-9" />
 				</button>
 			</div>
 
 			<!-- Main Header Content -->
-			<div class="flex-1 flex justify-between items-center gap-1 sm:gap-2 px-2 sm:px-4 md:px-6">
+			<div class="flex-1 flex justify-between items-center gap-1 sm:gap-2 px-2 sm:px-4 md:px-6 py-2 sm:py-3">
 				<!-- Left Side: Brand Info -->
 				<div class="flex items-center gap-1 sm:gap-4 min-w-0 flex-1 overflow-hidden">
 					<div class="min-w-0 flex-shrink overflow-hidden">
 						<div class="flex items-center gap-1 sm:gap-2">
-							<h1 class="text-xs sm:text-base font-bold text-gray-900 truncate flex-shrink">{{ 'POS-ABS' }}</h1>
-							<span class="hidden sm:inline-flex relative items-center px-1 sm:px-2 py-0.5 text-[8px] sm:text-[10px] font-bold bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-md shadow-sm hover:shadow-md transition-shadow flex-shrink-0">
-								<span class="absolute inset-0 bg-white/20 rounded-md animate-pulse"></span>
-								<span class="relative">v{{ appVersion }}</span>
+							<h1 class="text-xs sm:text-base font-bold text-pos-fg truncate flex-shrink">{{ 'POS-ABS' }}</h1>
+							<span class="hidden sm:inline-flex items-center px-1 sm:px-2 py-0.5 text-[8px] sm:text-[10px] font-semibold bg-brand-soft text-brand-link rounded-md flex-shrink-0">
+								v{{ appVersion }}
 							</span>
 						</div>
-						<p v-if="profileName" class="text-[9px] sm:text-xs text-gray-500 truncate hidden sm:block mt-0.5">{{ profileName }}</p>
+						<p v-if="profileName" class="text-[9px] sm:text-xs text-pos-muted truncate hidden sm:block mt-0.5">{{ profileName }}</p>
 					</div>
 
 					<!-- Time and Shift Duration - Compact on mobile -->
@@ -71,7 +71,7 @@
 							v-if="hasMultiplePriceLists"
 							class="flex items-center gap-2 ms-4"
 						>
-							<label class="text-xs text-gray-500 whitespace-nowrap">{{ __('Price List') }}</label>
+							<label class="text-xs text-pos-muted whitespace-nowrap">{{ __('Price List') }}</label>
 							<SelectInput
 								:model-value="selectedPriceList"
 								:options="priceListOptions"
@@ -83,7 +83,7 @@
 					</div>
 
 					<!-- Mobile Time Display - Very compact -->
-					<div class="flex lg:hidden items-center gap-2 text-[10px] text-gray-600 font-medium flex-shrink-0 ms-1">
+					<div class="flex lg:hidden items-center gap-2 text-[10px] text-pos-muted font-medium flex-shrink-0 ms-1">
 						<span class="hidden xs:inline whitespace-nowrap">{{ currentTime }}</span>
 						<div
 							v-if="hasMultiplePriceLists"
@@ -106,8 +106,8 @@
 					<button
 						@click="emit('toggle-success-dialog')"
 						:class="[
-							'p-1.5 sm:p-2 hover:bg-gray-100 active:bg-gray-200 rounded-lg transition-colors relative group touch-manipulation',
-							showSuccessDialog ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-600'
+							'p-1.5 sm:p-2 hover:bg-pos-bg active:bg-pos-line rounded-control transition-colors relative group touch-manipulation',
+							showSuccessDialog ? 'bg-brand-soft text-brand-link' : 'bg-pos-bg text-pos-muted'
 						]"
 						:title="showSuccessDialog ? __('Show success dialog after invoice') : __('Hide success dialog after invoice')"
 						:aria-label="showSuccessDialog ? __('Success dialog enabled') : __('Success dialog disabled')"
@@ -121,7 +121,7 @@
 					<button
 						@click="$emit('sync-click')"
 						:class="[
-							'p-1.5 sm:p-2 hover:bg-gray-100 active:bg-gray-200 rounded-lg transition-colors relative group touch-manipulation',
+							'p-1.5 sm:p-2 hover:bg-pos-bg active:bg-pos-line rounded-control transition-colors relative group touch-manipulation',
 							isSyncing ? 'animate-pulse' : ''
 						]"
 						:title="isOffline ? __('Offline ({0} pending)', [pendingInvoicesCount]) : __('Online - Click to sync')"
@@ -129,7 +129,7 @@
 					>
 						<svg
 							v-if="!isOffline"
-							class="w-4 h-4 sm:w-5 sm:h-5 text-green-600"
+							class="w-4 h-4 sm:w-5 sm:h-5 text-success"
 							fill="currentColor"
 							viewBox="0 0 24 24"
 						>
@@ -137,7 +137,7 @@
 						</svg>
 						<svg
 							v-else
-							class="w-4 h-4 sm:w-5 sm:h-5 text-orange-600"
+							class="w-4 h-4 sm:w-5 sm:h-5 text-warning"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -146,7 +146,7 @@
 						</svg>
 						<span
 							v-if="pendingInvoicesCount > 0"
-							class="absolute -top-1 -end-1 bg-orange-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md"
+							class="absolute -top-1 -end-1 bg-warning text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md"
 						>
 							{{ pendingInvoicesCount }}
 						</span>
@@ -157,7 +157,7 @@
 						<button
 							@click="showCacheTooltip = !showCacheTooltip"
 							@blur="handleBlur"
-							class="p-1.5 sm:p-2 hover:bg-gray-100 active:bg-gray-200 rounded-lg transition-colors relative touch-manipulation"
+							class="p-1.5 sm:p-2 hover:bg-pos-bg active:bg-pos-line rounded-control transition-colors relative touch-manipulation"
 							:aria-label="getCacheAriaLabel()"
 						>
 							<svg
@@ -188,15 +188,15 @@
 							class="absolute top-full mt-2 z-[999] w-[90vw] max-w-[240px] sm:max-w-[260px]"
 							:style="{ left: '50%', transform: 'translateX(-50%)' }"
 						>
-							<div class="bg-gray-900 text-white text-xs rounded-lg shadow-xl py-2 px-2.5 sm:px-3">
+							<div class="bg-pos-sidebar text-pos-sidebar-fg text-xs rounded-control shadow-xl py-2 px-2.5 sm:px-3 ring-1 ring-white/10">
 								<!-- Arrow -->
 								<div class="absolute bottom-full mb-px left-1/2 -translate-x-1/2"
 								>
-									<div class="border-[5px] sm:border-4 border-transparent border-b-gray-900"></div>
+									<div class="border-[5px] sm:border-4 border-transparent border-b-pos-sidebar"></div>
 								</div>
 
 								<!-- Header -->
-								<div class="flex items-center justify-between mb-1.5 sm:mb-2 pb-1.5 sm:pb-2 border-b border-gray-700">
+								<div class="flex items-center justify-between mb-1.5 sm:mb-2 pb-1.5 sm:pb-2 border-b border-white/10">
 									<span class="font-semibold text-[11px] sm:text-xs">{{ __('Cache') }}</span>
 									<span class="px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold uppercase" :class="getCacheStatusBadgeClass()">
 										{{ getCacheStatus() }}
@@ -206,15 +206,15 @@
 								<!-- Stats -->
 								<div class="flex flex-col gap-1 sm:gap-1.5 text-[10px] sm:text-xs">
 									<div class="flex items-center justify-between">
-										<span class="text-gray-400">{{ __('Items:') }}</span>
+										<span class="text-pos-sidebar-fg/60">{{ __('Items:') }}</span>
 										<span class="font-semibold">{{ cacheStats?.items || 0 }}</span>
 									</div>
 									<div v-if="cacheStats?.lastSync" class="flex items-center justify-between">
-										<span class="text-gray-400">{{ __('Last Sync:') }}</span>
+										<span class="text-pos-sidebar-fg/60">{{ __('Last Sync:') }}</span>
 										<span class="font-semibold text-[9px] sm:text-[10px]">{{ formatLastSync() }}</span>
 									</div>
 									<div v-if="cacheSyncing" class="flex items-center justify-between">
-										<span class="text-gray-400">{{ __('Status:') }}</span>
+										<span class="text-pos-sidebar-fg/60">{{ __('Status:') }}</span>
 										<span class="text-orange-400 font-semibold flex items-center gap-1">
 											<svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 animate-spin" fill="none" viewBox="0 0 24 24">
 												<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -224,7 +224,7 @@
 										</span>
 									</div>
 									<div v-if="stockSyncActive" class="flex items-center justify-between">
-										<span class="text-gray-400">{{ __('Auto-Sync:') }}</span>
+										<span class="text-pos-sidebar-fg/60">{{ __('Auto-Sync:') }}</span>
 										<span class="text-green-400 font-semibold flex items-center gap-1">
 											<div class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
 											{{ __('Active') }}
@@ -233,7 +233,7 @@
 								</div>
 
 								<!-- Clear Cache Button -->
-								<div class="mt-1.5 sm:mt-2 pt-1.5 sm:pt-2 border-t border-gray-700">
+								<div class="mt-1.5 sm:mt-2 pt-1.5 sm:pt-2 border-t border-white/10">
 									<button
 										@click="handleClearCacheClick"
 										:disabled="isOffline"
@@ -276,14 +276,14 @@
 						:aria-label="isRefreshing ? __('Refreshing items...') : __('Refresh items list')"
 					/>
 
-					<div class="w-px h-4 sm:h-6 bg-gray-200 hidden md:block"></div>
+					<div class="w-px h-4 sm:h-6 bg-pos-line hidden md:block"></div>
 
 					<!-- Language Switcher - Hidden on mobile, shown in UserMenu instead -->
 					<div class="hidden md:block">
 						<LanguageSwitcher />
 					</div>
 
-					<div class="w-px h-4 sm:h-6 bg-gray-200"></div>
+					<div class="w-px h-4 sm:h-6 bg-pos-line"></div>
 
 					<!-- User Menu -->
 					<UserMenu
@@ -309,6 +309,7 @@
 
 <script setup>
 import ActionButton from "@/components/common/ActionButton.vue"
+import BaronLogo from "@/components/common/BaronLogo.vue"
 import StatusBadge from "@/components/common/StatusBadge.vue"
 import UserMenu from "@/components/common/UserMenu.vue"
 import LanguageSwitcher from "@/components/common/LanguageSwitcher.vue"
@@ -433,12 +434,12 @@ const props = defineProps({
 // Cache status helpers
 function getCacheIconColor() {
 	if (!props.cacheStats || props.cacheStats.items === 0) {
-		return "text-red-600" // Red: No cache
+		return "text-danger" // No cache
 	}
 	if (props.cacheSyncing) {
-		return "text-orange-600" // Orange: Syncing in progress
+		return "text-warning" // Syncing in progress
 	}
-	return "text-green-600" // Green: Cache ready
+	return "text-success" // Cache ready
 }
 
 function getCacheStatus() {

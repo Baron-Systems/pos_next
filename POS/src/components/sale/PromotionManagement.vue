@@ -8,14 +8,14 @@
 		>
 			<!-- Main Container -->
 			<div class="fixed inset-0 flex items-center justify-center p-4">
-				<div class="w-full h-full max-w-[95vw] max-h-[95vh] bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col">
+				<div class="w-full h-full max-w-[95vw] max-h-[95vh] bg-pos-card rounded-lg shadow-2xl overflow-hidden flex flex-col">
 					<!-- Header -->
 					<div class="flex items-center justify-between px-6 py-4 border-b">
 						<div class="flex items-center gap-3">
-							<FeatherIcon name="tag" class="w-5 h-5 text-gray-700" />
+							<FeatherIcon name="tag" class="w-5 h-5 text-pos-fg" />
 							<div>
-								<h2 class="text-lg mb-1 font-semibold text-gray-900">{{ __('Promotion & Coupon Management') }}</h2>
-								<p class="text-sm text-gray-600">{{ __('Manage promotional schemes and coupons') }}</p>
+								<h2 class="text-lg mb-1 font-semibold text-pos-fg">{{ __('Promotion & Coupon Management') }}</h2>
+								<p class="text-sm text-pos-muted">{{ __('Manage promotional schemes and coupons') }}</p>
 							</div>
 						</div>
 						<div class="flex items-center gap-2">
@@ -32,15 +32,15 @@
 					</div>
 
 					<!-- Tabs -->
-					<div class="border-b bg-white px-6">
+					<div class="border-b bg-pos-card px-6">
 						<div class="flex gap-1">
 							<button
 								@click="activeTab = 'promotions'"
 								:class="[
 									'px-4 py-3 text-sm font-medium border-b-2 transition-colors',
 									activeTab === 'promotions'
-										? 'text-blue-600 border-blue-600'
-										: 'text-gray-600 border-transparent hover:text-gray-900 hover:border-gray-300'
+										? 'text-brand-link border-brand'
+										: 'text-pos-muted border-transparent hover:text-pos-fg hover:border-pos-muted/30'
 								]"
 							>
 								<div class="flex items-center gap-2">
@@ -53,8 +53,8 @@
 								:class="[
 									'px-4 py-3 text-sm font-medium border-b-2 transition-colors',
 									activeTab === 'coupons'
-										? 'text-blue-600 border-blue-600'
-										: 'text-gray-600 border-transparent hover:text-gray-900 hover:border-gray-300'
+										? 'text-brand-link border-brand'
+										: 'text-pos-muted border-transparent hover:text-pos-fg hover:border-pos-muted/30'
 								]"
 							>
 								<div class="flex items-center gap-2">
@@ -70,16 +70,16 @@
 						<!-- PROMOTIONS TAB -->
 						<template v-if="activeTab === 'promotions'">
 						<!-- LEFT SIDE: Promotion List & Navigation -->
-						<div class="w-80 flex-shrink-0 border-e bg-gray-50 flex flex-col">
+						<div class="w-80 flex-shrink-0 border-e bg-pos-bg flex flex-col">
 							<!-- Search & Filter -->
-							<div class="p-4 bg-white border-b flex flex-col gap-3">
+							<div class="p-4 bg-pos-card border-b flex flex-col gap-3">
 								<FormControl
 									type="text"
 									v-model="searchQuery"
 									:placeholder="__('Search promotions...')"
 								>
 									<template #prefix>
-										<FeatherIcon name="search" class="w-4 h-4 text-gray-500" />
+										<FeatherIcon name="search" class="w-4 h-4 text-pos-muted" />
 									</template>
 								</FormControl>
 
@@ -97,7 +97,7 @@
 							</div>
 
 							<!-- Create New Button -->
-							<div class="p-4 bg-white border-b flex flex-col gap-2">
+							<div class="p-4 bg-pos-card border-b flex flex-col gap-2">
 								<Button
 									v-if="permissions.create"
 									@click="handleCreateNew"
@@ -110,13 +110,13 @@
 									{{ __('Create New Promotion') }}
 								</Button>
 								<!-- Permission Warning -->
-								<div v-else class="px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg">
+								<div v-else class="px-3 py-2 bg-warning-soft border border-warning/20 rounded-lg">
 									<div class="flex items-start gap-2">
-										<svg class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+										<svg class="w-4 h-4 text-warning flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
 											<path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
 										</svg>
 										<div class="flex-1">
-											<p class="text-xs font-medium text-amber-900">{{ __('Create permission required') }}</p>
+											<p class="text-xs font-medium text-warning">{{ __('Create permission required') }}</p>
 										</div>
 									</div>
 								</div>
@@ -139,16 +139,16 @@
 								<div v-if="loading && promotions.length === 0" class="flex items-center justify-center py-12">
 									<div class="text-center">
 										<LoadingIndicator class="w-6 h-6 mx-auto mb-2" />
-										<p class="text-sm text-gray-600">{{ __('Loading...') }}</p>
+										<p class="text-sm text-pos-muted">{{ __('Loading...') }}</p>
 									</div>
 								</div>
 
 								<!-- Empty State -->
 								<div v-else-if="filteredPromotions.length === 0" class="text-center py-12 px-4">
-									<div class="text-gray-400 mb-3">
+									<div class="text-pos-muted/70 mb-3">
 										<FeatherIcon name="inbox" class="w-12 h-12 mx-auto" />
 									</div>
-									<p class="text-sm text-gray-600">{{ __('No promotions found') }}</p>
+									<p class="text-sm text-pos-muted">{{ __('No promotions found') }}</p>
 								</div>
 
 								<!-- Promotion Items -->
@@ -160,8 +160,8 @@
 										:class="[
 											'w-full text-start p-3 rounded-md transition-all',
 											selectedPromotion?.name === promotion.name
-												? 'bg-blue-50 ring-2 ring-blue-500 ring-inset'
-												: 'hover:bg-gray-100'
+												? 'bg-brand-soft ring-2 ring-brand ring-inset'
+												: 'hover:bg-pos-bg'
 										]"
 									>
 										<div class="flex items-start justify-between mb-2">
@@ -169,7 +169,7 @@
 												<div class="flex items-center gap-2">
 													<p :class="[
 														'text-sm font-medium truncate',
-														selectedPromotion?.name === promotion.name ? 'text-blue-900' : 'text-gray-900'
+														selectedPromotion?.name === promotion.name ? 'text-brand-link' : 'text-pos-fg'
 													]">
 														{{ promotion.name }}
 													</p>
@@ -190,7 +190,7 @@
 														{{ __('Scheme') }}
 													</Badge>
 												</div>
-												<p class="text-xs text-gray-500 mt-0.5">{{ __('{0} items', [promotion.items_count || 0]) }}</p>
+												<p class="text-xs text-pos-muted mt-0.5">{{ __('{0} items', [promotion.items_count || 0]) }}</p>
 											</div>
 											<Badge
 												variant="subtle"
@@ -204,7 +204,7 @@
 											<Badge variant="subtle">
 												{{ translateApplyOn(promotion.apply_on) }}
 											</Badge>
-											<span class="text-gray-500">
+											<span class="text-pos-muted">
 												{{ promotion.valid_upto ? formatDate(promotion.valid_upto) : __('No expiry') }}
 											</span>
 										</div>
@@ -214,15 +214,15 @@
 						</div>
 
 						<!-- RIGHT SIDE: Work Area -->
-						<div class="flex-1 overflow-y-auto bg-white">
+						<div class="flex-1 overflow-y-auto bg-pos-card">
 							<!-- Empty State: No Selection -->
 							<div v-if="!selectedPromotion && !isCreating" class="flex items-center justify-center h-full">
 								<div class="text-center px-8 max-w-md">
-									<div class="text-gray-300 mb-4">
+									<div class="text-pos-muted/50 mb-4">
 										<FeatherIcon name="tag" class="w-16 h-16 mx-auto" />
 									</div>
-									<h3 class="text-xl font-semibold text-gray-900 mb-2">{{ __('Select a Promotion') }}</h3>
-									<p class="text-sm text-gray-600 mb-6">{{ __('Choose a promotion from the list to view and edit, or create a new one to get started') }}</p>
+									<h3 class="text-xl font-semibold text-pos-fg mb-2">{{ __('Select a Promotion') }}</h3>
+									<p class="text-sm text-pos-muted mb-6">{{ __('Choose a promotion from the list to view and edit, or create a new one to get started') }}</p>
 									<Button
 										v-if="permissions.create"
 										@click="handleCreateNew"
@@ -233,7 +233,7 @@
 										</template>
 										{{ __('Create New Promotion') }}
 									</Button>
-									<p v-else class="text-sm text-amber-600">
+									<p v-else class="text-sm text-warning">
 										{{ __("You don't have permission to create promotions") }}
 									</p>
 								</div>
@@ -246,7 +246,7 @@
 									<div class="flex items-center justify-between mb-6 pb-4 border-b">
 										<div>
 											<div class="flex items-center gap-3">
-												<h3 class="text-xl font-semibold text-gray-900">
+												<h3 class="text-xl font-semibold text-pos-fg">
 													{{ isCreating ? __('Create New Promotion') : __('Edit Promotion') }}
 												</h3>
 												<Badge
@@ -266,7 +266,7 @@
 													{{ __('Promotional Scheme') }}
 												</Badge>
 											</div>
-											<p class="text-sm text-gray-600 mt-1">
+											<p class="text-sm text-pos-muted mt-1">
 												<span v-if="isCreating">
 													{{ __('Fill in the details to create a new promotional scheme') }}
 												</span>
@@ -280,9 +280,9 @@
 										</div>
 										<div class="flex items-center gap-2">
 											<!-- Show info badge for read-only Pricing Rules -->
-											<div v-if="isPricingRule" class="flex items-center gap-2 px-3 py-1 bg-blue-50 rounded-lg">
-												<FeatherIcon name="info" class="w-4 h-4 text-blue-600" />
-												<span class="text-xs text-blue-700 font-medium">{{ __('Read-only: Edit in Back Office') }}</span>
+											<div v-if="isPricingRule" class="flex items-center gap-2 px-3 py-1 bg-brand-soft rounded-lg">
+												<FeatherIcon name="info" class="w-4 h-4 text-brand-link" />
+												<span class="text-xs text-brand-link font-medium">{{ __('Read-only: Edit in Back Office') }}</span>
 											</div>
 
 											<Button
@@ -307,7 +307,7 @@
 												</template>
 												{{ selectedPromotion.disable ? __('Enable') : __('Disable') }}
 											</Button>
-											<div v-if="!isPricingRule && (permissions.write || permissions.delete)" class="w-px h-6 bg-gray-200"></div>
+											<div v-if="!isPricingRule && (permissions.write || permissions.delete)" class="w-px h-6 bg-pos-line"></div>
 											<Button
 												@click="handleCancel"
 												variant="ghost"
@@ -334,8 +334,8 @@
 										<Card>
 											<div class="p-5">
 												<div class="flex items-center gap-2 mb-4">
-													<FeatherIcon name="info" class="w-4 h-4 text-blue-600" />
-													<h4 class="text-sm font-semibold text-gray-900">{{ __('Basic Information') }}</h4>
+													<FeatherIcon name="info" class="w-4 h-4 text-brand-link" />
+													<h4 class="text-sm font-semibold text-pos-fg">{{ __('Basic Information') }}</h4>
 												</div>
 												<div class="grid grid-cols-3 gap-4">
 													<div class="col-span-3">
@@ -364,8 +364,8 @@
 													/>
 
 													<div>
-														<label class="block text-sm font-medium text-gray-700 mb-1.5 text-start">
-															{{ __('Apply On') }} <span class="text-red-500">*</span>
+														<label class="block text-sm font-medium text-pos-fg mb-1.5 text-start">
+															{{ __('Apply On') }} <span class="text-danger">*</span>
 														</label>
 														<SelectInput
 															v-model="form.apply_on"
@@ -382,8 +382,8 @@
 										<Card v-if="form.apply_on !== 'Transaction'">
 											<div class="p-5">
 												<div class="flex items-center gap-2 mb-4">
-													<FeatherIcon name="list" class="w-4 h-4 text-green-600" />
-													<h4 class="text-sm font-semibold text-gray-900">{{ __('Select {0}', [translateApplyOn(form.apply_on)]) }}</h4>
+													<FeatherIcon name="list" class="w-4 h-4 text-success" />
+													<h4 class="text-sm font-semibold text-pos-fg">{{ __('Select {0}', [translateApplyOn(form.apply_on)]) }}</h4>
 													<Badge variant="subtle" theme="red" size="sm">{{ __('Required') }}</Badge>
 												</div>
 
@@ -412,7 +412,7 @@
 															{{ item.item_name || item.item_code }}
 															<button
 																@click="removeItem(index)"
-																class="ms-1 hover:text-blue-900"
+																class="ms-1 hover:text-brand-link"
 															>
 																×
 															</button>
@@ -420,7 +420,7 @@
 														<button
 															v-if="form.items.length > 1 && isCreating"
 															@click="clearAllItems"
-															class="text-xs text-red-600 hover:text-red-800 hover:underline"
+															class="text-xs text-danger hover:text-danger hover:underline"
 														>
 															{{ __('Clear All') }}
 														</button>
@@ -447,7 +447,7 @@
 															{{ item.item_group }}
 															<button
 																@click="removeItem(index)"
-																class="ms-1 hover:text-green-900"
+																class="ms-1 hover:text-success"
 															>
 																×
 															</button>
@@ -455,7 +455,7 @@
 														<button
 															v-if="form.items.length > 1 && isCreating"
 															@click="clearAllItems"
-															class="text-xs text-red-600 hover:text-red-800 hover:underline"
+															class="text-xs text-danger hover:text-danger hover:underline"
 														>
 															{{ __('Clear All') }}
 														</button>
@@ -482,7 +482,7 @@
 															{{ item.brand }}
 															<button
 																@click="removeItem(index)"
-																class="ms-1 hover:text-purple-900"
+																class="ms-1 hover:text-brand-link"
 															>
 																×
 															</button>
@@ -490,7 +490,7 @@
 														<button
 															v-if="form.items.length > 1 && isCreating"
 															@click="clearAllItems"
-															class="text-xs text-red-600 hover:text-red-800 hover:underline"
+															class="text-xs text-danger hover:text-danger hover:underline"
 														>
 															{{ __('Clear All') }}
 														</button>
@@ -503,15 +503,15 @@
 										<Card>
 											<div class="p-5">
 												<div class="flex items-center gap-2 mb-4">
-													<FeatherIcon name="percent" class="w-4 h-4 text-purple-600" />
-													<h4 class="text-sm font-semibold text-gray-900">{{ __('Discount Details') }}</h4>
+													<FeatherIcon name="percent" class="w-4 h-4 text-brand-link" />
+													<h4 class="text-sm font-semibold text-pos-fg">{{ __('Discount Details') }}</h4>
 													<Badge variant="subtle" theme="red" size="sm">{{ __('Required') }}</Badge>
 												</div>
 
 												<div class="flex flex-col gap-4">
 													<!-- Discount Type Selection -->
 													<div>
-														<label class="block text-sm font-medium text-gray-700 mb-3 text-start">{{ __('Discount Type') }}</label>
+														<label class="block text-sm font-medium text-pos-fg mb-3 text-start">{{ __('Discount Type') }}</label>
 														<div class="grid grid-cols-3 gap-3">
 															<button
 																v-for="type in discountTypes"
@@ -521,8 +521,8 @@
 																:class="[
 																	'p-3 border rounded-lg transition-all flex items-center justify-center gap-2',
 																	form.discount_type === type.value
-																		? 'border-blue-600 bg-blue-50 text-blue-900'
-																		: 'border-gray-300 hover:border-gray-400 text-gray-700',
+																		? 'border-brand bg-brand-soft text-brand-link'
+																		: 'border-pos-muted/30 hover:border-pos-muted/30 text-pos-fg',
 																	!isCreating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
 																]"
 															>
@@ -546,7 +546,7 @@
 
 														<!-- Free Item Search -->
 														<div v-if="form.discount_type === 'free_item'" class="flex flex-col gap-2">
-															<label class="block text-sm font-medium text-gray-700 text-start">{{ __('Free Item') }}<span class="text-red-500"> *</span></label>
+															<label class="block text-sm font-medium text-pos-fg text-start">{{ __('Free Item') }}<span class="text-danger"> *</span></label>
 
 															<!-- Search Input -->
 															<FormControl
@@ -556,7 +556,7 @@
 																:placeholder="__('Search item... (min 2 characters)')"
 															>
 																<template #prefix>
-																	<FeatherIcon name="search" class="w-4 h-4 text-gray-500" />
+																	<FeatherIcon name="search" class="w-4 h-4 text-pos-muted" />
 																</template>
 															</FormControl>
 
@@ -568,10 +568,10 @@
 																		:key="item.item_code"
 																		@click="selectFreeItem(item)"
 																		type="button"
-																		class="w-full text-start px-4 py-2 hover:bg-gray-50 transition-colors"
+																		class="w-full text-start px-4 py-2 hover:bg-pos-bg transition-colors"
 																	>
-																		<p class="text-sm font-medium text-gray-900">{{ item.item_name }}</p>
-																		<p class="text-xs text-gray-500">{{ item.item_code }}</p>
+																		<p class="text-sm font-medium text-pos-fg">{{ item.item_name }}</p>
+																		<p class="text-xs text-pos-muted">{{ item.item_code }}</p>
 																	</button>
 																</div>
 															</div>
@@ -583,7 +583,7 @@
 																	<button
 																		@click="form.free_item = ''"
 																		type="button"
-																		class="ms-2 hover:text-green-900"
+																		class="ms-2 hover:text-success"
 																	>
 																		×
 																	</button>
@@ -660,21 +660,21 @@
 						class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[400]"
 						@click.self="cancelDelete"
 					>
-						<div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4 p-6">
+						<div class="bg-pos-card rounded-lg shadow-2xl max-w-md w-full mx-4 p-6">
 							<div class="flex items-start gap-4">
 								<div class="flex-shrink-0">
-									<div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-										<FeatherIcon name="alert-triangle" class="w-6 h-6 text-red-600" />
+									<div class="w-12 h-12 rounded-full bg-danger-soft flex items-center justify-center">
+										<FeatherIcon name="alert-triangle" class="w-6 h-6 text-danger" />
 									</div>
 								</div>
 								<div class="flex-1">
-									<h3 class="text-lg font-semibold text-gray-900 mb-2">{{ __('Delete Promotion') }}</h3>
+									<h3 class="text-lg font-semibold text-pos-fg mb-2">{{ __('Delete Promotion') }}</h3>
 									<TranslatedHTML
 										:tag="'p'"
-										class="text-sm text-gray-600 mb-1"
+										class="text-sm text-pos-muted mb-1"
 										:inner="__('Are you sure you want to delete &lt;strong&gt;&quot;{0}&quot;&lt;strong&gt;?', [promotionToDelete?.name])"
 									/>
-									<p class="text-sm text-gray-500">
+									<p class="text-sm text-pos-muted">
 										{{ __('This will also delete all associated pricing rules. This action cannot be undone.') }}
 									</p>
 								</div>

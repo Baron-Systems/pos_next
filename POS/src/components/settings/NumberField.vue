@@ -1,6 +1,6 @@
 <template>
-	<div class="p-2 rounded hover:bg-gray-50 transition-colors">
-		<label :for="fieldId" class="block text-sm font-medium text-gray-900 mb-1">
+	<div class="p-2 rounded hover:bg-pos-bg transition-colors">
+		<label :for="fieldId" class="block text-sm font-medium text-pos-fg mb-1">
 			{{ label }}
 		</label>
 		<input
@@ -11,9 +11,9 @@
 			:max="max"
 			:step="step"
 			@input="$emit('update:modelValue', parseFloat($event.target.value) || 0)"
-			class="w-full px-2.5 py-1.5 text-sm border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-transparent bg-white"
+			class="w-full px-2.5 py-1.5 text-sm border border-pos-muted/30 rounded focus:ring-1 focus:ring-brand focus:border-transparent bg-pos-card"
 		/>
-		<p v-if="description" class="text-xs text-gray-500 mt-0.5 leading-tight">
+		<p v-if="description" class="text-xs text-pos-muted mt-0.5 leading-tight">
 			{{ description }}
 		</p>
 	</div>

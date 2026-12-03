@@ -1,13 +1,15 @@
 <template>
-	<div class="flex-1 flex items-center justify-center bg-gray-50">
+	<div class="flex-1 flex items-center justify-center bg-pos-bg">
 		<div class="text-center">
-			<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
-			<p v-if="text" class="mt-4 text-sm text-gray-500">{{ text }}</p>
+			<BaronLogo mode="loop" class="w-24 h-24 mx-auto" />
+			<p v-if="text" class="mt-4 text-sm text-pos-muted">{{ text }}</p>
 		</div>
 	</div>
 </template>
 
 <script setup>
+import BaronLogo from "@/components/common/BaronLogo.vue"
+
 defineProps({
 	text: {
 		type: String,

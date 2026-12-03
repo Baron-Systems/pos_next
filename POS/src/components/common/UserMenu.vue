@@ -2,13 +2,13 @@
 	<div ref="menuRef" class="relative">
 		<button
 			@click="isOpen = !isOpen"
-			class="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-lg transition-colors"
+			class="flex items-center gap-3 px-3 py-2 hover:bg-pos-bg rounded-lg transition-colors"
 		>
 			<div class="text-end mx-1 hidden sm:block">
-				<p class="text-sm font-semibold text-gray-900">{{ userName }}</p>
+				<p class="text-sm font-semibold text-pos-fg">{{ userName }}</p>
 			</div>
 			<Avatar :image="profileImage" :name="userName" :initials="userInitials" size="sm" />
-			<svg class="w-4 h-4 text-gray-500 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<svg class="w-4 h-4 text-pos-muted hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
 			</svg>
 		</button>
@@ -17,14 +17,14 @@
 		<div
 			v-if="isOpen"
 			@click="handleMenuItemClick"
-			class="absolute end-0 mt-2 w-60 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-[250]"
+			class="absolute end-0 mt-2 w-60 bg-pos-card rounded-xl shadow-xl border border-pos-line py-2 z-[250]"
 		>
 			<!-- User Info Header -->
-			<div class="px-4 py-3 border-b border-gray-100 flex items-center">
+			<div class="px-4 py-3 border-b border-pos-line flex items-center">
 				<Avatar :image="profileImage" :name="userName" :initials="userInitials" size="md" />
 				<div class="flex-1 mx-2 min-w-0">
-					<p class="text-sm font-semibold text-gray-900 truncate">{{ userName }}</p>
-					<p v-if="profileName" class="text-xs text-gray-500 mt-0.5 truncate">{{ profileName }}</p>
+					<p class="text-sm font-semibold text-pos-fg truncate">{{ userName }}</p>
+					<p v-if="profileName" class="text-xs text-pos-muted mt-0.5 truncate">{{ profileName }}</p>
 				</div>
 			</div>
 
@@ -34,19 +34,41 @@
 			</div>
 
 			<!-- Divider -->
-			<hr v-if="showDivider" class="my-2 border-gray-100">
+			<hr v-if="showDivider" class="my-2 border-pos-line">
 
 			<!-- Additional Actions -->
 			<slot name="additional-actions"></slot>
 
+			<!-- Baron Night theme switch (stays open on click) -->
+			<hr class="my-2 border-pos-line">
+			<button
+				type="button"
+				role="switch"
+				:aria-checked="isDark"
+				@click.stop="toggleTheme"
+				class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-pos-bg flex items-center gap-3 transition-colors"
+			>
+				<FeatherIcon :name="isDark ? 'moon' : 'sun'" class="w-5 h-5 text-pos-muted" />
+				<span class="flex-1">{{ __('Baron Night') }}</span>
+				<span
+					class="relative inline-flex w-9 h-5 rounded-full transition-colors flex-shrink-0"
+					:class="isDark ? 'bg-brand' : 'bg-pos-line'"
+				>
+					<span
+						class="absolute top-0.5 start-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform"
+						:class="isDark ? 'translate-x-4 rtl:-translate-x-4' : ''"
+					></span>
+				</span>
+			</button>
+
 			<!-- Language Switcher - Mobile Only -->
 			<div class="md:hidden">
-				<hr class="my-2 border-gray-100">
+				<hr class="my-2 border-pos-line">
 				<button
 					@click.stop="showLanguageDropdown = !showLanguageDropdown"
-					class="w-full text-start px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3 transition-colors"
+					class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-pos-bg flex items-center gap-3 transition-colors"
 				>
-					<svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<svg class="w-5 h-5 text-pos-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
 					</svg>
 					<span class="flex-1">{{ __('Language') }}</span>
@@ -57,7 +79,7 @@
 							class="w-5 h-3.5 object-cover rounded-sm shadow-sm"
 						/>
 						<svg
-							class="w-4 h-4 text-gray-400 transition-transform"
+							class="w-4 h-4 text-pos-muted/70 transition-transform"
 							:class="{ 'rotate-180': showLanguageDropdown }"
 							fill="none"
 							stroke="currentColor"
@@ -71,7 +93,7 @@
 				<!-- Language Dropdown -->
 				<div
 					v-if="showLanguageDropdown"
-					class="bg-gray-50 border-t border-gray-100"
+					class="bg-pos-bg border-t border-pos-line"
 				>
 					<button
 						v-for="(config, code) in supportedLocales"
@@ -79,8 +101,8 @@
 						@click.stop="handleLanguageChange(code)"
 						class="w-full text-start px-4 py-2.5 text-sm flex items-center gap-3 transition-colors"
 						:class="locale === code
-							? 'bg-blue-50 text-blue-700'
-							: 'text-gray-600 hover:bg-gray-100'"
+							? 'bg-brand-soft text-brand-link'
+							: 'text-pos-muted hover:bg-pos-bg'"
 					>
 						<img
 							:src="config.flagUrlSvg"
@@ -90,7 +112,7 @@
 						<span class="flex-1">{{ config.nativeName }}</span>
 						<svg
 							v-if="locale === code"
-							class="w-4 h-4 text-blue-600"
+							class="w-4 h-4 text-brand-link"
 							fill="currentColor"
 							viewBox="0 0 20 20"
 						>
@@ -105,13 +127,13 @@
 			</div>
 
 			<!-- Divider -->
-			<hr v-if="showLogout" class="my-2 border-gray-100">
+			<hr v-if="showLogout" class="my-2 border-pos-line">
 
 			<!-- Logout -->
 			<button
 				v-if="showLogout"
 				@click="handleLogout"
-				class="w-full text-start px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 flex items-center gap-3 transition-colors"
+				class="w-full text-start px-4 py-2.5 text-sm text-danger hover:bg-danger-soft flex items-center gap-3 transition-colors"
 			>
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
@@ -125,11 +147,13 @@
 <script setup>
 import { computed, h, onMounted, onUnmounted, ref, watch } from "vue"
 import { useLocale } from "@/composables/useLocale"
+import { useTheme } from "@/composables/useTheme"
+import { FeatherIcon } from "frappe-ui"
 
 // Avatar Sub-component
 const Avatar = (props) => {
 	const sizeClass = props.size === 'sm' ? 'w-9 h-9' : 'w-10 h-10'
-	const bgClass = props.image ? 'bg-gray-200' : 'bg-gradient-to-br from-blue-500 to-blue-600'
+	const bgClass = props.image ? 'bg-pos-line' : 'bg-gradient-to-br from-brand to-brand'
 
 	return h('div', {
 		class: `${sizeClass} rounded-full flex items-center justify-center shadow-md overflow-hidden flex-shrink-0 ${bgClass}`
@@ -141,6 +165,7 @@ const Avatar = (props) => {
 }
 
 const { locale, supportedLocales, changeLocale } = useLocale()
+const { isDark, toggleTheme } = useTheme()
 
 const props = defineProps({
 	userName: {

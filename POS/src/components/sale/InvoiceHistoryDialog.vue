@@ -16,7 +16,7 @@
 							@input="searchInvoices"
 						>
 							<template #prefix>
-								<svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<svg class="h-4 w-4 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 								</svg>
 							</template>
@@ -25,7 +25,7 @@
 					<select
 						v-model.number="pageSize"
 						@change="loadInvoices"
-						class="border border-gray-300 rounded-lg px-2 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+						class="border border-pos-muted/30 rounded-lg px-2 py-2 text-sm bg-pos-card focus:ring-2 focus:ring-brand focus:border-brand"
 					>
 						<option :value="30">30</option>
 						<option :value="50">50</option>
@@ -46,34 +46,34 @@
 
 				<!-- Invoices List -->
 				<div v-if="invoicesResource.loading" class="text-center py-8">
-					<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-					<p class="mt-3 text-xs text-gray-500">{{ __('Loading invoices...') }}</p>
+					<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto"></div>
+					<p class="mt-3 text-xs text-pos-muted">{{ __('Loading invoices...') }}</p>
 				</div>
 
 				<div v-else-if="filteredInvoices.length === 0" class="text-center py-8">
-					<svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<svg class="mx-auto h-12 w-12 text-pos-muted/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 					</svg>
-					<p class="mt-2 text-sm text-gray-500">{{ __('No invoices found') }}</p>
+					<p class="mt-2 text-sm text-pos-muted">{{ __('No invoices found') }}</p>
 				</div>
 
 				<div v-else class="flex flex-col gap-2 max-h-96 overflow-y-auto pe-2">
 					<div
 						v-for="invoice in filteredInvoices"
 						:key="invoice.name"
-						class="bg-white border border-gray-200 rounded-lg p-3 hover:shadow-md transition-all"
+						class="bg-pos-card border border-pos-line rounded-lg p-3 hover:shadow-md transition-all"
 					>
 						<div class="flex items-start justify-between gap-3">
 							<!-- Invoice Info (Start Side) -->
 							<div class="flex-1 min-w-0">
 								<div class="flex items-center gap-2 mb-1 flex-wrap">
-									<h4 class="text-sm font-semibold text-gray-900">
+									<h4 class="text-sm font-semibold text-pos-fg">
 										{{ invoice.name }}
 									</h4>
 									<!-- Show Return badge (red) if it's a return invoice -->
 									<span
 										v-if="invoice.is_return"
-										class="text-xs px-2 py-0.5 rounded-full font-medium bg-red-100 text-red-800"
+										class="text-xs px-2 py-0.5 rounded-full font-medium bg-danger-soft text-danger"
 									>
 										{{ __('Return') }}
 									</span>
@@ -88,32 +88,32 @@
 										{{ __(invoice.status) }}
 									</span>
 								</div>
-								<p class="text-xs text-gray-600 text-start">{{ invoice.customer_name }}</p>
-								<p class="text-xs text-gray-500 text-start">{{ formatDateTime(invoice.posting_date, invoice.posting_time) }}</p>
+								<p class="text-xs text-pos-muted text-start">{{ invoice.customer_name }}</p>
+								<p class="text-xs text-pos-muted text-start">{{ formatDateTime(invoice.posting_date, invoice.posting_time) }}</p>
 							</div>
 
 							<!-- Amount & Actions (End Side) -->
 							<div class="flex-shrink-0 flex flex-col items-end">
-								<p class="text-sm font-bold text-gray-900 text-end">
+								<p class="text-sm font-bold text-pos-fg text-end">
 									{{ formatCurrency(invoice.grand_total) }}
 								</p>
 								<div class="flex items-center gap-1 mt-2">
 									<button
 										@click="viewInvoice(invoice)"
-										class="p-1.5 hover:bg-blue-50 rounded transition-colors"
+										class="p-1.5 hover:bg-brand-soft rounded transition-colors"
 										:title="__('View Details')"
 									>
-										<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-4 h-4 text-brand-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
 										</svg>
 									</button>
 									<button
 										@click="printInvoice(invoice)"
-										class="p-1.5 hover:bg-green-50 rounded transition-colors"
+										class="p-1.5 hover:bg-success-soft rounded transition-colors"
 										:title="__('Print')"
 									>
-										<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
 										</svg>
 									</button>
@@ -130,10 +130,10 @@
 									<button
 										v-if="invoice.docstatus === 1 && !invoice.is_return"
 										@click="createReturn(invoice)"
-										class="p-1.5 hover:bg-orange-50 rounded transition-colors"
+										class="p-1.5 hover:bg-warning-soft rounded transition-colors"
 										:title="__('Create Return')"
 									>
-										<svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
 										</svg>
 									</button>

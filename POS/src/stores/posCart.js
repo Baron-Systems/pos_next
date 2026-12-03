@@ -182,6 +182,26 @@ export const usePOSCartStore = defineStore("posCart", () => {
 	const isEmpty = computed(() => invoiceItems.value.length === 0)
 	const hasCustomer = computed(() => !!customer.value)
 
+	// "Not saved" indicator: the cart counts as saved only right after a draft
+	// is loaded (or saved); any change to items, customer or note after that,
+	// or a new non-empty cart, shows the badge.
+	const savedSnapshot = ref("")
+	function cartSnapshot() {
+		return JSON.stringify({
+			c: customer.value?.name || null,
+			n: draftNote.value || "",
+			// rate/discount left out on purpose: offers re-apply asynchronously
+			// after a draft loads and would flag an untouched cart as changed
+			i: invoiceItems.value.map((it) => [it.item_code, it.quantity ?? it.qty, it.uom]),
+		})
+	}
+	const hasUnsavedChanges = computed(
+		() => !isEmpty.value && cartSnapshot() !== savedSnapshot.value,
+	)
+	function markSaved() {
+		savedSnapshot.value = cartSnapshot()
+	}
+
 	// Grand total with POS rounding applied when rounding is enabled.
 	// When disable_rounded_total = 0 (rounding enabled), applies 0.5-step rounding
 	// to match the server-side _round_pos_amount logic.
@@ -251,6 +271,7 @@ export const usePOSCartStore = defineStore("posCart", () => {
 		currentDraftId.value = null
 		targetDoctype.value = "Sales Invoice"
 		draftNote.value = ""
+		savedSnapshot.value = ""
 
 		// Reset offer processing state
 		suppressOfferReapply.value = false
@@ -1896,6 +1917,8 @@ export const usePOSCartStore = defineStore("posCart", () => {
 		suppressOfferReapply,
 		currentDraftId,
 		draftNote,
+		hasUnsavedChanges,
+		markSaved,
 		offerProcessingState, // Offer processing state for UI feedback
 
 		// Computed
