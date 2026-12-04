@@ -46,7 +46,11 @@
 		</div>
 
 		<!-- Search Bar: Barcode (auto-clear) + Manual search (no auto-clear) -->
-		<Teleport to="#cart-only-search-target" :disabled="!compact">
+		<!-- Target (#cart-only-search-target) lives in POSSale and is created in the same
+		     render as this list, before it is attached to the document: "defer" resolves it
+		     after the render is in the page; without it the target is null and switching to
+		     cart-only throws mid-render (items stay visible, cart missing). -->
+		<Teleport defer to="#cart-only-search-target" :disabled="!compact">
 			<div :class="compact ? 'bg-transparent border-0' : 'px-1.5 sm:px-3 py-1.5 sm:py-2 bg-pos-card border-b border-pos-line'">
 			<div :class="compact ? 'flex flex-row items-center gap-1 sm:gap-2' : 'flex flex-row-reverse items-center gap-1 sm:gap-2'">
 				<div class="flex flex-1 gap-1 sm:gap-2 min-w-0">

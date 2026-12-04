@@ -148,6 +148,19 @@
 					</button>
 					<button
 						type="button"
+						role="switch"
+						:aria-checked="uiStore.swapPanels"
+						@click="uiStore.toggleSwapPanels()"
+						class="hidden lg:flex w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-pos-bg items-center gap-3 transition-colors"
+					>
+						<FeatherIcon name="repeat" class="w-5 h-5 text-pos-muted" />
+						<span class="flex-1">{{ __('Swap cart side') }}</span>
+						<span class="relative inline-flex w-9 h-5 rounded-full transition-colors flex-shrink-0" :class="uiStore.swapPanels ? 'bg-brand' : 'bg-pos-line'">
+							<span class="absolute top-0.5 start-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform" :class="uiStore.swapPanels ? 'translate-x-4 rtl:-translate-x-4' : ''"></span>
+						</span>
+					</button>
+					<button
+						type="button"
 						@click="showLanguages = !showLanguages"
 						class="w-full text-start px-4 py-2.5 text-sm text-pos-fg hover:bg-pos-bg flex items-center gap-3 transition-colors"
 						:aria-expanded="showLanguages"
@@ -192,6 +205,7 @@
 <script setup>
 import { useLocale } from "@/composables/useLocale"
 import { useTheme } from "@/composables/useTheme"
+import { usePOSUIStore } from "@/stores/posUI"
 import { FeatherIcon } from "frappe-ui"
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import { version } from "../../../package.json"
@@ -222,6 +236,7 @@ const emit = defineEmits([
 const appVersion = version
 const { locale, supportedLocales, changeLocale } = useLocale()
 const { isDark, toggleTheme } = useTheme()
+const uiStore = usePOSUIStore()
 
 const triggerRef = ref(null)
 const panelRef = ref(null)

@@ -54,6 +54,18 @@ export const usePOSUIStore = defineStore("posUI", () => {
 
 	// Layout state
 	const leftPanelWidth = ref(800)
+	// Desktop: put the cart on the other side of the items (saved per device)
+	const swapPanels = ref(
+		typeof localStorage !== "undefined" && localStorage.getItem("pos_swap_panels") === "1",
+	)
+	function toggleSwapPanels() {
+		swapPanels.value = !swapPanels.value
+		try {
+			localStorage.setItem("pos_swap_panels", swapPanels.value ? "1" : "0")
+		} catch (e) {
+			// storage unavailable (private mode): keep it for this session only
+		}
+	}
 	const isResizing = ref(false)
 
 	// Computed
@@ -204,6 +216,8 @@ export const usePOSUIStore = defineStore("posUI", () => {
 		windowWidth,
 		leftPanelWidth,
 		isResizing,
+		swapPanels,
+		toggleSwapPanels,
 
 		// Computed
 		isDesktop,

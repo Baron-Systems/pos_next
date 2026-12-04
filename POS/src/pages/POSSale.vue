@@ -224,8 +224,18 @@
 				<!-- Main Content Container -->
 				<div
 					ref="containerRef"
-					class="flex-1 flex flex-col lg:flex-row overflow-hidden relative"
+					:class="[
+						'flex-1 flex flex-col overflow-hidden relative',
+						cartOnly ? '' : uiStore.swapPanels ? 'lg:flex-row-reverse' : 'lg:flex-row',
+					]"
 				>
+					<!-- Barcode box target for "cart only" mode. It must come BEFORE the items
+					     list in the DOM: the list's <Teleport> resolves it when it mounts.
+					     In cart-only mode the container is a column, so this sits above the cart. -->
+					<div
+						id="cart-only-search-target"
+						:class="cartOnly ? 'flex-shrink-0 px-3 pt-3 bg-pos-bg' : 'hidden'"
+					></div>
 					<!-- Mobile Tab Navigation -->
 					<div
 						class="lg:hidden bg-pos-card border-b border-pos-line flex shadow-sm sticky top-0 z-[100]"
@@ -314,7 +324,8 @@
 								width: uiStore.isDesktop ? uiStore.leftPanelWidth + 'px' : '100%',
 							}"
 							:class="[
-								'flex flex-col bg-pos-card overflow-hidden',
+								cartOnly ? 'hidden' : 'flex',
+								'flex-col bg-pos-card overflow-hidden',
 								uiStore.isDesktop ? 'flex-shrink-0' : 'flex-1',
 							]"
 							style="contain: layout style paint"
@@ -365,18 +376,13 @@
 					<!-- Right: Invoice Cart (Desktop) / Tab Content (Mobile) -->
 					<keep-alive>
 						<div
-							v-if="uiStore.isDesktop || uiStore.mobileActiveTab === 'cart'"
+							v-if="uiStore.isDesktop || cartOnly || uiStore.mobileActiveTab === 'cart'"
 							:class="[
 								'flex flex-col bg-pos-bg overflow-hidden',
 								uiStore.isDesktop ? 'flex-1' : 'flex-1',
 							]"
 							style="min-width: 300px; contain: layout style paint"
 						>
-							<!-- Barcode box lands here in "cart only" mode (moved from the old top bar) -->
-							<div
-								id="cart-only-search-target"
-								:class="cartOnly ? 'flex-shrink-0 px-3 pt-3 empty:hidden' : 'hidden'"
-							></div>
 							<InvoiceCart
 								:items="cartStore.invoiceItems"
 								:customer="cartStore.customer"
@@ -3120,8 +3126,9 @@ function handleResize(event) {
 	resizeState.containerWidth = containerWidth;
 
 	const deltaX = event.clientX - resizeState.startX;
-	// In RTL, dragging right should decrease width, so invert deltaX
-	const adjustedDelta = isRTL.value ? -deltaX : deltaX;
+	// The items panel grows toward the divider: invert in RTL, and again when the
+	// sides are swapped (the two cancel out).
+	const adjustedDelta = isRTL.value !== uiStore.swapPanels ? -deltaX : deltaX;
 	const rawWidth = resizeState.startWidth + adjustedDelta;
 
 	uiStore.setLeftPanelWidth(rawWidth, containerWidth);
