@@ -8,38 +8,6 @@
 
 		<!-- Main App -->
 		<template v-else>
-			<!-- Top bar: only when no shift is open (the sidebar, which holds these
-			     controls during a shift, is not shown then). -->
-			<POSHeader
-				v-if="!shiftStore.hasOpenShift"
-				:current-time="shiftStore.currentTime"
-				:shift-duration="shiftStore.shiftDuration"
-				:has-open-shift="shiftStore.hasOpenShift"
-				:profile-name="shiftStore.profileName"
-				:user-name="userName"
-				:user-image="userImage"
-				:is-offline="offlineStore.isOffline"
-				:is-syncing="offlineStore.isSyncing"
-				:pending-invoices-count="offlineStore.pendingInvoicesCount"
-				:is-any-dialog-open="uiStore.isAnyDialogOpen"
-				:cache-syncing="itemStore.cacheSyncing"
-				:cache-stats="itemStore.cacheStats"
-				:stock-sync-active="isStockSyncActive"
-				:is-refreshing="stockStore.refreshing"
-				:show-success-dialog="showSuccessDialogEnabled"
-				:price-lists="priceListStore.priceListOptions"
-				:selected-price-list="priceListStore.activePriceList"
-				:has-multiple-price-lists="priceListStore.hasMultiplePriceLists"
-				@sync-click="handleSyncClick"
-				@printer-click="uiStore.showHistoryDialog = true"
-				@refresh-click="handleRefresh"
-				@clear-cache="handleClearCache"
-				@logout="uiStore.showLogoutDialog = true"
-				@toggle-success-dialog="showSuccessDialogEnabled = !showSuccessDialogEnabled"
-				@price-list-change="handlePriceListChange"
-				@toggle-sidebar="mobileSidebarOpen = !mobileSidebarOpen"
-			>
-			</POSHeader>
 
 			<!-- Main Content: Responsive Layout -->
 			<div
@@ -475,12 +443,43 @@
 				</div>
 			</div>
 
-			<!-- No Shift Placeholder -->
+			<!-- No Shift: same sidebar look (logo, connection, user menu) instead of a top bar -->
 			<div
 				v-else
-				class="flex-1 flex items-center justify-center bg-pos-bg"
-				style="max-height: calc(100vh - 60px - var(--header-height, 60px))"
+				class="flex-1 flex overflow-hidden bg-pos-bg"
+				style="max-height: calc(100vh - 60px)"
 			>
+				<aside class="w-16 flex-shrink-0 flex flex-col items-stretch bg-pos-sidebar border-e border-white/10">
+					<div class="relative h-16 flex-shrink-0 flex items-center justify-center after:absolute after:bottom-0 after:inset-x-3 after:h-0.5 after:bg-gold">
+						<BaronLogo mode="once" class="w-9 h-9" />
+					</div>
+					<div class="flex-1"></div>
+					<div class="flex-shrink-0 flex flex-col items-center gap-1.5 py-2 border-t border-white/10">
+						<SidebarConnection
+							:is-offline="offlineStore.isOffline"
+							:is-syncing="offlineStore.isSyncing"
+							:pending-invoices-count="offlineStore.pendingInvoicesCount"
+							@sync-click="handleSyncClick"
+						/>
+						<SidebarUserMenu
+							:user-name="userName"
+							:user-image="userImage"
+							:current-time="shiftStore.currentTime"
+							:is-offline="offlineStore.isOffline"
+							:cache-syncing="itemStore.cacheSyncing"
+							:cache-stats="itemStore.cacheStats"
+							:stock-sync-active="isStockSyncActive"
+							:is-refreshing="stockStore.refreshing"
+							:show-success-dialog="showSuccessDialogEnabled"
+							@refresh-click="handleRefresh"
+							@printer-click="uiStore.showHistoryDialog = true"
+							@toggle-success-dialog="showSuccessDialogEnabled = !showSuccessDialogEnabled"
+							@clear-cache="handleClearCache"
+							@logout="uiStore.showLogoutDialog = true"
+						/>
+					</div>
+				</aside>
+				<div class="flex-1 flex items-center justify-center">
 				<div class="text-center">
 					<div
 						class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-brand-soft"
@@ -513,6 +512,7 @@
 					>
 						{{ __("Open Shift") }}
 					</Button>
+				</div>
 				</div>
 			</div>
 
@@ -1096,7 +1096,7 @@ import ClearCacheOverlay from "@/components/common/ClearCacheOverlay.vue";
 import LoadingSpinner from "@/components/common/LoadingSpinner.vue";
 import POSFooter from "@/components/common/POSFooter.vue";
 import ManagementSlider from "@/components/pos/ManagementSlider.vue";
-import POSHeader from "@/components/pos/POSHeader.vue";
+import BaronLogo from "@/components/common/BaronLogo.vue";
 import SidebarConnection from "@/components/pos/SidebarConnection.vue";
 import SidebarUserMenu from "@/components/pos/SidebarUserMenu.vue";
 import BatchSerialDialog from "@/components/sale/BatchSerialDialog.vue";

@@ -124,10 +124,10 @@
 				</div>
 
 				<!-- Page actions passed in by POSSale (view shift, drafts, history…) -->
-				<div class="py-1">
+				<div v-if="$slots['menu-items']" class="py-1">
 					<slot name="menu-items"></slot>
 				</div>
-				<div class="py-1 border-t border-pos-line">
+				<div v-if="$slots['additional-actions']" class="py-1 border-t border-pos-line">
 					<slot name="additional-actions"></slot>
 				</div>
 
